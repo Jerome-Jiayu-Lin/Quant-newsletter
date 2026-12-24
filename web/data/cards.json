@@ -5,9 +5,22 @@
   "edition": "2026-12-23",
   "cards": [
     {
-      "discoveredBy": [
-        "arXiv q-fin"
+      "tags": [
+        "卫星影像",
+        "可穿戴设备",
+        "覆盖偏差",
+        "前视泄漏",
+        "EARTH协议",
+        "隐私噪声"
       ],
+      "domain": "AI × 量化",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "Examines three assumptions behind satellite, drone, and wearable-imagery financial signals—non-transportable coverage bias, hard-to-detect look-ahead leakage, and the cost of privacy noise—and derives the five-step EARTH release protocol; it links existing empirical evidence to testable hypotheses and highlights controls needed before signal deployment.",
+      "originalUrl": "https://arxiv.org/abs/2612.37019",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "The conclusions rely mainly on reanalysis of published estimates and calibrated simulations, not out-of-sample validation of live trading strategies; the simulated bias, noise, and leakage may differ from real data-generating processes. Leakage-detection years are power-calculated under simplifying assumptions such as index independence. The correctness conditions for doubly robust estimation, the downstream impact of privacy noise, and the real-world performance of EARTH remain untested; the paper's four testable hypotheses, including one runnable on public Sentinel-2 imagery, indicate the results are not yet settled.",
+      "summaryEn": "Using published estimates and a calibrated simulation, the study tests three premises for imagery-based financial signals: coverage correlations do not transfer across cities (sign reversal between Atlanta and Detroit; Cochran's Q = 66.8, I² = 97%); detecting look-ahead leakage requires unrealistic time spans (the published daily out-of-sample R² of 0.0529% would need about 46 years on one index or about 1.4 years across 33 independent indices); and language-model trading agents lose 18.9 percentage points more out-of-sample alpha than point-in-time models (Welch t = -9.69). The author's view is that doubly robust estimation and privacy noise can correct part of the bias in simulation, but the noise cost rises sharply as the privacy budget falls (6% added error at ε = 1; 265% at ε = 0.1). From these results the author derives EARTH, a five-step release protocol: edge extraction on device, anonymised aggregation, reweighting against a probability sample, a time lock admitting only models trained before the forecast date, and a hash-chained log.",
       "features": [
         {
           "id": "artifact:paper",
@@ -65,31 +78,17 @@
           "confidence": 0.9
         }
       ],
-      "domain": "AI × 量化",
-      "tags": [
-        "另类数据",
-        "前视偏差",
-        "覆盖偏差",
-        "数据发布协议",
-        "隐私保护",
-        "卫星影像"
-      ],
-      "titleEn": "Point-in-Time Financial Signals from Satellite, Drone and Wearable Imagery: The EARTH Framework",
-      "id": "3012b39e21ad629c",
-      "limitations": "覆盖偏差结论基于三个公开街景样本的城市间比较，未覆盖其他影像模态或地区；泄漏检测的年限估算依赖数据独立性与特定检验设定。模拟结论建立在已发表覆盖相关性的校准参数上，而非实际部署验证。EARTH协议未经大规模现场测试，四条假设仍待检验，关于AI眼镜与影像提供商的数据披露仅作现状记录，不构成投资建议。",
-      "originalUrl": "https://arxiv.org/abs/2612.37019",
-      "summary": "研究指出，街景影像年龄与社区特征的相关性在城市间不可迁移，且在亚特兰大与底特律符号相反；中等规模的前视泄漏需要多年数据才能检出，常规语言模型交易代理的样本外alpha明显低于时点模型。校准模拟表明，双稳健估计可移除选择偏差，隐私噪声在epsilon=1时仅略增误差，epsilon=0.1时误差大增。作者据此提出EARTH五步发布协议与四条可检验假设。",
-      "descriptionEn": "The study re-analyses published estimates and a calibrated simulation to test three premises about imagery-based financial signals—coverage bias, look-ahead leakage, and correction efficacy—and proposes the five-step EARTH release protocol for point-in-time, privacy-aware and reproducible use.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "该研究重新分析已发表数据并校准模拟，检验覆盖偏差、前视泄漏与修正效果三个前提，提出五步EARTH发布协议，强调时点一致性与隐私预算约束，为多源影像信号的可复现使用提供方法基础。",
-      "contentType": "paper",
+      "whyItMatters": "该研究为量化研究中使用卫星、无人机与可穿戴影像提供了偏差、泄漏与隐私代价的量化边界，并给出可操作的发布协议与四项可检验假设，有助于在部署前识别数据管线风险，而非直接给出交易信号。",
       "originalTitle": "Point-in-Time Financial Signals from Satellite, Drone and Wearable Imagery: The EARTH Framework",
-      "summaryEn": "Street-view imagery age correlates with neighborhood traits in city-specific and sign-reversing ways (Atlanta vs. Detroit, z=-7.38), so coverage bias does not transfer. Detecting a leakage gap equal to a published daily out-of-sample R² of 0.0529% would require about 46 years of data on one index or 1.4 years across 33 independent indices, and standard language-model trading agents lose 18.9 percentage points of alpha out of sample versus point-in-time models. Calibrated simulations show doubly robust estimation removes a 0.08-SD selection bias, while Laplacian noise at epsilon=1 per wearer-day adds 6% to estimation error (265% at epsilon=0.1). The authors derive the five-step EARTH protocol and four testable hypotheses.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "Coverage bias is not transportable: the correlation between Street View imagery age and block-group traits reverses sign between Atlanta and Detroit, so cross-city comparisons need recalibration.",
+        "Look-ahead leakage is hard to detect: reaching the statistical power to detect the published out-of-sample R² gain would require roughly 46 years of data on a single index.",
+        "Calibrated simulations show a doubly robust estimator removes a 0.08-SD selection bias when either model is correct, while Laplace noise at ε = 1 adds 6% to estimation error (265% at ε = 0.1)."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -127,39 +126,52 @@
         "selectionLane": "primary"
       },
       "score": 92.91,
-      "limitationsEn": "Coverage-bias findings rely on three public Street View samples and city comparisons, not other imagery modalities or regions; the leakage-detection horizon assumes data independence and a specific test setup. Simulation results are calibrated to published coverage correlations rather than validated in live deployment. The EARTH protocol has not been tested at scale, four hypotheses remain untested, and the documentation of data released by AI-glasses makers and imagery providers is descriptive only, not investment advice.",
-      "title": "基于卫星、无人机与可穿戴影像的时点金融信号：EARTH框架",
-      "tagsEn": [
-        "alternative data",
-        "look-ahead bias",
-        "coverage bias",
-        "data release protocol",
-        "privacy",
-        "satellite imagery"
-      ],
+      "contentType": "paper",
+      "title": "洞察影像金融信号的三大前提：EARTH框架提出五步发布协议",
       "sourceGroup": "论文",
-      "keyPointsEn": [
-        "Coverage bias does not transfer across cities: the correlation between Street View imagery age and population density reverses sign between Atlanta and Detroit (z=-7.38, p<0.001; I²=97%).",
-        "Look-ahead leakage is hard to detect: a leakage gap equal to the published daily out-of-sample R² of 0.0529% would require about 46 years on one index or 1.4 years across 33 independent indices; standard language-model trading agents lose 18.9 percentage points more alpha out of sample than point-in-time models.",
-        "Calibrated simulation shows a doubly robust estimator removes a 0.08-SD selection bias whenever either model is correct; Laplace noise at epsilon=1 per wearer-day adds 6% to error, rising to 265% at epsilon=0.1."
-      ],
-      "sourceName": "arXiv q-fin",
       "slug": "point-in-time-financial-signals-from-satellite-d-3012b39e21",
-      "whyItMattersEn": "Imagery-based alternative data are increasingly used as financial signals, yet coverage bias, look-ahead leakage and privacy constraints can systematically distort backtests and estimates. The study offers testable diagnostics and a release protocol, reminding researchers to handle these risks explicitly in signal construction and data release.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
-      "keyPoints": [
-        "覆盖偏差不可跨城市迁移：街景影像年龄与人口密度的相关性在亚特兰大和底特律符号相反（z=-7.38，p<0.001；I²=97%）。",
-        "前视泄漏检测能力有限：0.0529%日度样本外R²对应的泄漏缺口约需单指数46年数据，或33个独立指数约1.4年；常规语言模型交易代理的样本外alpha低于时点模型18.9个百分点。",
-        "校准模拟显示双稳健估计器可消除0.08个标准差的的选择偏差，隐私预算epsilon=1时每位使用者每日拉普拉斯噪声使估计误差增加6%，epsilon=0.1时增加265%。"
+      "sourceName": "arXiv q-fin",
+      "limitations": "结论主要依赖已发表估计的再分析与校准模拟，并非对真实交易策略的样本外验证；模拟中的偏差、噪声与泄漏假设可能与实际数据生成过程不符。泄漏检测所需年份由统计功效推算，依赖指数独立等简化条件。双稳健估计的正确性条件、隐私噪声对下游模型的具体影响，以及EARTH协议的实际效果，尚需公开数据（如Sentinel-2）上的实证检验；文中还列出四项可检验假设，表明相关结论尚未定论。",
+      "tagsEn": [
+        "satellite imagery",
+        "wearable devices",
+        "coverage bias",
+        "look-ahead leakage",
+        "EARTH protocol",
+        "privacy noise"
       ],
-      "whyItMatters": "影像类另类数据在金融信号中日益常见，但覆盖偏差、前视泄漏和隐私约束可能系统性扭曲回测与估计。该研究给出可检验的诊断结果与五步发布协议，提醒研究者在信号构建与数据发布中显式处理这些风险。"
-    },
-    {
+      "description": "点出卫星、无人机与可穿戴影像作为金融信号时面临的覆盖偏差不可迁移、前视泄漏难检测、隐私噪声代价三大问题，并据此提出包含时间锁等机制的EARTH发布协议；它把现有实证证据与可检验假设连接起来，提示信号发布前需先控制偏差与泄漏。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "The study sets quantitative bounds on bias, leakage, and privacy costs when satellite, drone, and wearable imagery are used in quantitative research, and offers an actionable release protocol plus four testable hypotheses; its value lies in identifying pipeline risks before deployment rather than issuing trading signals.",
       "discoveredBy": [
-        "arXiv cs.LG",
         "arXiv q-fin"
       ],
+      "titleEn": "Three Premises Behind Imagery-Based Financial Signals and the EARTH Release Protocol",
+      "keyPoints": [
+        "覆盖偏差不可迁移：街景影像年龄与社区特征的相关性在亚特兰大和底特律之间符号相反，跨城市比较需重新校准。",
+        "前视泄漏检测门槛高：已发表的样本外R²增益在单指数上需要约46年数据才能达到同等统计功效。",
+        "校准模拟显示，双稳健估计在任一模型正确时可消除0.08个标准差的选样偏差，但ε=1的拉普拉斯噪声仍使误差增加6%，ε=0.1时达265%。"
+      ],
+      "id": "3012b39e21ad629c",
+      "summary": "研究基于已发表估计与校准模拟，检验影像金融信号的三个前提：覆盖偏差相关性在城市间不可迁移（亚特兰大与底特律的符号反转，Cochran's Q=66.8，I²=97%）；前视泄漏的检测所需时间跨度过大（以已发表日度样本外R² 0.0529%为例，单指数约需46年，33个独立指数约需1.4年）；语言模型交易代理样本外alpha较点时模型多损失18.9个百分点（Welch t=-9.69）。作者观点是，双稳健估计与隐私噪声可在模拟中修正部分偏差，但后者代价随隐私预算降低而急剧上升（ε=1时误差增加6%，ε=0.1时增加265%）。基于这些结果，作者提出EARTH五步发布协议：设备端边缘提取、匿名聚合、对概率样本重加权、仅准入预测日前训练模型的时间锁，以及哈希链日志。"
+    },
+    {
+      "tags": [
+        "量化研究",
+        "订单簿",
+        "队列位置估计",
+        "模仿学习",
+        "限价单执行",
+        "市场微结构"
+      ],
+      "domain": "量化研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "This work frames L2 queue-position tracking as an online estimation problem supervised by L3 order-by-order labels via DAgger. It is useful because it substantially reduces passive limit-order queue-position error at O(1) per-event cost and quantifies biases from fixed-depth truncation and snapshot coalescing.",
+      "originalUrl": "https://arxiv.org/abs/2612.36065",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "Evidence comes from L3 queue states reconstructed by a specific simulator, covering 71 US equities and CME ES futures. Results depend on the availability of L3 supervisory labels, and transfer without historical L3 data is not tested. The snapshot-coalescing degradation and L10 non-FIFO artifacts are observed under controlled conditions; real microstructure, latency, and data-quality issues may alter performance. No trading-cost or profitability evidence is provided.",
+      "summaryEn": "Passive limit-order execution depends on the volume ahead in the price-level queue, which is exact in L3 data but unobservable in aggregated L2 depth. The authors cast L2 queue-position tracking as online estimation supervised by L3 ground-truth labels via DAgger, evaluating on 71 US equities and CME ES futures. A single observable signal matching cancellation size against recent additions, combined with queue-position-weighted loss, cuts median position error, while the effects of L10 truncation and snapshot coalescing are quantified.",
       "features": [
         {
           "id": "artifact:paper",
@@ -195,31 +207,17 @@
           "confidence": 0.87
         }
       ],
-      "domain": "量化研究",
-      "tags": [
-        "订单簿",
-        "队列位置",
-        "限价单执行",
-        "模仿学习",
-        "L2/L3行情",
-        "市场微观结构"
-      ],
-      "titleEn": "Online Queue-Position Estimation from L2 Order Books Supervised by L3 Data",
-      "id": "cabe094dc5bc2730",
-      "limitations": "证据来自基于形式化验证匹配引擎重建的L3真值与71只美股及CME ES期货的离线评估，未涉及实盘执行与真实延迟下的在线部署验证。研究还表明固定深度截断（L10）在日内波幅超过可见深度时会产生虚假的非FIFO成交表象，快照合并（1–100 ms）会降低规模匹配精度，这些均为方法适用边界。论文未报告跨市场、极端流动性情景或监管/交易所规则差异下的稳健性。",
-      "originalUrl": "https://arxiv.org/abs/2612.36065",
-      "summary": "被动限价单成交取决于价格档位队列中位于其前方的挂单量：L3逐笔数据可精确观测，L2按价聚合深度则不可观测，现有L2回测与执行引擎多依赖固定队列比例启发式或忽略撤单。作者在每事件O(1)、亚微秒延迟预算约束下，用L3真值标签经DAgger训练在线队列位置估计器。实验显示，将撤单规模与该档位近期新增量匹配的信号贡献了相对固定规则的大部分精度提升，按队列位置影响d/(Q-s)加权的损失将71只股票面板的中位位置误差从最佳固定规则的6.57%降至2.98%。",
-      "descriptionEn": "The paper casts L2 queue-position tracking as an online estimation problem supervised by L3 order-level ground truth through DAgger sequential imitation learning. Its contribution is identifying a single L2-observable signal—matching cancellation size against recent additions at the level—plus queue-impact-weighted loss, substantially reducing position error across 71 US equities and CME ES futures, which matters for passive limit-order backtesting and execution.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "该研究把L2聚合行情下的队列位置跟踪形式化为在线估计问题，并以L3订单级真值通过DAgger进行顺序模仿学习监督。其新意在于识别“撤单规模与近期新增量匹配”这一单一L2信号，并用队列位置影响加权损失，在71只美股与CME ES期货上显著降低位置误差，对被动限价单回测和执行业务具有直接参考价值。",
-      "contentType": "paper",
+      "whyItMatters": "L2回测和执行引擎常依赖固定队列比例启发式或忽略撤单，可能高估或低估被动成交概率。该工作提供了可在线运行、由L3监督的估计方案，有助于提高L2模拟与执行评估的可靠性，并提示深度截断和快照粒度对结论的影响。",
       "originalTitle": "Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision",
-      "summaryEn": "Passive limit-order fills depend on the volume resting ahead in the price-level queue, which is exact in L3 feeds but unobservable in aggregated L2 depth feeds; existing L2 backtesters and execution engines rely on fixed queue-fraction heuristics or ignore cancellations. Under an O(1)-per-event, sub-microsecond latency budget, the authors train an online queue-position estimator with L3 ground-truth labels via DAgger. A single L2 signal matching cancellation size against recent additions at the level accounts for most of the gain over fixed rules, and weighting the loss by queue-position impact d/(Q-s) cuts median position error across a 71-stock panel from 6.57% (best fixed rule) to 2.98%.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "An online queue-position estimator trained with DAgger operates at O(1) per event within a sub-microsecond latency budget.",
+        "Matching cancellation size to recent additions drives most accuracy gains; queue-position-weighted loss cuts median error from 6.57% (best fixed rule) to 2.98%.",
+        "Fixed-depth truncation (L10) can produce spurious non-FIFO executions when intraday range exceeds visible depth, and snapshot coalescing (1–100 ms) degrades size-matching accuracy."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -254,38 +252,53 @@
         "selectionLane": "primary"
       },
       "score": 82.24,
-      "limitationsEn": "Evidence comes from offline evaluation using L3 ground truth reconstructed by a formally verified matching engine across 71 US equities and CME ES futures; live deployment and real-latency online validation are not covered. The study also shows that fixed-depth truncation (L10) induces spurious non-FIFO execution appearances when intraday range exceeds visible depth, and snapshot coalescing (1–100 ms) degrades size-matching accuracy, both marking the method's applicability limits. Robustness across other markets, extreme liquidity regimes, or differing exchange and regulatory rules is not reported.",
+      "contentType": "paper",
       "title": "利用L3监督在线估计L2订单簿队列位置",
+      "sourceGroup": "论文",
+      "slug": "online-queue-position-estimation-from-level-2-or-cabe094dc5",
+      "sourceName": "arXiv q-fin",
+      "limitations": "证据来自特定模拟引擎重构的L3队列状态，覆盖71只美股与CME ES期货；结果依赖L3监督标签的可得性，未验证在无L3历史数据场景下的迁移效果。快照合并退化与L10非FIFO表象为受控条件下的观察，实际市场微结构、延迟与数据质量问题可能改变表现；文中未提供交易成本或策略盈利性证据。",
       "tagsEn": [
+        "quantitative research",
         "order book",
-        "queue position",
-        "limit order execution",
+        "queue-position estimation",
         "imitation learning",
-        "L2/L3 market data",
+        "limit-order execution",
         "market microstructure"
       ],
-      "sourceGroup": "论文",
-      "keyPointsEn": [
-        "Frames L2 queue-position tracking as online estimation supervised by L3 labels via DAgger sequential imitation learning, subject to an O(1) per-event, sub-microsecond latency budget.",
-        "A single L2-observable signal—matching cancellation size against recent additions at the level—drives most of the accuracy gain over fixed rules.",
-        "Weighting the training loss by queue-position impact d/(Q-s) resolves the misalignment between cancel classification and position tracking, cutting median position error from 6.57% to 2.98% across the 71-stock panel, with a 0.0550 Brier score on non-boundary interior cancellations."
-      ],
-      "sourceName": "arXiv q-fin",
-      "slug": "online-queue-position-estimation-from-level-2-or-cabe094dc5",
-      "whyItMattersEn": "Queue position in a price level directly determines fill probability and timing for passive limit orders, yet most strategy backtesters and execution engines only observe aggregated L2 depth. Replacing fixed queue-fraction assumptions with a lightweight online estimator can reduce systematic bias from invisible cancellations in L2 backtests and provide execution decisions with a more realistic queuing state.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
-      "keyPoints": [
-        "将L2队列位置跟踪建模为由L3标签监督的顺序模仿学习（DAgger）在线估计问题，并受O(1)每事件、亚微秒延迟预算约束。",
-        "单一L2可观测信号——撤单规模与该档位近期新增量的匹配——即可解释相对固定规则的大部分精度提升。",
-        "以队列位置影响d/(Q-s)加权训练损失，缓解撤单分类与位置跟踪之间的目标错位，71只股票面板中位位置误差由6.57%降至2.98%，非边界内部撤单Brier得分为0.0550。"
-      ],
-      "whyItMatters": "被动限价单的排队位置直接决定成交概率与执行时机，而多数策略回测与执行引擎只能读取L2聚合深度。若能用轻量在线估计替代固定队列比例假设，可降低L2回测中由不可见撤单造成的系统性偏差，并为低延迟执行决策提供更贴近真实的排队状态。"
-    },
-    {
+      "description": "新方法将L2订单簿中的队列位置追踪设为在线估计问题，用L3逐笔数据通过DAgger监督训练。其价值在于以O(1)每事件开销显著降低被动限价单的队列位置误差，并揭示固定深度截断与快照合并带来的偏差。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "L2 backtesters and execution engines often rely on fixed queue-fraction heuristics or ignore cancellations, potentially misstating passive fill probabilities. This work offers an online, L3-supervised estimation method that can improve L2 simulation and execution evaluation, and highlights how depth truncation and snapshot granularity affect conclusions.",
       "discoveredBy": [
+        "arXiv cs.LG",
         "arXiv q-fin"
       ],
+      "titleEn": "Online Queue-Position Estimation from L2 Order Books with L3 Supervision",
+      "keyPoints": [
+        "提出基于DAgger的在线队列位置估计器，满足O(1)每事件与亚微秒延迟预算。",
+        "撤单规模与近期新增量匹配的信号驱动了大部分精度提升；队列位置加权损失将中位误差从最佳固定规则的6.57%降至2.98%。",
+        "固定深度截断（L10）在日内波幅超过可见深度时会产生虚假的非FIFO成交表象，快照合并（1–100 ms）会降低规模匹配精度。"
+      ],
+      "id": "cabe094dc5bc2730",
+      "summary": "被动限价单执行依赖价级队列前方的挂单量：L3逐笔数据精确可知，L2聚合深度不可观测。作者将L2队列位置追踪转化为在线估计问题，以L3真实标签经DAgger监督训练，并在71只美股及CME ES期货上评估。结果表明，单一可观测信号（将撤单规模与近期新增量匹配）与队列位置加权损失可大幅降低中位位置误差，同时量化了L10截断与快照合并的退化效应。"
+    },
+    {
+      "tags": [
+        "量化金融",
+        "期权校准",
+        "VIX期权",
+        "标普500期权",
+        "加性过程",
+        "Lévy过程"
+      ],
+      "domain": "量化研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "Proposes a time-inhomogeneous Lévy increment mixture framework for joint calibration of S&P 500 and VIX options with closed-form pricing; it fits market smiles better than Heston, Bates and quintic OU benchmarks and remains effective with a single mixed parameter.",
+      "originalUrl": "https://arxiv.org/abs/2612.37581",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "Evidence rests on the authors' reported market-data results and stated benchmarks; the sample period, error metric definition, backtest length and details of the stability tests are not given. Comparisons are limited to Heston, Bates and quintic OU, with no discussion of alternative joint calibration methods or hedging performance.",
+      "summaryEn": "The authors model the log-price as an additive process whose increments on S&P 500 and VIX maturities are mixtures of infinitely divisible random variables, with closed-form pricing for NIG and CGMY mixtures. On market data, both mixtures fit the two smiles better and faster than Heston, Bates and quintic OU benchmarks; relative to the quintic model, overall calibration error falls by 25%–50% and VIX error by about 60%, while calibration is more than ten times faster. The calibrated law of the mixed parameter remains stable across consecutive trading days. The authors view a single mixed parameter as a parsimonious alternative that preserves flexibility.",
       "features": [
         {
           "id": "artifact:paper",
@@ -321,31 +334,17 @@
           "confidence": 0.87
         }
       ],
-      "domain": "量化研究",
-      "tags": [
-        "标普500",
-        "VIX期权",
-        "联合校准",
-        "Levy增量",
-        "加性过程",
-        "NIG混合"
-      ],
-      "titleEn": "Fast Joint Calibration of S&P 500 and VIX Options via Additive Mixtures",
-      "id": "31a54ac8f78fb3de",
-      "limitations": "结论基于作者报告的市场数据实验，未说明具体样本区间、数据频率与统计检验细节；基准模型仅限于文中比较对象，未与更广泛的联合校准模型比较；闭式定价与快速校准的优势依赖于所采用的NIG/CGMY混合设定，外推到其他市场或极端行情需另行验证。",
-      "originalUrl": "https://arxiv.org/abs/2612.37581",
-      "summary": "该研究将log价格建模为加性过程，增量在标普500与VIX到期日上由无限可分随机变量的混合构成，并展示了NIG与CGMY混合的结果。标普500和VIX期权均具有闭式定价公式，使模型校准非常快。作者报告，在市场数据上加性NIG与CGMY混合对两个波动率微笑的拟合优于Heston、Bates及五次Ornstein-Uhlenbeck等基准模型，且速度更快。",
-      "descriptionEn": "A joint calibration approach based on time-inhomogeneous mixtures of Lévy increments, allowing closed-form pricing of S&P 500 and VIX options while fitting market volatility smiles with both accuracy and speed.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "提出一种基于Levy增量时变混合的联合校准方法，使标普500与VIX期权均可闭式定价，在拟合市场波动率微笑时兼顾速度与精度。",
-      "contentType": "paper",
+      "whyItMatters": "闭式定价与快速校准降低了联合校准两个市场的计算负担，框架具有通用性，适合需要在连续交易日反复校准且关注参数稳定性的量化研究场景。",
       "originalTitle": "Additive Mixtures for Fast S&P 500/VIX Joint Calibration",
-      "summaryEn": "The study models log-prices as an additive process whose increments, defined on S&P 500 and VIX maturity dates, are mixtures of infinitely divisible random variables, with results shown for NIG and CGMY mixtures. Both S&P 500 and VIX options are priced in closed form, making calibration very fast. On market data, the authors report that additive NIG and CGMY mixtures fit both smiles better than comparable benchmarks such as Heston, Bates, and quintic Ornstein–Uhlenbeck models, and are also faster.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "The log-price is an additive process with increments that are mixtures of infinitely divisible laws on the two market maturities; NIG and CGMY mixtures both price S&P 500 and VIX options in closed form.",
+        "Both mixtures fit the two smiles better than Heston, Bates and the quintic OU model; relative to the quintic model they reduce overall error by 25%–50% and VIX error by about 60%.",
+        "Calibration is more than ten times faster than the quintic model, performance remains good when the mixture acts on a single parameter, and the calibrated parameter law is stable across consecutive trading days."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -380,38 +379,51 @@
         "selectionLane": "primary"
       },
       "score": 81.19,
-      "limitationsEn": "Conclusions rely on the authors' reported market-data experiments, without specifying the sample period, data frequency, or statistical testing details; benchmarks are limited to those compared in the paper and not to a broader set of joint calibration models; closed-form pricing and fast calibration depend on the adopted NIG/CGMY mixture specifications and require separate validation for other markets or extreme conditions.",
-      "title": "用加性混合模型实现标普500与VIX期权快速联合校准",
-      "tagsEn": [
-        "S&P 500",
-        "VIX options",
-        "joint calibration",
-        "Lévy increments",
-        "additive process",
-        "NIG mixture"
-      ],
+      "contentType": "paper",
+      "title": "加性混合过程实现标普500与VIX期权快速联合校准",
       "sourceGroup": "论文",
-      "keyPointsEn": [
-        "The framework is general: increments are mixtures of infinitely divisible random variables defined on S&P 500 and VIX maturity dates.",
-        "NIG and CGMY mixtures both yield closed-form option pricing, substantially reducing joint calibration time.",
-        "On market data, compared with the quintic OU model, overall calibration error falls by 25–50% and VIX error by about 60%, while calibration is over ten times faster."
-      ],
-      "sourceName": "arXiv q-fin",
       "slug": "additive-mixtures-for-fast-s-p-500-vix-joint-cal-31a54ac8f7",
-      "whyItMattersEn": "Joint calibration of S&P 500 and VIX options typically involves a trade-off between accuracy and speed; closed-form pricing in this framework could lower calibration costs and enables stability checks of the mixed parameter across trading days.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
-      "keyPoints": [
-        "模型框架一般，增量定义为无限可分随机变量的混合，并在标普500与VIX到期日上定义。",
-        "NIG与CGMY混合均实现期权闭式定价，显著缩短联合校准耗时。",
-        "市场数据上，相比五次OU模型，总体校准误差降低25–50%、VIX误差降低约60%，校准速度提高十倍以上。"
+      "sourceName": "arXiv q-fin",
+      "limitations": "证据基于作者报告的市场数据结果与所列基准，未给出样本区间、误差度量定义、回测长度及参数稳定性检验细节；比较仅限Heston、Bates和五次OU，未讨论其他联合校准方法或对冲表现。",
+      "tagsEn": [
+        "quantitative finance",
+        "option calibration",
+        "VIX options",
+        "S&P 500 options",
+        "additive process",
+        "Lévy process"
       ],
-      "whyItMatters": "联合校准标普500与VIX期权通常面临精度与速度的权衡；该框架提供闭式定价，有望降低校准计算成本，并支持对混合参数进行跨交易日稳定性检查。"
+      "description": "提出基于时变Lévy增量混合的加性过程框架，对标普500和VIX期权进行闭式定价与快速联合校准；新框架在拟合市场微笑曲线上优于Heston、Bates和五次OU基准，且混合参数单参数化仍有效。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "Closed-form pricing and fast calibration reduce the computational burden of jointly calibrating two markets; the general framework suits quantitative workflows that recalibrate daily and care about parameter stability.",
+      "discoveredBy": [
+        "arXiv q-fin"
+      ],
+      "titleEn": "Additive Mixtures for Fast Joint Calibration of S&P 500 and VIX Options",
+      "keyPoints": [
+        "对数价格为加性过程，其在两个市场到期日上的增量为无限可分随机变量的混合，NIG与CGMY混合均可闭式定价标普500和VIX期权。",
+        "相比Heston、Bates与五次OU模型，两种混合对两条微笑曲线拟合更好，且相对五次模型整体误差降25%–50%、VIX误差降约60%。",
+        "校准速度比五次模型快十倍以上，且混合仅作用于单个参数时表现仍好，校准参数分布跨交易日稳定。"
+      ],
+      "id": "31a54ac8f78fb3de",
+      "summary": "作者构建对数价格的加性过程，其增量在标普500与VIX到期日上为无限可分随机变量的混合，并给出NIG与CGMY混合的闭式定价结果。市场数据上，两种混合模型对两条微笑曲线的拟合优于Heston、Bates和五次OU基准，且速度更快；与五次模型相比，整体校准误差降低25%–50%，VIX误差降低约60%，速度提高十倍以上。混合参数校准后的分布跨连续交易日保持稳定。作者认为建模为混合单一参数提供了简约替代，同时保持灵活性。"
     },
     {
-      "discoveredBy": [
-        "arXiv cs.LG"
+      "tags": [
+        "动作分块",
+        "视觉语言动作模型",
+        "机器人操作",
+        "推理延迟",
+        "动作修订"
       ],
+      "domain": "AI 研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "This study asks how vision-language-action models executing action chunks under inference latency should decide which actions in an incoming chunk are already outdated. The author selects a start index from measured wrist motion and available queue capacity, then corrects retained action targets using a sliding history of wrist positions; at about 300 ms latency, QueST grasp success improves from 3.9% to 89.1% and SMOLVLA release success from 1.4% to 62.5%.",
+      "originalUrl": "https://arxiv.org/abs/2611.35684",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "Evidence is mainly from the LIBERO benchmark and a limited set of tasks; the headline figures correspond respectively to QueST and the same SMOLVLA recovery policy and should not be extrapolated directly to all robots, tasks, or latency conditions. The author explicitly notes that selecting a suitable recovery maneuver may require additional contact-state or object-geometry information even when the policy retains the ability to complete the task, so wrist motion alone is insufficient for choosing recovery. No validation across physical platforms, different latency distributions, or long-term operation is provided.",
+      "summaryEn": "Fact: Across three policy classes on LIBERO, the author reports consistent benefits, with large gains at about 300 ms latency for QueST grasping and SMOLVLA release. Author's view: the effect of skipping a predicted prefix depends on motion executed during inference, and discarding outdated actions can remove a completed approach or an initial lift needed to release a stalled gripper, or leave too few commands over short prediction horizons. The author further suggests that stall onset provides a natural boundary for replanning and pre-contact action supervision, while choosing an appropriate recovery maneuver may require additional contact-state or object-geometry information.",
       "features": [
         {
           "id": "artifact:paper",
@@ -436,30 +448,17 @@
           "confidence": 1.0
         }
       ],
-      "domain": "AI 研究",
-      "tags": [
-        "视觉语言动作模型",
-        "动作块执行",
-        "机器人操作",
-        "异步控制",
-        "推理延迟"
-      ],
-      "titleEn": "Deciding When to Revisit an Action Chunk via Wrist Motion and Queue Capacity",
-      "id": "4bc91ba3df54d35e",
-      "limitations": "证据主要来自所述抓取与释放实验以及LIBERO上的三类策略，未说明样本量、任务分布和跨机器人迁移结果；作者明确承认，腕部运动只能指示何时重审预测，选择合适恢复动作可能需要额外接触状态或物体几何信息，即使策略仍具完成任务能力。",
-      "originalUrl": "https://arxiv.org/abs/2611.35684",
-      "summary": "事实：在约300毫秒延迟下，该方法将QueST抓取成功率从3.9%提升至89.1%，将同一SmolVLA恢复策略的释放成功率从1.4%提升至62.5%，并在LIBERO上的三类策略中观察到一致收益。作者观点：跳过预测前缀并非总是有益，需要结合执行中的腕部运动与队列容量来决定重审起点，并修正保留动作的目标。作者还认为，停滞起点可作为重规划与接触前动作监督的自然边界。",
-      "descriptionEn": "For the problem of outdated action-chunk prefixes in asynchronous VLA execution, the paper shows that skipping the prefix depends on the motion actually executed during inference, and proposes selecting the start index from measured wrist motion and available queue capacity while correcting retained targets using a sliding wrist-position history to improve grasp and release success.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "针对视觉-语言-动作模型异步执行中动作块前缀已过时的问题，论文指出跳过前缀的效果取决于推理期间实际执行的运动，并提出依据实测腕部运动和可用队列容量选择起始索引、用腕部位置滑动历史修正保留目标，改善抓取与释放成功率。",
-      "contentType": "paper",
+      "whyItMatters": "该方法针对VLA异步执行中的延迟与动作过期问题，不依赖特定延迟重训练，提供了一种可跨策略复用的修订时机判断与目标校正思路。它提示：在动作分块操作中，是否跳过预测前缀应结合实际运动状态判断，而不是只追求预测连续性；同时，停滞信息可用于界定重规划或接触前监督的边界。",
       "originalTitle": "When to Revisit a Decision: Feedback and Revision in Action-Chunked Manipulation",
-      "summaryEn": "Fact: at roughly 300 ms latency, the method raises QueST grasp success from 3.9% to 89.1% and the release success of the same SmolVLA recovery policy from 1.4% to 62.5%, with consistent benefits across three policy classes on LIBERO. The authors' view is that skipping predicted prefixes is not always beneficial and should be decided using executed wrist motion and queue capacity, while retained action targets should be corrected. They further suggest that the onset of a stall can serve as a natural boundary for replanning and pre-contact action supervision.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "Use measured wrist motion, rather than a fixed inference-delay cutoff, to identify which prefixes of a new action chunk are outdated.",
+        "Choose the start index from available queue capacity to avoid leaving too few retained commands to sustain execution under short prediction horizons.",
+        "Correct retained action targets with a sliding history of wrist positions; at about 300 ms latency, QueST grasp success rises from 3.9% to 89.1%, and release success under the same SMOLVLA recovery policy rises from 1.4% to 62.5%."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -491,37 +490,50 @@
         "selectionLane": "primary"
       },
       "score": 78.11,
-      "limitationsEn": "Evidence comes mainly from the reported grasp and release experiments and three policy classes on LIBERO, without stated sample sizes, task distributions, or cross-robot transfer results; the authors explicitly note that wrist motion only identifies when to revise a prediction, and choosing a good recovery maneuver may require additional contact-state or object-geometry information even when the policy retains the ability to complete the task.",
-      "title": "按腕部运动与队列容量决定动作块何时重审",
-      "tagsEn": [
-        "vision-language-action models",
-        "action-chunk execution",
-        "robot manipulation",
-        "asynchronous control",
-        "inference latency"
-      ],
+      "contentType": "paper",
+      "title": "动作分块操作中何时修订决策：用腕部运动判断过期动作",
       "sourceGroup": "论文",
-      "keyPointsEn": [
-        "At the same inference delay, skipping the predicted prefix can avoid repeating a completed approach yet may discard the initial lift needed to release a stalled gripper.",
-        "The method selects a start index from measured wrist motion and available queue capacity, corrects retained action targets with a sliding wrist-position history, and requires no delay-specific retraining.",
-        "Stall onset is treated as a boundary for replanning and pre-contact action supervision, but choosing an appropriate recovery maneuver may still need contact-state or object-geometry information."
-      ],
-      "sourceName": "arXiv cs.LG",
       "slug": "when-to-revisit-a-decision-feedback-and-revision-4bc91ba3df",
-      "whyItMattersEn": "Delay and outdated prefixes during asynchronous action-chunk execution directly affect manipulation outcomes such as grasping and release; the work offers a start-index selection and target-correction approach without delay-specific retraining, relevant to robot manipulation policies that must sustain execution over short prediction horizons.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
-      "keyPoints": [
-        "相同推理延迟下，跳过预测前缀可避免重复已完成接近，也可能丢弃解除夹爪卡滞所需的初始抬升。",
-        "方法从实测腕部运动与可用队列容量选择起始索引，并用腕部位置滑动历史修正保留动作目标，且无需针对延迟重新训练。",
-        "停滞发生点被作者视为重规划与接触前动作监督的边界，但选择合适恢复动作可能仍需接触状态或物体几何信息。"
+      "sourceName": "arXiv cs.LG",
+      "limitations": "证据主要来自LIBERO基准和有限任务，且关键数字分别对应QueST与同一SMOLVLA恢复策略，不能直接外推到所有机器人、任务或延迟条件。作者明确指出，即使策略仍具备完成任务的能力，选择合适恢复动作也可能需要额外接触状态或物体几何信息，仅凭腕部运动尚不足以决定恢复策略。研究未提供跨真实平台、不同延迟分布或长期运行的验证。",
+      "tagsEn": [
+        "action chunking",
+        "vision-language-action models",
+        "robot manipulation",
+        "inference latency",
+        "action revision"
       ],
-      "whyItMatters": "动作块异步执行时的延迟与过时前缀会直接影响抓取和释放等操作结果；该工作提供了不依赖延迟专项重训练的起始索引选择与目标修正思路，对需要维持短预测视野下连续执行的机器人操作策略具有参考价值。"
-    },
-    {
+      "description": "该研究关注视觉-语言-动作模型在推理延迟下执行动作分块时，如何判断新分块里哪些动作已过期。作者提出用实测腕部运动与可用队列容量选择起始索引，并用腕部位置滑动历史校正保留目标；在约300 ms延迟下，QueST抓取成功率从3.9%升至89.1%，SMOLVLA释放成功率从1.4%升至62.5%。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "The method addresses latency and action staleness in asynchronous VLA execution without delay-specific retraining, offering a revision-timing and target-correction approach intended to be reusable across policies. It indicates that whether to skip a predicted prefix should depend on actual motion state rather than prediction continuity alone, and that stall information can mark boundaries for replanning or pre-contact supervision.",
       "discoveredBy": [
         "arXiv cs.LG"
       ],
+      "titleEn": "When to Revisit a Decision: Using Wrist Motion to Identify Outdated Actions in Action-Chunked Manipulation",
+      "keyPoints": [
+        "以实测腕部运动判断新动作分块中哪些前缀已过期，而非仅按固定推理延迟截断。",
+        "用可用队列容量决定起始索引，避免短预测视野下保留指令过少、无法维持连续执行。",
+        "用腕部位置滑动历史校正保留动作目标；约300 ms延迟下QueST抓取成功率由3.9%升至89.1%，同一SMOLVLA恢复策略释放成功率由1.4%升至62.5%。"
+      ],
+      "id": "4bc91ba3df54d35e",
+      "summary": "事实：在LIBERO上，作者报告三种策略类别均有一致收益，且约300 ms延迟下抓取与释放成功率显著提升。作者观点：跳过预测前缀的效果取决于推理期间实际执行的运动，单纯丢弃过期动作可能丢掉完成中的抬升或导致指令不足。作者进一步指出，停滞起点可作为重规划和接触前动作监督的自然边界，但选择合适恢复动作可能需要接触状态或物体几何信息。"
+    },
+    {
+      "tags": [
+        "世界-动作模型",
+        "分布匹配蒸馏",
+        "动作精化",
+        "闭环控制",
+        "推理加速"
+      ],
+      "domain": "金融研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "For sequential world-action models that predict future videos before generating actions, CA-DMD and RAR mitigate condition mismatch during distillation and add action-gradient feedback, substantially lowering inference latency while maintaining manipulation performance.",
+      "originalUrl": "https://arxiv.org/abs/2612.36925",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "Evidence is limited to the abstract-reported experiments on RoboTwin 2.0, LIBERO, and LIBERO-Plus and a specific-GPU latency comparison; statistical significance, failure cases, cross-hardware generalization, and full comparisons with other acceleration methods are not provided, and component ablations for CA-DMD and RAR are still needed.",
+      "summaryEn": "World-Action Models (WAMs) integrate world prediction with action generation but incur high latency from iterative sampling in closed-loop control. The authors propose CoRe-WAM, which uses Condition-Aligned Distribution Matching Distillation (CA-DMD) to share the student-generated future and a vector-Jacobian product to propagate action-matching gradients back to the video generator, together with Recurrent Action Refinement (RAR) that reuses the previous chunk's final action latent. Experiments report competitive manipulation performance on RoboTwin 2.0, LIBERO, and LIBERO-Plus while reducing mean inference latency per recurrent chunk from 5443.70 ms to 281.38 ms on an NVIDIA PRO 6000 GPU, a 19.35× speedup.",
       "features": [
         {
           "id": "artifact:paper",
@@ -546,30 +558,17 @@
           "confidence": 1.0
         }
       ],
-      "domain": "金融研究",
-      "tags": [
-        "世界-动作模型",
-        "分布匹配蒸馏",
-        "循环动作细化",
-        "机器人操作",
-        "推理加速"
-      ],
-      "titleEn": "CoRe-WAM: Condition-Aligned Distillation and Recurrent Action Refinement for Efficient World-Action Models",
-      "id": "1655468fe9cfb7d3",
-      "limitations": "证据来自原文报告的 RoboTwin 2.0、LIBERO 和 LIBERO-Plus 实验，未证明跨机器人平台、真实硬件或长时程任务的泛化性。加速数字依赖特定教师模型与 NVIDIA PRO 6000 GPU，不能直接外推到其他硬件或实现。摘要未给全任务成功率、失败案例或分布，也未详述 RAR 细化的额外开销与稳定性边界。",
-      "originalUrl": "https://arxiv.org/abs/2612.36925",
-      "summary": "世界-动作模型先预测未来视频、再据此生成动作，但迭代采样导致闭环控制延迟高。论文指出直接分支式 DMD 存在训练与推理条件不一致、视频分布匹配缺少动作级反馈的问题，因此提出 CA-DMD 与 RAR。作者在 RoboTwin 2.0、LIBERO 与 LIBERO-Plus 上报告了有竞争力的操作性能和明显降低的推理时延。",
-      "descriptionEn": "CoRe-WAM addresses the high iterative-sampling latency of sequential World-Action Models in closed-loop control by combining Condition-Aligned Distribution Matching Distillation with Recurrent Action Refinement, enabling few-step student generation of future video and actions under shared student-generated futures. The source reports competitive manipulation performance and substantially lower inference latency on RoboTwin 2.0 and other benchmarks, which is relevant to low-la",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "CoRe-WAM 针对串行式世界-动作模型在闭环控制中迭代采样延迟高的问题，提出条件对齐的分布匹配蒸馏与循环动作细化，使学生在共享学生生成未来视频的条件下完成视频与动作两阶段的少步生成。原文在 RoboTwin 2.0 等基准上报告了与教师模型相当的操作性能及显著降低的推理时延，对需要低延迟闭环控制的机器人操作场景有参考价值。",
-      "contentType": "paper",
+      "whyItMatters": "该工作针对顺序式WAM蒸馏中的条件错配和缺乏动作反馈问题，为闭环控制场景降低推理延迟提供了可复用的训练与推理思路。",
       "originalTitle": "CoRe-WAM: Condition-Aligned Distillation and Recurrent Action Refinement for Efficient World-Action Models",
-      "summaryEn": "World-Action Models first predict future videos and then generate actions conditioned on them, but iterative sampling makes closed-loop control slow. The paper identifies training-inference condition mismatch and the lack of action-level feedback in action matching under a direct branch-wise DMD adaptation, and proposes CA-DMD and RAR. The authors report competitive manipulation performance with notably reduced inference latency on RoboTwin 2.0, LIBERO, and LIBERO-Plus.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "CA-DMD makes the action sampler, teacher, and fake action score models share the same student-generated future, reducing train-inference condition mismatch.",
+        "A vector-Jacobian product propagates action distribution-matching gradients back to the video generator, providing action-level feedback for predicted futures.",
+        "RAR builds a proposal from the preceding chunk's final action latent and refines the noise-perturbed proposal under the current video prediction."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -603,37 +602,51 @@
         "selectionLane": "primary"
       },
       "score": 76.82,
-      "limitationsEn": "Evidence comes from the source-reported experiments on RoboTwin 2.0, LIBERO, and LIBERO-Plus; generalization to other robot platforms, real hardware, or long-horizon tasks is not established. The speedup figures depend on the specific teacher model and an NVIDIA PRO 6000 GPU and should not be transferred directly to other hardware or implementations. The abstract does not provide full task-wise success rates, failure cases, distributions, or a detailed account of RAR refinement overhead and stability boundaries.",
-      "title": "CoRe-WAM：条件对齐蒸馏与循环动作细化加速世界-动作模型",
-      "tagsEn": [
-        "World-Action Models",
-        "Distribution Matching Distillation",
-        "Recurrent Action Refinement",
-        "Robot Manipulation",
-        "Inference Acceleration"
-      ],
+      "contentType": "paper",
+      "title": "CoRe-WAM：条件对齐蒸馏与循环动作精化加速世界-动作模型",
       "sourceGroup": "论文",
-      "keyPointsEn": [
-        "CA-DMD shares the same student-generated future across the action sampler and both teacher and fake action score models, mitigating the mismatch between ground-truth video conditioning during action matching and student-generated futures at inference.",
-        "A vector-Jacobian product propagates the action distribution-matching gradient through the action sampler to the video generator, adding downstream action feedback beyond video distribution matching.",
-        "During inference, RAR builds a proposal from the final action latent of the preceding chunk and refines a noise-perturbed proposal under the current video prediction; the source reports mean inference latency per recurrent chunk on RoboTwin 2.0 falling from 5443.70 ms to 281.38 ms, about 19.35x speedup."
-      ],
-      "sourceName": "arXiv cs.LG",
       "slug": "core-wam-condition-aligned-distillation-and-recu-1655468fe9",
-      "whyItMattersEn": "If reproducible, this approach could lower closed-loop inference latency for sequential World-Action Models while retaining video-prediction constraints on action generation, offering a more deployable path for high-frequency robot manipulation.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
-      "keyPoints": [
-        "CA-DMD 让学生生成未来视频同时用于动作采样器及教师、假动作分数模型，缓解动作匹配沿用真值视频条件而推理时使用学生生成未来所造成的条件错配。",
-        "通过向量-雅可比积把动作分布匹配梯度经动作采样器回传到视频生成器，使视频预测能获得下游动作反馈，而不仅依赖视频分布匹配。",
-        "RAR 在推理阶段以前一动作块的最终动作潜变量构造提议，并在当前视频预测下对噪声扰动提议进行细化；原文报告 RoboTwin 2.0 上每循环块平均推理时延由 5443.70 ms 降至 281.38 ms，约 19.35 倍加速。"
+      "sourceName": "arXiv cs.LG",
+      "limitations": "证据仅来自摘要所述RoboTwin 2.0、LIBERO和LIBERO-Plus实验及特定GPU延迟对比，未提供统计显著性、失败案例、跨硬件泛化或与其他加速方法的完整对照；CA-DMD和RAR各组件贡献也需消融验证。",
+      "tagsEn": [
+        "world-action models",
+        "distribution matching distillation",
+        "action refinement",
+        "closed-loop control",
+        "inference acceleration"
       ],
-      "whyItMatters": "若结果可复现，该方法可降低串行世界-动作模型的闭环推理延迟，同时保留视频预测对动作生成的约束，为高频机器人操作提供更可部署的实现路径。"
+      "description": "针对先预测未来视频再生成动作的顺序式世界-动作模型，提出CA-DMD与RAR，缓解蒸馏时条件错配并引入动作梯度反馈，在保持操作性能的同时显著降低推理延迟。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "The work addresses condition mismatch and missing action feedback in sequential WAM distillation, offering a reusable training and inference approach for reducing latency in closed-loop control.",
+      "discoveredBy": [
+        "arXiv cs.LG"
+      ],
+      "titleEn": "CoRe-WAM: Condition-Aligned Distillation and Recurrent Action Refinement for Efficient World-Action Models",
+      "keyPoints": [
+        "CA-DMD让动作采样器、教师与假动作打分模型共享同一学生生成未来，减少训练与推理的条件不一致。",
+        "通过VJP将动作分布匹配梯度回传至视频生成器，为预测未来提供动作层反馈。",
+        "RAR在推理时以前一块最终动作潜变量构造提案，并在当前视频预测下精化加噪提案。"
+      ],
+      "id": "1655468fe9cfb7d3",
+      "summary": "世界-动作模型（WAM）在闭环控制中因迭代采样而延迟较高。作者提出CoRe-WAM，用条件对齐的分布匹配蒸馏（CA-DMD）共享学生生成未来，并通过向量-雅可比积把动作匹配梯度传回视频生成器，同时用循环动作精化（RAR）复用前一块动作潜变量。实验报告在RoboTwin 2.0等基准上保持有竞争力的操作性能，并将每循环块平均推理延迟从5443.70 ms降至281.38 ms（19.35倍加速）。"
     },
     {
-      "discoveredBy": [
-        "arXiv q-fin"
+      "tags": [
+        "配对交易",
+        "变点检测",
+        "在线监测",
+        "均值回归",
+        "协整",
+        "统计套利"
       ],
+      "domain": "量化研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "The paper formalizes the timing of breakdowns and recoveries in cointegration as an online change-point detection problem, proposing a sequential procedure that flags transitions between strong and weak mean reversion in the spread, with theoretical guarantees and strategy-level empirical validation.",
+      "originalUrl": "https://arxiv.org/abs/2612.35567",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "Evidence is bounded by the paper's datasets and experimental setup, without detailed robustness across other markets or sample periods; Sharpe gains depend on specific detection windows, thresholds and execution assumptions and cannot be generalized into a universal return guarantee. Theory addresses detection delay for sequential testing and does not bound performance under model misspecification, permanent loss of cointegration, or trading-cost shocks.",
+      "summaryEn": "Pairs trading profits rely on timely mean reversion of the spread between cointegrated assets, but crises, structural breaks and regime shifts can temporarily break the relationship, causing prolonged drawdowns before it abruptly re-emerges. The authors model the operational question of when to pause and when to resume as online change-point detection, proposing a sequential monitoring procedure that flags the earliest transition between strong and weak mean reversion, covering both known and historically estimated hedge ratios. They derive expected detection delay guarantees and show the procedure is minimax-unimprovable up to logarithmic terms; empirically, feeding detector signals into a live strategy yields a marked Sharpe ratio improvement over the unmonitored standard implementation.",
       "features": [
         {
           "id": "artifact:paper",
@@ -669,31 +682,18 @@
           "confidence": 0.9
         }
       ],
-      "domain": "量化研究",
-      "tags": [
-        "配对交易",
-        "变点检测",
-        "均值回归",
-        "协整",
-        "序贯监控",
-        "策略风险控制"
-      ],
-      "titleEn": "Pairs Trading from a Change Point Perspective: Online Monitoring of Mean-Reversion Regime Switches",
-      "id": "908231db8cb94971",
-      "limitations": "结论基于作者构建的序贯检测框架与其实证策略回测；理论保证针对预期检测延迟，但未涵盖检测误报率、交易成本、市场冲击及参数估计误差对实盘表现的影响。夏普比率改善仅来自特定样本与策略设定，不能外推为对所有配对或所有市场环境均成立，也不构成投资建议。",
-      "originalUrl": "https://arxiv.org/abs/2612.35567",
-      "summary": "配对交易依赖价差的及时均值回归，但金融危机与结构断裂会使协整关系暂时失效并导致长时间回撤。作者将暂停与恢复策略的决策建模为在线变点检测，提出序贯监控程序以尽早标记均值回归强弱状态的切换。理论上给出预期检测延迟的强保证并证明其达到极小极大意义下的近最优（差对数项）；实证将检测信号嵌入配对交易策略，夏普比率较未监控的标准实现明显提升。",
-      "descriptionEn": "The study formalizes the operational dilemma of when to pause and resume pairs trading as an online change point detection problem, proposing a sequential monitoring procedure that flags the earliest switch of the spread between strong and weak mean reversion. Its novelty is theoretical detection-delay guarantees for both known and historically estimated hedge ratios, and it shows improved Sharpe ratio when signals are embedded in a live strategy, offering practical value for",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "该研究将配对交易中“何时暂停、何时恢复”的操作难题形式化为在线变点检测问题，提出序贯监控程序以识别价差从强均值回归到弱均值回归的最早切换。其新意在于为对冲比率已知或需从历史数据估计两种情形提供理论检测延迟保证，并通过实盘策略回测显示夏普比率改善，对管理协整关系断裂风险具有实用价值。",
-      "contentType": "paper",
+      "whyItMatters": "为配对交易提供可操作的退出与再进入时点判据，帮助规避关系断裂期的持续回撤，并在关系恢复后及时重启，从而把状态监测纳入策略风险控制。",
       "originalTitle": "Pairs Trading: A Change Point Perspective",
-      "summaryEn": "Pairs trading relies on timely mean reversion of the spread, but financial crises and structural breaks can temporarily break cointegration and cause prolonged drawdowns. The authors model pause and resume decisions as online change point detection and propose a sequential monitoring procedure to flag earliest switches between strong and weak mean-reversion states. They derive strong guarantees on expected detection delay and show minimax near-optimality up to logarithmic terms; empirically, incorporating detector signals into a pairs trading strategy markedly improves the Sharpe ratio over an unmonitored standard implementation.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "Frames pairs-trading pause/resume decisions as online change-point detection, proposing a sequential procedure that flags the earliest transition between strong and weak mean-reversion states.",
+        "Provides strong expected detection-delay guarantees and shows the procedure is unimprovable up to logarithmic terms under a minimax criterion.",
+        "Accommodates both known and historically estimated hedge ratios; empirical results report a marked Sharpe ratio gain over the unmonitored baseline.",
+        "Fact versus author view: temporary breakdown and abrupt re-emergence of cointegration is the paper's problem setup, while the Sharpe improvement is a reported result under specific experiments."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -729,39 +729,52 @@
         "selectionLane": "primary"
       },
       "score": 76.69,
-      "limitationsEn": "Conclusions rest on the authors' sequential detection framework and empirical strategy backtest; theoretical guarantees concern expected detection delay but do not cover false alarm rates, transaction costs, market impact, or parameter estimation error in live trading. Sharpe ratio gains come from a specific sample and strategy design and should not be generalized to all pairs or market regimes, nor treated as investment advice.",
-      "title": "变点视角下的配对交易：在线监控均值回归状态切换",
+      "contentType": "paper",
+      "title": "配对交易中的变点检测：暂停与恢复策略的序贯监测",
+      "sourceGroup": "论文",
+      "slug": "pairs-trading-a-change-point-perspective-908231db8c",
+      "sourceName": "arXiv q-fin",
+      "limitations": "证据边界限于论文所用数据集与实验设定，未在文中给出跨市场、跨样本期的稳健性验证细节；夏普比率改善依赖特定检测窗口、阈值与执行假设，不能直接外推为普遍收益保证。理论基础针对序贯检测的检测延迟，未涵盖模型误设、协整关系永久消失或交易成本冲击下的表现上限。",
       "tagsEn": [
         "pairs trading",
-        "change point detection",
+        "change-point detection",
+        "online monitoring",
         "mean reversion",
         "cointegration",
-        "sequential monitoring",
-        "strategy risk control"
+        "statistical arbitrage"
       ],
-      "sourceGroup": "论文",
-      "keyPointsEn": [
-        "Formalizes pause and resume decisions in pairs trading as online change point detection, with a sequential monitoring procedure that flags the earliest switch of spread mean reversion between strong and weak states.",
-        "The framework accommodates both a priori known hedge ratios and hedge ratios that must be estimated from historical data.",
-        "Theoretically derives strong guarantees on expected detection delay and proves the procedure is minimax unimprovable up to logarithmic terms."
+      "description": "该研究将配对交易中协整关系断裂与恢复的时机问题形式化为在线变点检测问题，提出可序贯监测价差均值回归强弱转换的检测流程，并在理论保证与策略回测两方面验证其价值。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "Offers an operable exit and re-entry criterion for pairs trading, helping avoid persistent drawdowns during relationship breakdowns and restart promptly after recovery, integrating state monitoring into risk control.",
+      "discoveredBy": [
+        "arXiv q-fin"
       ],
-      "sourceName": "arXiv q-fin",
-      "slug": "pairs-trading-a-change-point-perspective-908231db8c",
-      "whyItMattersEn": "Cointegration can break temporarily during crises or regime shifts, exposing pairs trading to prolonged drawdowns, while linkages can reappear suddenly during recovery. A detector that timely signals pause and resume can help control risk exposure and re-entry timing, though empirical evidence is limited to the authors' strategy backtest.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "titleEn": "Change-Point Detection in Pairs Trading: Sequential Monitoring for Pausing and Resuming",
       "keyPoints": [
-        "将配对交易中的暂停与恢复决策形式化为在线变点检测问题，序贯监控程序可标记价差均值回归由强转弱或由弱转强的最早切换。",
-        "框架兼容对冲比率先验已知与需从历史数据估计两种情景。",
-        "理论上推导了预期检测延迟的强保证，并证明该程序在极小极大意义下至多差对数项即不可改进。"
+        "将配对交易暂停/恢复决策形式化为在线变点检测问题，提出序贯监测流程以标记均值回归强弱状态的最早转换。",
+        "理论分析给出期望检测延迟的强保证，并论证该流程在极小极大准则下至多差对数项即不可改进。",
+        "方法兼容对冲比率先验已知与需历史估计两种实操设定；实证将检测信号接入策略后，夏普比率较未监测基线明显改善。",
+        "作者观点与事实区分：协整关系可能暂时断裂并骤然恢复是该文的问题设定，夏普比率改善为作者在特定实验中的报告结果。"
       ],
-      "whyItMatters": "协整关系在危机或制度转换期可能暂时断裂，导致配对交易承受 prolonged 回撤；同时关系又可能在恢复期突然重现。能够及时发出暂停与恢复信号的检测器有助于控制风险敞口并把握重新入场时机，但文中实证仅基于其设定的策略回测。"
+      "id": "908231db8cb94971",
+      "summary": "配对交易的盈利依赖协差价差及时均值回归，但金融危机、结构性断裂和状态转换会使协整关系暂时失效，带来长期回撤，随后又可能骤然恢复。作者把“何时暂停、何时恢复”的运营问题建模为在线变点检测，提出检测价差由强均值回归转为弱均值回归及其反向转换的最早时刻的序贯监测流程，并同时覆盖对冲比率已知与需由历史数据估计两种情形。理论上给出期望检测延迟保证，并证明该流程在极小极大意义下至多相差对数项即不可改进；实证中把检测信号接入配对交易策略，报告夏普比率相较未监测标准实现明显提升。"
     },
     {
-      "discoveredBy": [
-        "arXiv cs.CL",
-        "arXiv cs.LG"
+      "tags": [
+        "编码智能体",
+        "安全推理",
+        "漏洞修复",
+        "LLM智能体",
+        "代码安全"
       ],
+      "domain": "AI 研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "The study introduces PurpAgent Harness, which translates repository evidence into explicit security obligations to guide verification and repair, and trains PurpAgent 27B to natively perform both coding and security-review roles. Its novelty lies in integrating security reasoning into the original coding trajectory rather than relying on post-hoc review.",
+      "originalUrl": "https://arxiv.org/abs/2612.37651",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "Results mainly come from the SusVibes benchmark and author-reported red-teaming, so they do not establish general effectiveness across other codebases, real development workflows, or unknown attackers; third-party red-teaming remains limited, and long-term maintenance and generalization evidence is absent.",
+      "summaryEn": "Facts: The study evaluates PurpAgent Harness and the 27B model on SusVibes, reporting gains in joint functional and security pass rate (SecPass) and functional pass rate (FuncPass), while third-party red-teaming shows an increased proportion of secure applications. Authors' view: They argue that translating repository evidence into explicit security obligations and letting a single model natively perform coding and security-review roles can support successful repair within a limited execution budget.",
       "features": [
         {
           "id": "artifact:paper",
@@ -808,30 +821,18 @@
           "confidence": 0.8
         }
       ],
-      "domain": "AI 研究",
-      "tags": [
-        "AI安全",
-        "编码代理",
-        "安全推理",
-        "软件漏洞",
-        "监督微调"
-      ],
-      "titleEn": "PurpAgent: Embedding Security Reasoning and Bidirectional Repair into Coding Agents",
-      "id": "56d1648d845021c1",
-      "limitations": "证据主要来自SusVibes基准、七个LLM后端和第三方红队测试，尚不能外推到所有仓库、编程语言、依赖环境或真实生产部署；SecPass绝对值仍较低（17.74%），且安全应用比例55.0%意味着仍有近半未达标。论文未提供长期维护成本、误报代价或不同威胁模型下的全面证据，结果也受所测试代理框架和预算设定影响。",
-      "originalUrl": "https://arxiv.org/abs/2612.37651",
-      "summary": "论文提出PurpAgent Harness，将仓库证据转化为显式安全义务，嵌入编码代理的原始轨迹以指导验证和修复。作者报告，在SusVibes上，该框架相对mini-SWE-agent在七个后端上提升SecPass 2.15至14.52个百分点，FuncPass大体持平或改善；PurpAgent 27B在相同框架下达到36.56% FuncPass和17.74% SecPass，较基座模型分别提升11.29和6.99个百分点，并在同规模开源模型中两项指标领先。第三方红队测试显示，使用PurpAgent 27B时安全应用比例从35.0%升至55.0%。",
-      "descriptionEn": "This work introduces PurpAgent Harness, which embeds security reasoning into the original coding trajectory, and trains PurpAgent 27B to perform both coding and security-review roles. Its novelty lies in using explicit security obligations to guide verification and repair; its value is improving joint functional and security pass rates under a limited execution budget.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "该工作提出PurpAgent Harness，将安全推理嵌入编码代理的原始轨迹，并训练PurpAgent 27B实现编码与安全审查双角色。新意在于用显式安全义务指导验证和修复；价值在于有限执行预算下提升功能通过率与安全通过率的联合表现。",
-      "contentType": "paper",
+      "whyItMatters": "为编码智能体提供可操作的安全义务反馈，有助于在功能实现的同时降低漏洞引入风险，并缓解修复受执行预算限制的问题。",
       "originalTitle": "PurpAgent: Integrating Security Reasoning into Coding Agents",
-      "summaryEn": "The paper proposes PurpAgent Harness, which translates repository evidence into explicit security obligations and embeds them in the original coding trajectory to guide verification and repair. The authors report that on SusVibes, the harness improves SecPass by 2.15 to 14.52 percentage points over mini-SWE-agent across seven backends while generally maintaining or improving FuncPass; within the same harness, PurpAgent 27B reaches 36.56% FuncPass and 17.74% SecPass, improving over its base model by 11.29 and 6.99 percentage points and leading comparable-size open-source models on both metrics. Third-party red-teaming shows the proportion of Secure Apps rises from 35.0% to 55.0% with PurpAgent 27B.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "PurpAgent Harness translates repository evidence into explicit security obligations that guide verification and repair in the original coding trajectory.",
+        "On SusVibes, the Harness improves SecPass by 2.15–14.52 percentage points across seven LLM backends while generally maintaining or improving FuncPass.",
+        "Under the same Harness, PurpAgent 27B achieves 36.56% FuncPass and 17.74% SecPass, improving over its base model by 11.29 and 6.99 percentage points, respectively.",
+        "In third-party red-teaming, the proportion of secure applications rises from 35.0% to 55.0% with PurpAgent 27B."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -865,37 +866,52 @@
         "selectionLane": "primary"
       },
       "score": 76.19,
-      "limitationsEn": "The evidence mainly comes from the SusVibes benchmark, seven LLM backends, and third-party red-teaming; it cannot be generalized to all repositories, programming languages, dependency environments, or production deployments. The absolute SecPass remains low (17.74%), and a Secure Apps proportion of 55.0% means nearly half still fail. The paper does not provide comprehensive evidence on long-term maintenance cost, false-positive costs, or different threat models, and results depend on the tested agent harness and budget settings.",
-      "title": "普珀智能体：在编码代理中融入安全推理与双向修复",
+      "contentType": "paper",
+      "title": "PurpAgent将安全推理融入编码智能体，提升功能与安全联合通过率",
+      "sourceGroup": "论文",
+      "slug": "purpagent-integrating-security-reasoning-into-co-56d1648d84",
+      "sourceName": "arXiv cs.LG",
+      "limitations": "结果主要来自SusVibes基准及作者报告的红队测试，尚不能据此推断对其他代码库、真实开发流程或未知攻击者的普遍有效性；第三方红队测试仍有限，且未提供长期维护与泛化证据。",
       "tagsEn": [
-        "AI security",
         "coding agents",
         "security reasoning",
-        "software vulnerabilities",
-        "supervised fine-tuning"
+        "vulnerability repair",
+        "LLM agents",
+        "code security"
       ],
-      "sourceGroup": "论文",
-      "keyPointsEn": [
-        "PurpAgent Harness turns repository evidence into explicit security obligations and guides verification and repair within the original coding trajectory, rather than treating security review as a separate post-hoc step.",
-        "On SusVibes, SecPass improves by 2.15 to 14.52 percentage points across seven backends while FuncPass is generally maintained or improved, indicating that security gains do not systematically trade off functionality.",
-        "PurpAgent 27B is trained via mutual supervised fine-tuning on synthesized coding and security-review trajectories, natively serving both roles in one model, reaching 36.56% FuncPass and 17.74% SecPass."
+      "description": "该研究提出PurpAgent Harness，通过将仓库证据转化为显式安全义务来指导验证与修复，并训练PurpAgent 27B模型以原生承担编码与安全审查双重角色。新意在于在同一编程轨迹中融合安全推理，而非事后单独审查。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "Providing coding agents with actionable security-obligation feedback can help reduce vulnerability introduction while implementing functionality and mitigate repair constraints under limited execution budgets.",
+      "discoveredBy": [
+        "arXiv cs.CL",
+        "arXiv cs.LG"
       ],
-      "sourceName": "arXiv cs.LG",
-      "slug": "purpagent-integrating-security-reasoning-into-co-56d1648d84",
-      "whyItMattersEn": "Functionally correct code is not necessarily secure. This work turns security review into executable obligations and repair feedback for coding agents, helping reduce functionally passing but vulnerable implementations under limited execution budgets and offering a reference for reliability evaluation of automated software development.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "titleEn": "PurpAgent Integrates Security Reasoning into Coding Agents, Improving Joint Functional and Security Pass Rates",
       "keyPoints": [
-        "PurpAgent Harness将仓库证据转为显式安全义务，并在原编码轨迹中引导验证和修复，而非独立于编码过程做事后审查。",
-        "在SusVibes上，七种后端下SecPass提升2.15至14.52个百分点，FuncPass大体维持或改善，说明安全增强未普遍牺牲功能。",
-        "PurpAgent 27B通过合成的编码与安全审查轨迹做双向监督微调，单模型原生承担编码与安全审查两种角色，FuncPass 36.56%、SecPass 17.74%。"
+        "PurpAgent Harness将仓库证据转化为显式安全义务，并在原编码轨迹中指导验证与修复。",
+        "在SusVibes上，Harness在七个LLM后端上使SecPass提升2.15–14.52个百分点，FuncPass总体保持或提升。",
+        "PurpAgent 27B在相同Harness下达到36.56% FuncPass与17.74% SecPass，较基座模型分别提升11.29与6.99个百分点。",
+        "第三方红队测试中，使用PurpAgent 27B的安全应用比例从35.0%升至55.0%。"
       ],
-      "whyItMatters": "功能正确不等于安全正确。该工作把安全审查变成编码代理可执行的义务与修复反馈，有助于在有限执行预算内减少功能通过但存在漏洞的实现，对自动化软件开发的可靠性评估有参考价值。"
+      "id": "56d1648d845021c1",
+      "summary": "事实：研究在SusVibes上评估了PurpAgent Harness与27B模型，报告了功能与安全联合通过率（SecPass）及功能通过率（FuncPass）的提升，第三方红队测试也显示安全应用比例上升。作者观点：他们认为将仓库证据转化为显式安全义务、并让单一模型原生承担编码与安全审查角色，可在有限执行预算内支持成功修复。"
     },
     {
-      "discoveredBy": [
-        "arXiv cs.CL"
+      "tags": [
+        "文本转SQL",
+        "数据合成",
+        "执行精度",
+        "监督微调",
+        "强化学习"
       ],
+      "domain": "AI 研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "BridgeSQL proposes a downstream data-curation framework that combines code-driven database population with multi-model peer review over execution results, addressing the synthesis-execution gap in from-scratch text-to-SQL data with structurally rich schemas but under-informative databases. It makes execution accuracy a more reliable screening signal and supports both supervised fine-tuning and reinforcement learning from verifiable rewards.",
+      "originalUrl": "https://arxiv.org/abs/2612.36467",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "Evidence comes from a 7B model, seven cross-domain benchmarks, one SFT recipe, average execution accuracy comparisons, and GRPO improvements; per-benchmark results, variance, and statistical significance are not provided. The match between code-populated databases and real databases, the cost and error of multi-model review, and generalization to larger models, other synthesis pipelines, or production settings are not validated.",
+      "summaryEn": "Fact: from-scratch text-to-SQL synthesis pipelines often produce structurally rich schemas and candidate queries but lack sufficiently informative populated databases, limiting execution-grounded curation. The authors introduce BridgeSQL with two mechanisms—code-driven database population and execution-grounded peer review—and report 60.1% average execution accuracy across seven cross-domain benchmarks with a 7B model under the same SFT recipe, exceeding SynSQL-2.5M's 58.2%, with GRPO RLVR raising it to 61.7%. View: BridgeSQL can serve as a pipeline-agnostic downstream stage that uses execution agreement to screen candidates and construct training targets for both SFT and RLVR.",
       "features": [
         {
           "id": "artifact:paper",
@@ -931,30 +947,17 @@
           "confidence": 1.0
         }
       ],
-      "domain": "AI 研究",
-      "tags": [
-        "文本到SQL",
-        "数据合成",
-        "执行验证",
-        "数据库填充",
-        "强化学习"
-      ],
-      "titleEn": "BridgeSQL: Closing the Synthesis-Execution Gap in Text-to-SQL Data Curation",
-      "id": "abd0b4d91df2f3b4",
-      "limitations": "摘要仅报告七个跨领域基准上的平均执行准确率，未提供基线对比之外的消融、统计显著性或方差信息；机制依赖LLM生成代码和多模型一致性筛选，其成本、失败模式及对模型能力的敏感性未在摘要中说明；结果基于7B模型和作者自定义数据规模，能否推广至其他模型、语言或数据库类型仍需验证。",
-      "originalUrl": "https://arxiv.org/abs/2612.36467",
-      "summary": "BridgeSQL针对从零合成文本到SQL数据时存在的合成-执行鸿沟，设计了代码驱动数据库填充和执行结果多模型同行评审两个机制。作者报告，在7B模型上使用相同监督微调配方时，BridgeSQL-48k在七个跨领域基准上取得60.1%平均执行准确率，高于SynSQL-2.5M的58.2%；基于GRPO的强化学习进一步将其提升至61.7%。上述结果来自作者自述的实验，反映的是执行准确率这一指标下的表现。",
-      "descriptionEn": "BridgeSQL is a pipeline-agnostic data curation framework that fills empty schemas with LLM-generated code and screens candidate queries via multi-model agreement on execution results, so curated data can support both supervised fine-tuning and reinforcement learning from verifiable rewards.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "BridgeSQL提出一种流水线无关的数据整理框架，通过代码驱动数据库填充与执行结果多模型同行评审，弥补从零合成中数据库信息不足导致的合成-执行鸿沟，使整理所得数据同时支持监督微调与可验证奖励强化学习。",
-      "contentType": "paper",
+      "whyItMatters": "若数据库填充不足，候选查询的执行结果难以提供可靠监督；BridgeSQL通过代码驱动填充与执行结果一致性评审，使数据策展更贴近可执行、可验证的训练目标，并支持SFT与RLVR两类训练路线。",
       "originalTitle": "BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation",
-      "summaryEn": "BridgeSQL addresses the synthesis-execution gap in from-scratch Text-to-SQL data synthesis with two mechanisms: code-driven database population and execution-grounded peer review. The authors report that under the same supervised fine-tuning recipe on a 7B model, BridgeSQL-48k reaches 60.1% average execution accuracy across seven cross-domain benchmarks, above the 58.2% of SynSQL-2.5M, and GRPO-based reinforcement learning raises it to 61.7%. These are author-reported results measured by execution accuracy.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "BridgeSQL is positioned as a pipeline-agnostic, execution-grounded downstream stage targeting the lack of sufficiently informative databases alongside rich schemas and candidate queries.",
+        "Its two mechanisms are code-driven database population, which turns empty schemas into realistic large-scale databases, and execution-grounded peer review, which uses multi-model agreement over execution results to screen candidates and construct training targets.",
+        "On a 7B model with the same SFT recipe, BridgeSQL-48k reaches 60.1% average execution accuracy on seven cross-domain benchmarks versus SynSQL-2.5M's 58.2%, and GRPO-based RLVR raises it to 61.7%."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -986,37 +989,50 @@
         "selectionLane": "primary"
       },
       "score": 75.59,
-      "limitationsEn": "The abstract reports only average execution accuracy on seven cross-domain benchmarks, without ablations beyond the baseline comparison, statistical significance, or variance information; the mechanisms rely on LLM-generated code and multi-model agreement, whose cost, failure modes, and sensitivity to model capability are not detailed; results are based on a 7B model and an author-defined data scale, so generalization to other models, languages, or database types remains to be verified.",
-      "title": "BridgeSQL：以执行验证弥合文本到SQL数据合成鸿沟",
+      "contentType": "paper",
+      "title": "BridgeSQL以执行落地数据策展弥合文本转SQL合成执行鸿沟",
+      "sourceGroup": "论文",
+      "slug": "bridgesql-bridging-the-synthesis-execution-gap-i-abd0b4d91d",
+      "sourceName": "arXiv cs.CL",
+      "limitations": "证据来自7B模型、7个跨域基准与特定SFT配方下的平均执行精度对比和GRPO提升；未提供各基准细分结果、方差或统计显著性，未说明代码填充数据库与真实数据库的分布差距及多模型评审的成本与误差，也未验证更大模型、其他合成流程或生产环境泛化。",
       "tagsEn": [
         "Text-to-SQL",
         "data synthesis",
-        "execution verification",
-        "database population",
+        "execution accuracy",
+        "supervised fine-tuning",
         "reinforcement learning"
       ],
-      "sourceGroup": "论文",
-      "keyPointsEn": [
-        "Code-driven database population transforms empty schemas into realistic large-scale databases that supply informative data for execution grounding",
-        "Execution-grounded peer review uses multi-model agreement on execution results to screen candidates and construct training targets",
-        "The curated data supports both supervised fine-tuning and reinforcement learning from verifiable rewards, with a 7B model lifting average execution accuracy from 60.1% to 61.7%"
-      ],
-      "sourceName": "arXiv cs.CL",
-      "slug": "bridgesql-bridging-the-synthesis-execution-gap-i-abd0b4d91d",
-      "whyItMattersEn": "The work links data curation with execution verification as a reusable downstream stage, targeting the lack of populated databases that limits execution-grounded training and offering more reliable training targets for supervised fine-tuning and reinforcement learning in Text-to-SQL.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
-      "keyPoints": [
-        "代码驱动数据库填充将空模式转为大规模现实数据库，为执行验证提供信息充足的底层数据",
-        "执行结果多模型同行评审用于筛选候选查询并构建训练目标",
-        "所整理数据同时支持监督微调与可验证奖励强化学习，7B模型平均执行准确率从60.1%提升至61.7%"
-      ],
-      "whyItMatters": "该工作把数据整理阶段与执行验证结合起来，针对合成数据常因数据库内容匮乏而难以支撑训练的问题提供可复用的下游环节，为文本到SQL模型的监督微调和强化学习提供更可靠的训练目标。"
-    },
-    {
+      "description": "BridgeSQL提出下游数据策展框架，通过代码驱动填充数据库与基于执行结果的多模型评审，缓解从零合成Text-to-SQL数据时结构丰富但数据库信息不足的合成-执行鸿沟，使执行精度成为更可靠的筛选信号，并同时支持监督微调与可验证奖励强化学习。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "Insufficient database population can make execution results an unreliable supervision signal; BridgeSQL uses code-driven population and execution-based agreement review to align curation with executable, verifiable training targets and to support both SFT and RLVR training routes.",
       "discoveredBy": [
         "arXiv cs.CL"
       ],
+      "titleEn": "BridgeSQL closes the text-to-SQL synthesis-execution gap with execution-grounded data curation",
+      "keyPoints": [
+        "BridgeSQL定位为与上游流程无关的执行落地下游阶段，针对结构化模式与候选查询缺少足够信息数据库的问题。",
+        "核心机制一为代码驱动数据库填充，将空模式转化为真实、大规模数据库；机制二为执行落地同行评审，利用多模型在执行结果上的一致性筛选候选并构造训练目标。",
+        "在7B模型、相同SFT配方下，BridgeSQL-48k在7个跨域基准上平均执行精度为60.1%，高于SynSQL-2.5M的58.2%，GRPO强化学习后达到61.7%。"
+      ],
+      "id": "abd0b4d91df2f3b4",
+      "summary": "事实：现有从零合成Text-to-SQL数据流程常产生结构丰富的模式与候选查询，却缺少信息量充足的填充数据库，导致执行落地策展受限。作者提出BridgeSQL，包含代码驱动数据库填充与执行落地同行评审两个机制，并在7B模型上以相同SFT配方在7个跨域基准上达到60.1%平均执行精度，高于SynSQL-2.5M的58.2%，GRPO强化学习进一步提升至61.7%。观点：BridgeSQL可作为合成流程的通用下游阶段，利用执行一致性筛选候选并构造训练目标，同时服务于SFT和RLVR。"
+    },
+    {
+      "tags": [
+        "LLM智能体",
+        "量化交易",
+        "基准评估",
+        "记忆与技能",
+        "纸面交易"
+      ],
+      "domain": "AI × 量化",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "SortinoStreet provides a unified environment supporting stocks, ETFs, and options in broker-connected paper-trading and local backtest modes, paired with the DayWeave reference harness that organizes daily trading routines through agent-maintained memory and skills while preserving model autonomy over research and execution. To rule out prior knowledge of market outcomes, evaluation is strictly limited to post-release market periods, testing whether LLM agents can sustain tra",
+      "originalUrl": "https://arxiv.org/abs/2612.36412",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "The study relies on an author-built evaluation environment and a specific set of models, with evaluation periods restricted to post-release windows, so generalizability is bounded by the sample period and model scope. The paper reports that some models can be profitable but sustained profitability is difficult, without providing long-term robustness evidence across markets or asset classes, nor addressing real-trading frictions such as slippage, latency, and compliance constraints.",
+      "summaryEn": "The paper notes that existing LLM trading benchmarks rely on simplified market assumptions and may be confounded by models' prior knowledge of market outcomes. The authors introduce the SortinoStreet environment and DayWeave reference harness, evaluating leading proprietary and open-weight models on post-release market periods. Results show some LLM agents can trade profitably, but sustained profitability remains challenging.",
       "features": [
         {
           "id": "artifact:paper",
@@ -1085,31 +1101,17 @@
           "confidence": 0.8
         }
       ],
-      "domain": "AI × 量化",
-      "tags": [
-        "LLM智能体",
-        "量化交易",
-        "金融基准评测",
-        "模拟盘",
-        "回测",
-        "记忆机制"
-      ],
-      "titleEn": "SortinoStreet: Evaluating Persistent LLM Traders Against the Tape",
-      "id": "2511996afa42e036",
-      "limitations": "该卡只依据所给摘要，未获得具体模型名称、样本规模、回撤、风险调整收益和统计显著性等信息，无法判断盈利结果的大小与稳健性。模拟盘与回测仍不等于真实资金交易，未涵盖全部市场摩擦、流动性和合规约束；仅选取发布后时段也不能完全排除先验知识或其他混杂因素。文中结果不应被理解为可复制的投资表现或投资建议。",
-      "originalUrl": "https://arxiv.org/abs/2612.36412",
-      "summary": "SortinoStreet是一个面向股票、ETF和期权交易的统一环境，提供券商连接的模拟盘与本地回测两种模式；配套的DayWeave参考框架通过智能体维护的记忆和技能组织每日交易流程，同时保留模型在研究与执行上的自主性。研究只使用模型发布后的市场时段进行评估，以降低先验知识干扰。作者报告部分LLM智能体能够盈利，但持续盈利仍具挑战，并指出可从敞口、运行间一致性和决策间隔等行为维度分析自主交易智能体。",
-      "descriptionEn": "The study introduces SortinoStreet, a unified trading environment for stocks, ETFs, and options in broker-connected paper-trading and local backtesting modes, together with DayWeave, a reference harness that organizes daily routines through agent-maintained memory and skills. It evaluates leading proprietary and open-weight models only on post-release markets to reduce the influence of prior knowledge and asks whether agent trading can remain profitable under persistent const",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "该研究推出SortinoStreet统一交易环境与DayWeave参考框架，支持在券商连接的模拟盘与本地回测中开展股票、ETF和期权交易，并以模型发布后的市场时段评估来排除先验市场知识的影响。其价值在于把LLM智能体连续多日的记忆、研究与执行置于更接近真实约束的交易条件中检验。",
-      "contentType": "paper",
+      "whyItMatters": "该工作将 LLM 智能体的评估从简化假设和潜在数据泄露场景，推进到尊重现实约束且排除先验知识的持续交易环境，为研究长时程自主智能体在金融决策中的记忆、一致性和执行能力提供了更可信的测试基础。",
       "originalTitle": "SortinoStreet: Evaluating Persistent LLM Traders Against the Tape",
-      "summaryEn": "SortinoStreet is a unified environment for stock, ETF, and option trading with broker-connected paper-trading and local backtesting modes; its DayWeave reference harness structures daily trading routines through agent-maintained memory and skills while preserving model autonomy over research, memory, and execution. Evaluations use strictly post-release market periods to reduce the impact of prior knowledge about outcomes. The authors report that some LLM agents can trade profitably, but sustained profitability remains challenging, and they analyze behavior through exposure, run-to-run consistency, and decision intervals.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "SortinoStreet unifies stock, ETF, and option trading in both broker-connected paper-trading and local backtest modes.",
+        "The DayWeave reference harness organizes daily trading routines through agent-maintained memory and skills.",
+        "Evaluation is strictly limited to post-release market periods to exclude the influence of prior knowledge."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -1149,38 +1151,51 @@
         "selectionLane": "primary"
       },
       "score": 74.84,
-      "limitationsEn": "This card relies only on the supplied summary and lacks model names, sample sizes, drawdowns, risk-adjusted returns, and statistical significance, so the magnitude and robustness of reported profitability cannot be assessed. Paper trading and backtesting are not equivalent to real-money trading and do not cover all market frictions, liquidity, and compliance constraints; restricting evaluation to post-release periods also cannot fully rule out prior knowledge or other confounders. The results should not be read as reproducible investment performance or investment advice.",
-      "title": "SortinoStreet：评估持久化LLM交易智能体的市场表现",
+      "contentType": "paper",
+      "title": "SortinoStreet：在真实市场约束下评估持续交易的LLM智能体",
+      "sourceGroup": "论文",
+      "slug": "sortinostreet-evaluating-persistent-llm-traders--2511996afa",
+      "sourceName": "arXiv cs.CL",
+      "limitations": "研究基于作者自建的评估环境与特定模型集合，评估时段限定在模型发布后，结论的普适性受样本区间和模型范围限制；论文仅报告部分模型可实现盈利且持续盈利困难，未提供跨市场、跨资产类别的长期稳健性证据，也未涉及实盘交易中的滑点、延迟与合规约束。",
       "tagsEn": [
         "LLM agents",
         "quantitative trading",
-        "financial benchmarks",
-        "paper trading",
-        "backtesting",
-        "memory mechanisms"
+        "benchmark evaluation",
+        "memory and skills",
+        "paper trading"
       ],
-      "sourceGroup": "论文",
-      "keyPointsEn": [
-        "The environment covers both paper trading and local backtesting while supporting stocks, ETFs, and options, making trading consequences visible under more realistic constraints.",
-        "DayWeave organizes daily routines through agent-maintained memory and skills without removing the model's control over research, memory, and execution.",
-        "Using only post-release market periods is a design intended to mitigate the risk that LLMs already know market outcomes."
+      "description": "SortinoStreet 提供了一个统一环境，支持股票、ETF 和期权在券商纸面交易与本地回测模式下运行，并配套 DayWeave 参考框架，让智能体通过自我维护的记忆和技能组织日常交易流程，同时保留模型在研究与执行上的自主权。为排除模型对市场结果的先验知识，评估严格限定在模型发布后的市场时段进行，从而检验 LLM 智能体能否在现实约束下持续交易。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "This work advances LLM agent evaluation from simplified assumptions and potential data leakage toward a persistent trading environment that respects realistic constraints and excludes prior knowledge, offering a more credible testbed for studying memory, consistency, and execution in long-horizon autonomous financial agents.",
+      "discoveredBy": [
+        "arXiv cs.CL"
       ],
-      "sourceName": "arXiv cs.CL",
-      "slug": "sortinostreet-evaluating-persistent-llm-traders--2511996afa",
-      "whyItMattersEn": "It addresses a key gap in evaluating LLM financial agents: existing benchmarks often rely on simplified market assumptions, and models may possess prior knowledge of market outcomes. Including persistent memory, positions, and execution across days in a unified evaluation helps clarify whether agents can sustain performance under realistic constraints.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "titleEn": "SortinoStreet: Evaluating Persistent LLM Traders Against the Tape",
       "keyPoints": [
-        "环境同时覆盖模拟盘与本地回测，并统一支持股票、ETF与期权，便于在较真实约束下观察交易后果。",
-        "DayWeave用智能体自维护的记忆与技能组织日常交易流程，但不剥夺模型对研究、记忆和执行的决定权。",
-        "仅在模型发布后的市场时段评估，是针对LLM可能预先知晓市场结果这一风险的缓解设计。"
+        "SortinoStreet 统一支持股票、ETF 和期权的券商纸面交易与本地回测两种模式。",
+        "DayWeave 参考框架通过智能体自主维护的记忆与技能组织日常交易例行流程。",
+        "评估严格限定在模型发布后的市场时段，以排除先验知识对结果的干扰。"
       ],
-      "whyItMatters": "它回应了LLM金融智能体评估中的一个关键缺口：现有基准常依赖简化市场假设，且模型可能带有市场结果先验知识。将连续多日的记忆、仓位和执行纳入统一评估，有助于更清楚地判断智能体能否在现实约束下维持交易表现。"
+      "id": "2511996afa42e036",
+      "summary": "论文指出，现有 LLM 交易基准依赖简化市场假设，且模型可能已知市场结果，难以判断智能体能否在现实约束下持续交易。作者提出 SortinoStreet 环境与 DayWeave 参考框架，并在模型发布后的市场时段评估主流闭源与开源模型。结果显示部分 LLM 智能体能盈利，但持续盈利仍然困难。"
     },
     {
-      "discoveredBy": [
-        "arXiv q-fin"
+      "tags": [
+        "量化金融",
+        "隐含波动率",
+        "美式期权",
+        "局部波动率",
+        "Transformer",
+        "期权定价"
       ],
+      "domain": "量化研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "The new method uses a Transformer to learn the mapping from an American option chain directly to pseudo-European implied volatilities and residual carry, replacing per-contract fitting with repeated numerical American pricing. It moves numerical American pricing into offline training and enables single-pass inference, with a higher share of out-of-sample contracts repricing inside quoted spreads.",
+      "originalUrl": "https://arxiv.org/abs/2612.37692",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "The evidence comes from a specific out-of-sample backtest on 19 US equities in 2025, with no robustness evidence across markets, asset classes, or stress periods. Repricing inside the quoted spread does not equal actual market execution or hedging performance, nor does it prove dominance over all classical calibration methods; the Transformer prior relies on historical market data and sampling assumptions for interest rates, carry, discrete dividends, and bid-ask quotes. Under the shared local volatility assumption the calibration problem itself is ill-conditioned, and the method approximates marginal posterior quantiles, so its error and sensitivity to prior specification and training samples still need independent testing.",
+      "summaryEn": "Under a shared local volatility assumption, the authors train a Transformer on prior American option chains generated from a historical market volatility surface model combined with samplers for interest rates, carry curves, discrete dividends, and bid-ask quotes, and use it to output pseudo-European implied volatilities and residual carry in one forward pass. They report that on out-of-sample 2025 chains across 19 US equities, more than 99% of contracts reprice inside the quoted spread; on near-the-money Puts beyond three months, where assuming constant volatility gives the largest bias, the share is 98% versus 88% for the classical procedure, with CPU inference more than an order of magnitude faster.",
       "features": [
         {
           "id": "artifact:paper",
@@ -1216,31 +1231,17 @@
           "confidence": 0.9
         }
       ],
-      "domain": "量化研究",
-      "tags": [
-        "美式期权",
-        "隐含波动率曲面",
-        "局部波动率",
-        "去美式化",
-        "神经网络",
-        "量化金融"
-      ],
-      "titleEn": "Neural De-Americanisation for Implied Volatility Surface Construction",
-      "id": "266f93d9d0055ed2",
-      "limitations": "结论基于作者构建的生成式先验与2025年19只美股的样本外期权链，未提供更广泛市场、资产类别或不同市场状态下的验证，样本覆盖有限。99%与98%的重定价比例依赖所采用的逐合约常数波动率基线程序，且报告中未给出不同持有成本假设、股息处理与报价噪声敏感性下的完整误差分布。Transformer输出为后验分位数近似而非精确数值解，其可靠性受训练先验与真实市场分布失配、样本外制度变化影响。推理加速是相对传统数值美式定价程序而言，训练与数据生成成本未计入。",
-      "originalUrl": "https://arxiv.org/abs/2612.37692",
-      "summary": "美式期权的提前行权溢价使隐含波动率曲面构建需要先“去美式化”，传统做法逐合约拟合常数波动率并反复数值定价。作者在共享局部波动率假设下，将美式期权链到伪欧式隐含波动率与残差持有成本的映射用Transformer直接学习，训练数据来自历史市场数据学习到的生成式波动率曲面模型并叠加利率、持有成本、离散股息与买卖价差的先验采样。实验报告显示，在19只美股2025年样本外期权链上，超过99%的合约可在买卖价差内重定价；近月价内平值附近、到期超过三个月的看跌期权该比例为98%，传统程序为88%，且CPU推理快一个数量级以上。",
-      "descriptionEn": "The work learns a direct map from American option chains to pseudo-European implied volatilities and residual carry under a shared local volatility assumption, moving the computationally demanding numerical American pricing and ill-conditioned inverse calibration into offline training. Its value is that a single forward pass can de-Americanise a real option chain, improving repricing within quoted spreads on 2025 out-of-sample data while making CPU inference much faster.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "提出用神经网络直接学习从美式期权链到伪欧式隐含波动率与残差持有成本的映射：在共享局部波动率假设下，将计算密集的数值美式定价与逆问题标定转移到离线训练阶段。其价值在于单次前向推理即可对真实期权链去美式化，在2025年样本外数据上提升报价区间内的重定价比例，并显著加快CPU推理速度。",
-      "contentType": "paper",
+      "whyItMatters": "隐含波动率曲面构造需要从美式报价得到伪欧式价格；若能在保持重定价精度的同时大幅降低计算成本，相关流程更易扩展到大规模期权链。",
       "originalTitle": "Neural De-Americanisation for Implied Volatility",
-      "summaryEn": "Early-exercise premiums in American quotes require de-Americanisation before an implied volatility surface can be built, and the classical procedure fits a separate constant volatility per contract with repeated numerical American pricing. Under a shared local volatility assumption, the authors train a transformer to approximate marginal posterior quantiles of implied volatility and carry; the training prior combines a generative volatility surface model learned from historical market data with samplers for interest rate and carry curves, discrete dividends, and bid-ask quotes. On 2025 out-of-sample chains across 19 US equities, over 99% of contracts reprice inside the quoted spread; for near-the-money puts beyond three months the share is 98% versus 88% under the classical procedure, and CPU inference is more than an order of magnitude faster.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "The method learns a direct mapping from an American option chain to pseudo-European implied volatilities and residual carry, so de-Americanisation is done in one forward pass while numerical American pricing is moved to offline training data generation.",
+        "On out-of-sample 2025 chains across 19 US equities, the authors report over 99% of contracts repricing inside the quoted spread; for near-the-money Puts beyond three months, the share is 98% versus 88% for the classical procedure.",
+        "CPU inference is more than an order of magnitude faster than the classical procedure, but the gains depend on the prior construction, training data, and local volatility assumption."
+      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6090,
+        "comparisonCohortSize": 6124,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
@@ -1276,40 +1277,52 @@
         "selectionLane": "primary"
       },
       "score": 74.19,
-      "limitationsEn": "Results rely on the authors' generative prior and 2025 out-of-sample chains for 19 US equities, with limited coverage of other markets, asset classes, or market regimes. The 99% and 98% repricing shares depend on the contract-by-contract constant volatility baseline, and complete error distributions under alternative carry assumptions, dividend treatments, and quote noise are not reported. Transformer outputs are posterior quantile approximations rather than exact numerical solutions, so reliability depends on prior-market mismatch and regime shifts. Reported speedups are relative to numerical American pricing and exclude training and data-generation costs.",
-      "title": "神经方法一次性去除美式期权溢价以构建隐含波动率曲面",
-      "tagsEn": [
-        "American options",
-        "implied volatility surface",
-        "local volatility",
-        "de-Americanisation",
-        "neural networks",
-        "quantitative finance"
-      ],
+      "contentType": "paper",
+      "title": "神经去美式化：直接学习从美式期权链到隐含波动率",
       "sourceGroup": "论文",
-      "keyPointsEn": [
-        "Recasts de-Americanisation under shared local volatility as a supervised mapping that outputs implied volatility and carry posterior quantiles in one forward pass.",
-        "The training prior combines a generative volatility surface model learned from historical market data with samplers for rates, carry, discrete dividends, and bid-ask quotes, shifting numerical American pricing into offline data generation.",
-        "The authors report that over 99% of contracts in 2025 out-of-sample chains across 19 US equities reprice inside the quoted spread, and 98% for near-the-money puts beyond three months versus 88% for the classical procedure.",
-        "Author view: moving the American pricing burden into training yields more than an order-of-magnitude faster CPU inference, a gain conditional on training-prior alignment with real market distributions."
-      ],
-      "sourceName": "arXiv q-fin",
       "slug": "neural-de-americanisation-for-implied-volatility-266f93d9d0",
-      "whyItMattersEn": "Implied volatility surfaces underpin much research on pricing, hedging, and volatility strategies, and early-exercise premia systematically distort pseudo-European implied volatilities. If the approach is robust on real chains, researchers and market makers could reduce the cost of contract-by-contract de-Americanisation while retaining local volatility smile and term structure; the reported results are empirical and are not investment advice.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T05:00:00+00:00",
-      "keyPoints": [
-        "将共享局部波动率下的去美式化问题转为监督学习映射，一次前向传播输出隐含波动率与持有成本的后验分位数。",
-        "训练先验由历史波动率曲面的生成式模型与利率、持有成本、离散股息、买卖价差采样器组合而成，使数值美式定价在离线数据生成阶段完成。",
-        "报告称样本外2025年19只美股期权链中超过99%的合约可在报价价差内重定价；近月、价内平值看跌、剩余期限超三个月的合约比例为98%，传统程序为88%。",
-        "作者观点：该方法通过把美式定价负担移入训练，使CPU推理速度提升一个数量级以上；这一收益取决于训练先验与真实市场分布的一致性。"
+      "sourceName": "arXiv q-fin",
+      "limitations": "证据来自 19 只美国股票、2025 年样本外期权链的特定回测设置，未提供跨市场、跨资产类别或压力时期的稳健性证据。重定价落入报价价差内不等于市场成交或对冲表现，也未证明优于所有经典校准方法；Transformer 先验依赖历史市场数据与利率、carry、离散股息和买卖报价的采样假设。共享局部波动率假设下的校准问题本身病态，方法近似的是边际后验分位数，其误差和对先验设定、训练样本的敏感性仍需独立检验。",
+      "tagsEn": [
+        "quantitative finance",
+        "implied volatility",
+        "American options",
+        "local volatility",
+        "Transformer",
+        "option pricing"
       ],
-      "whyItMatters": "隐含波动率曲面是许多定价、风险对冲与波动率策略研究的基础，而美式期权的提前行权溢价会系统性地扭曲伪欧式隐含波动率。若方法在真实期权链上稳健，研究者和做市商可在保持局部波动率微笑与期限结构的同时，大幅降低逐合约去美式化的计算成本；但文中结果属于实证表现，不构成任何交易或投资建议。"
+      "description": "新方法用 Transformer 直接学习美式期权链到伪欧式隐含波动率与残差 carry 的映射，替代逐合约拟合并反复数值定价的传统流程。它把美式定价计算移到离线训练，实现单次前向推理，且在样本外期权链上重定价落在买卖价差内的比例更高。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "Implied volatility surface construction needs pseudo-European prices from American quotes; if repricing accuracy can be maintained while greatly reducing computational cost, the workflow becomes easier to scale to large option chains.",
+      "discoveredBy": [
+        "arXiv q-fin"
+      ],
+      "titleEn": "Neural De-Americanisation: Learning Direct Mappings from American Option Chains to Implied Volatility",
+      "keyPoints": [
+        "方法直接学习美式期权链到伪欧式隐含波动率与残差 carry 的映射，推理时单次前向即可完成去美式化，数值美式定价被移至离线训练数据生成。",
+        "在 2025 年 19 只美国股票的样本外期权链上，报告超过 99% 的合约重定价落在报价价差内；近价且剩余期限超过三个月的看跌期权中，该比例为 98%，经典方法为 88%。",
+        "CPU 推理速度比经典流程快一个数量级以上，但收益依赖先验构造、训练数据与局部波动率假设。"
+      ],
+      "id": "266f93d9d0055ed2",
+      "summary": "作者提出神经去美式化方法：在共享局部波动率假设下，用 Transformer 学习美式期权链到伪欧式隐含波动率与残差 carry 的映射，并以历史市场数据学习的波动率曲面生成模型结合利率、carry、离散股息和买卖报价采样器构造先验。作者报告，在 2025 年 19 只美国股票的样本外期权链上，超过 99% 的合约重定价落入报价价差内；在假设常数波动率偏差最大的近价、剩余期限超过三个月的看跌期权上，这一比例为 98%，经典方法为 88%，且 CPU 推理快一个数量级以上。"
     },
     {
-      "discoveredBy": [
-        "GitHub Trending Daily"
+      "tags": [
+        "MLflow",
+        "AI 工程平台",
+        "大语言模型",
+        "机器学习",
+        "模型监控",
+        "成本控制"
       ],
+      "domain": "AI 研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "MLflow appears on GitHub Trending Daily as an open-source AI engineering platform for agents, large language models, and traditional machine learning models. Its novelty lies in unifying debugging, evaluation, monitoring, and optimization for production-grade AI applications while emphasizing cost control and access management for models and data, offering teams of all sizes a practical engineering path.",
+      "originalUrl": "https://github.com/mlflow/mlflow",
+      "publishedAt": "2026-12-23T15:59:59.999999+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "The input is only a short GitHub Trending Daily summary and provides no version number, implementation details, deployment requirements, performance benchmarks, security audits, or user cases. Its actual usability, scalability, cost-control effectiveness, and access management capabilities cannot be verified. This entry does not constitute a recommendation for specific deployment approaches or tool selection.",
+      "summaryEn": "The source summary describes MLflow as an open-source AI engineering platform for agents, LLMs, and ML models that helps teams debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data. This entry comes only from a short GitHub Trending Daily description and provides no detailed feature information or empirical data. The platform's actual capability boundaries should be verified through its official repository.",
       "features": [
         {
           "id": "artifact:repository",
@@ -1356,37 +1369,23 @@
           "confidence": 0.8
         }
       ],
-      "domain": "AI 研究",
-      "tags": [
-        "开源平台",
-        "AI工程",
-        "大语言模型",
-        "智能体",
-        "机器学习",
-        "模型监控"
-      ],
-      "titleEn": "MLflow open-source AI engineering platform covers agents, LLMs, and ML models",
-      "id": "569f39c39ba7dbe7",
-      "limitations": "输入仅为 GitHub Trending Daily 条目及项目简介，未包含版本、功能细节、性能数据、用户案例或独立评测；所列能力属于项目方描述，不能据此判断实际效果、成本节约幅度或对各团队的适用性。",
-      "originalUrl": "https://github.com/mlflow/mlflow",
-      "summary": "事实：根据项目简介，MLflow 是面向 agents、LLM 与 ML 模型的开源 AI 工程平台，提供调试、评估、监控和优化生产级应用的能力，并涉及成本控制与模型、数据访问管理。作者观点：该简介将 MLflow 描述为可服务不同规模团队的统一平台，但未提供性能、成本或适用性的实证比较。",
-      "descriptionEn": "GitHub Trending Daily lists mlflow/mlflow, whose project summary positions MLflow as an open-source AI engineering platform for agents, LLMs, and ML models, emphasizing debugging, evaluation, monitoring, and optimization of production-quality AI applications while controlling costs and managing access to models and data. Its novelty is the unified platform framing across three AI workload types.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "GitHub Trending Daily 收录 mlflow/mlflow，其项目简介将 MLflow 定位为面向 agents、LLM 和 ML 模型的开源 AI 工程平台，强调调试、评估、监控与优化生产级 AI 应用，并控制成本与管理模型和数据访问；新意在于将三类 AI 工作负载纳入统一平台叙述。",
-      "contentType": "repository",
+      "whyItMatters": "生产级 AI 应用往往需要把实验跟踪、评估、监控和权限管理分散在多个工具中；MLflow 试图将这些环节集中到一个开源平台，降低团队搭建和维护 AI 工程链路的复杂度，尤其适合需要同时管理 LLM 与机器学习模型、并关注成本与数据访问控制的团队。",
       "originalTitle": "mlflow/mlflow",
-      "summaryEn": "Fact: according to the project summary, MLflow is an open-source AI engineering platform for agents, LLMs, and ML models, offering debugging, evaluation, monitoring, and optimization for production-quality applications, along with cost control and management of model and data access. Author view: the summary presents MLflow as a unified platform for teams of different sizes, but provides no empirical comparison of performance, cost, or suitability.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "Positioned as an open-source AI engineering platform for agents, LLMs, and ML models",
+        "Covers production application stages including debugging, evaluation, monitoring, and optimization",
+        "Emphasizes cost control and access management for models and data"
+      ],
       "scoreBreakdown": {
         "contentType": "repository",
-        "comparisonCohortSize": 63,
+        "comparisonCohortSize": 73,
         "mode": "cohort-metric",
         "primaryMetric": "trending_rank_score",
         "primaryMetricValue": 99.0,
-        "metricPercentile": 100.0,
-        "velocityPercentile": 100.0,
-        "objectiveScore": 100.0,
+        "metricPercentile": 99.3,
+        "velocityPercentile": 99.3,
+        "objectiveScore": 99.3,
         "relevanceScore": 55,
         "topicClassification": {
           "classification": "ai-engineering",
@@ -1418,39 +1417,53 @@
         },
         "selectionLane": "primary"
       },
-      "score": 74.15,
-      "limitationsEn": "The input is only a GitHub Trending Daily entry and project summary, with no version, feature details, performance data, user cases, or independent evaluation. The listed capabilities are the project's own description and do not establish actual effectiveness, cost savings, or suitability for particular teams.",
-      "title": "MLflow 开源 AI 工程平台覆盖智能体、大模型与 ML 模型",
-      "tagsEn": [
-        "open-source platform",
-        "AI engineering",
-        "large language models",
-        "agents",
-        "machine learning",
-        "model monitoring"
-      ],
+      "score": 73.9,
+      "contentType": "repository",
+      "title": "MLflow 开源 AI 工程平台覆盖智能体与模型全生命周期",
       "sourceGroup": "开源项目",
-      "keyPointsEn": [
-        "The project summary covers three object types: agents, LLMs, and ML models.",
-        "Claimed functions include debugging, evaluation, monitoring, and optimization of production-quality AI applications.",
-        "It also emphasizes cost control and management of model and data access."
-      ],
-      "sourceName": "GitHub Trending Daily",
       "slug": "mlflow-mlflow-569f39c39b",
-      "whyItMattersEn": "Teams that need to manage agents, large language models, and traditional machine learning models together may benefit from a unified engineering platform, which could reduce tool fragmentation and provide a common entry point for evaluation, monitoring, and access control in production applications.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T15:59:59.999999+00:00",
-      "keyPoints": [
-        "项目简介覆盖 agents、LLM 与 ML 模型三类对象。",
-        "功能主张包括调试、评估、监控与优化生产级 AI 应用。",
-        "同时强调控制成本和管理模型与数据访问。"
+      "sourceName": "GitHub Trending Daily",
+      "limitations": "输入仅为 GitHub Trending Daily 的简短摘要，未提供版本号、具体功能实现、部署要求、性能基准、安全审计或用户案例；无法据此验证其实际可用性、扩展性、成本控制效果或访问管理能力。该条目也不构成对具体部署方式或工具选型的建议。",
+      "tagsEn": [
+        "MLflow",
+        "AI Engineering Platform",
+        "Large Language Models",
+        "Machine Learning",
+        "Model Monitoring",
+        "Cost Control"
       ],
-      "whyItMatters": "如果团队需要同时管理智能体、大模型与传统机器学习模型，这类统一工程平台可能减少工具割裂，并为生产级应用的评估、监控与访问控制提供共同入口。"
+      "description": "MLflow 在 GitHub Trending Daily 上榜，其定位为面向智能体、大语言模型和传统机器学习模型的开源 AI 工程平台。新意在于将调试、评估、监控和优化等生产级能力统一到一个平台中，同时强调成本控制与模型数据访问管理，为不同规模团队提供可落地的工程化路径。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "Production AI applications often require experiment tracking, evaluation, monitoring, and access management to be spread across multiple tools. MLflow aims to consolidate these stages into one open-source platform, reducing the complexity of building and maintaining AI engineering pipelines, particularly for teams that manage both LLMs and machine learning models while caring about cost and data access control.",
+      "discoveredBy": [
+        "GitHub Trending Daily"
+      ],
+      "titleEn": "MLflow Open-Source AI Engineering Platform Covers Agent and Model Lifecycle",
+      "keyPoints": [
+        "定位为面向智能体、LLM 与 ML 模型的开源 AI 工程平台",
+        "覆盖调试、评估、监控和优化等生产级应用环节",
+        "强调成本控制以及模型与数据的访问管理"
+      ],
+      "id": "569f39c39ba7dbe7",
+      "summary": "来源摘要称 MLflow 是用于智能体、LLM 和 ML 模型的开源 AI 工程平台，支持团队调试、评估、监控与优化生产级 AI 应用，并控制成本和管理模型数据访问。该条目仅来自 GitHub Trending Daily 的简短介绍，未提供具体功能细节或实证数据。平台的实际能力边界需结合其官方仓库进一步核实。"
     },
     {
-      "discoveredBy": [
-        "QuantInsti Quantitative Learning"
+      "tags": [
+        "标普500",
+        "市场宽度",
+        "等权重指数",
+        "市值加权",
+        "半导体",
+        "量化研究"
       ],
+      "domain": "金融研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "On December 22, 2026, the S&P 500 fell 0.4% even though more than 300 constituents advanced. The gap reflects market-cap weighting: declines in a few large chip stocks, such as Nvidia, outweighed gains in hundreds of smaller companies, while the equal-weight S&P 500 slipped only 0.1%. This reminds quant researchers to examine market breadth and equal-weight indices together and to test strategies against the benchmark they actually track.",
+      "originalUrl": "https://www.youtube.com/shorts/xdIImX-C2Wo",
+      "publishedAt": "2026-12-23T06:12:30+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "Based on a single trading day (December 22, 2026), so it cannot be used to infer subsequent market direction; breadth is QuantInsti's own count and other tallies may differ slightly; the divergence between rising constituents and a falling index reflects correlation, not established causality; the author explicitly notes that breadth does not predict the next session and that the content is educational, not a trade recommendation or investment advice.",
+      "summaryEn": "Facts: On December 22, 2026, the S&P 500 fell 0.4%—its first loss in five sessions—while 308 constituents rose and 192 fell; the PHLX Semiconductor Index and Nvidia each dropped 4.6%, and the equal-weight index declined only 0.1%. Author's view: because the S&P 500 is market-cap weighted, a few large companies falling can offset gains in hundreds of smaller ones; readers should pair headline index moves with breadth and equal-weight indices and test strategies against their actual benchmark. The author stresses that breadth describes what happened and does not predict the next session, and that the content is educational, not a trade recommendation.",
       "features": [
         {
           "id": "topic:risk",
@@ -1464,34 +1477,20 @@
           "confidence": 0.8
         }
       ],
-      "domain": "金融研究",
-      "tags": [
-        "标普500",
-        "市场宽度",
-        "等权指数",
-        "市值加权",
-        "半导体",
-        "英伟达"
-      ],
-      "titleEn": "S&P 500: Most Stocks Up, Index Down—Market-Cap Weighting vs. Equal-Weight Divergence",
-      "id": "5ea6e7decff562f5",
-      "limitations": "仅记录单日观察，不能作为广度预测未来走势的证据；广度数据为作者自行统计，与其他来源可能略有差异；出口法案截至美东时间周二晚尚未生效，签署尚未确认；内容为教育用途，不构成投资建议或交易推荐，过往表现不保证未来收益。",
-      "originalUrl": "https://www.youtube.com/shorts/xdIImX-C2Wo",
-      "summary": "2026年12月22日，标普500中308只股票上涨、192只下跌，但市值加权指数仍收跌0.4%，为连续五场上涨后首次下跌；同期等权标普500仅跌0.1%。作者指出，该背离源于芯片股重挫：费城半导体指数跌4.6%，英伟达跌4.6%，受AI芯片出口法案通过国会及标普全球评级下调英伟达评级影响。作者认为广度描述已发生情况而非预测下一交易日，并建议结合等权指数与策略实际追踪的基准进行检验。",
-      "descriptionEn": "On Dec 22, 2026, over 300 S&P 500 stocks rose yet the index fell 0.4%, while the equal-weight index slipped only 0.1%. The gap highlights how a few mega-cap chip names dominate market-cap-weighted benchmarks, with implications for benchmark selection and breadth analysis.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "2026年12月22日标普500超300只股票上涨，但指数因芯片权重股大跌收跌0.4%，等权指数仅跌0.1%。该现象揭示了市值加权指数受少数巨头主导的结构性特征，对基准选择与市场宽度分析具有参考价值。",
-      "contentType": "video",
+      "whyItMatters": "对量化研究而言，仅看指数涨跌可能误判市场广度；理解加权方式与基准选择有助于正确评估策略表现并避免错误归因。",
       "originalTitle": "S&P 500 Today: Most Stocks Up, Index Down",
-      "summaryEn": "On Dec 22, 2026, 308 S&P 500 stocks rose and 192 fell, but the cap-weighted index still closed down 0.4% after five consecutive gains; the equal-weight S&P 500 fell only 0.1%. The author attributes the divergence to chip stocks: the PHLX Semiconductor Index and Nvidia each fell 4.6%, after an AI chip export bill cleared Congress and S&P Global Ratings downgraded Nvidia. The author notes that breadth describes what happened rather than predicting the next session, and suggests checking the equal-weight index and the benchmark a strategy actually tracks.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "On December 22, 2026, the S&P 500 fell 0.4%, yet QuantInsti's closing-price breadth count showed 308 constituents up, 192 down, and 3 unchanged.",
+        "Chip stocks drove the drag: the PHLX Semiconductor Index and Nvidia each fell 4.6%, while the equal-weight S&P 500 slipped only 0.1%, highlighting the influence of mega-cap constituents under market-cap weighting.",
+        "Author's view: interpret index performance alongside market breadth and equal-weight indices, and test strategies against the benchmark they actually track."
+      ],
       "scoreBreakdown": {
         "contentType": "video",
         "comparisonCohortSize": 3,
         "mode": "cohort-metric",
         "primaryMetric": "views",
-        "primaryMetricValue": 59.0,
+        "primaryMetricValue": 66.0,
         "metricPercentile": 50.0,
         "velocityPercentile": 100.0,
         "objectiveScore": 70.0,
@@ -1518,43 +1517,56 @@
         "freshnessScore": 97.28,
         "sourceQualityScore": 95.0,
         "sourceMetrics": {
-          "views": 59.0
+          "views": 66.0
         },
         "selectionLane": "primary"
       },
       "score": 71.55,
-      "limitationsEn": "A single-day observation cannot show breadth predicting future sessions; breadth counts are the author's own from closing prices and may differ slightly from other tallies; the export bill was not law as of Tuesday evening US time and signing was unconfirmed; content is educational, not investment or trade advice, and past performance does not guarantee future results.",
-      "title": "标普500多数股票上涨而指数下跌：市值加权与等权指数背离",
+      "contentType": "video",
+      "title": "标普500指数下跌但多数成分股上涨：权重集中放大芯片股拖累",
+      "sourceGroup": "视频",
+      "slug": "s-p-500-today-most-stocks-up-index-down-5ea6e7decf",
+      "sourceName": "QuantInsti Quantitative Learning",
+      "limitations": "仅基于单一交易日（2026年12月22日）的市场数据，不能推断后续走势；市场宽度为QuantInsti自行统计，其他口径可能略有差异；当日指数成分股上涨与指数下跌的背离仅反映相关性，未确立因果关系；作者明确市场宽度不预测下一交易日，内容仅供教育，不构成交易建议或投资推荐。",
       "tagsEn": [
         "S&P 500",
         "market breadth",
         "equal-weight index",
         "market-cap weighting",
         "semiconductors",
-        "Nvidia"
+        "quant research"
       ],
-      "sourceGroup": "视频",
-      "keyPointsEn": [
-        "Cap-weighted S&P 500 fell 0.4%, dragged by heavyweights such as Nvidia",
-        "Market breadth was positive: 308 advancers vs. 192 decliners",
-        "Chip sector was the main drag; PHLX Semiconductor Index fell 4.6%"
+      "description": "2026年12月22日标普500指数下跌0.4%，但当日超过300只成分股上涨，差异源于市值加权：少数大型芯片股（如英伟达）大跌拉低指数，等权重指数仅跌0.1%。这提醒量化研究者需同时观察市场宽度与等权重指数，并确认策略实际跟踪的基准。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "For quant research, judging the market solely by index moves can mislead about breadth; understanding weighting schemes and benchmark choice helps evaluate strategies correctly and avoid faulty attribution.",
+      "discoveredBy": [
+        "QuantInsti Quantitative Learning"
       ],
-      "sourceName": "QuantInsti Quantitative Learning",
-      "slug": "s-p-500-today-most-stocks-up-index-down-5ea6e7decf",
-      "whyItMattersEn": "Index moves alone can misread true market breadth; quant strategies and backtests should be evaluated against the benchmark they actually track to avoid weight-structure bias.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T06:12:30+00:00",
+      "titleEn": "S&P 500 Falls While Most Constituents Rise: Concentration in Mega-Cap Chip Stocks",
       "keyPoints": [
-        "市值加权标普500受英伟达等权重股拖累下跌0.4%",
-        "市场宽度为正：308只上涨对192只下跌",
-        "芯片板块是主要拖累，费城半导体指数跌4.6%"
+        "2026年12月22日，标普500指数下跌0.4%，但QuantInsti按收盘价统计的宽度显示308只成分股上涨、192只下跌、3只持平。",
+        "芯片股是主要拖累：费城半导体指数与英伟达均跌4.6%；等权重标普500仅跌0.1%，突显市值加权下大型成分股的影响。",
+        "作者观点：需结合市场宽度和等权重指数解读指数表现，并依据策略实际跟踪的基准进行测试。"
       ],
-      "whyItMatters": "该案例说明仅看指数涨跌可能误判市场真实广度，量化策略回测与实盘评估需匹配实际追踪的基准，避免因权重结构差异产生偏差。"
+      "id": "5ea6e7decff562f5",
+      "summary": "事实：2026年12月22日标普500指数下跌0.4%，为五个交易日来首次，而308只成分股上涨、192只下跌；费城半导体指数与英伟达均跌4.6%，等权重指数仅跌0.1%。作者观点：因标普500采用市值加权，少数大市值公司下跌可抵消数百只小盘股上涨；建议结合市场宽度与等权重指数解读头条数字，并针对实际跟踪的基准测试策略。作者强调市场宽度描述已发生事件，不预测下一交易日，内容仅供教育，不构成交易建议。"
     },
     {
-      "discoveredBy": [
-        "GitHub Trending Daily"
+      "tags": [
+        "电脑操作代理",
+        "开源",
+        "隔离环境",
+        "命令行工具",
+        "人工智能代理"
       ],
+      "domain": "AI 研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "NOCA is an NVIDIA open-source project that provides a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines. It is intended to support research and application of computer-use AI agents in controlled environments.",
+      "originalUrl": "https://github.com/NVIDIA/NOCA",
+      "publishedAt": "2026-12-23T15:59:59.999999+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "The provided information is only a project description from GitHub Trending Daily. It gives no details on authors, publication date, version, task success rate, latency, resource requirements, or security evaluation. The actual supported scope, strength of the isolation mechanism, and code maturity cannot be confirmed. The descriptions of 'desktop, browser, and terminal workflows' and 'isolated target machines' come from the original project description and have not been independently verified in this input, so no conclusions about performance, reliability, or applicability can be drawn from them.",
+      "summaryEn": "NVIDIA/NOCA is listed on GitHub Trending Daily, and its description says it is a computer-use agent and command-line tool for isolated target machines, covering desktop, browser, and terminal workflows. The project presents itself as an open-source computer-use agent that runs in an isolated environment. This content is only a restatement of the public project description, not an independently verified experimental finding; the page provides no authors, evaluation results, or performance data.",
       "features": [
         {
           "id": "artifact:repository",
@@ -1588,96 +1600,111 @@
           },
           "evidence": "source.ranking",
           "confidence": 1.0
+        },
+        {
+          "id": "topic:agents",
+          "facet": "topic",
+          "value": "agents",
+          "label": {
+            "zh": "智能体",
+            "en": "Agents"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
         }
       ],
-      "domain": "开源工程",
-      "tags": [
-        "Python",
-        "数据校验",
-        "类型提示",
-        "开源项目"
-      ],
-      "titleEn": "Pydantic Trends on GitHub for Type-Hint-Based Python Data Validation",
-      "id": "6249314697cb9c14",
-      "limitations": "证据仅来自 GitHub Trending Daily 的输入条目和项目自述，未包含代码、文档、版本说明、基准测试或采用数据；无法核实校验规则、性能、兼容性和安全性，也不能从日榜位置推断工程质量或长期趋势。输入给出的发布日期为 2026-12-23，但无法独立核实；未提供作者信息。内容不构成投资或采购建议。",
-      "originalUrl": "https://github.com/pydantic/pydantic",
-      "summary": "来源将 pydantic 项目列为 GitHub 日趋势项目，并提供“Data validation using Python type hints”这一项目自述；作者、发布日期和原始链接也随输入给出。就输入可确认的事实而言，该项目将 Python 类型提示用于数据校验；没有提供具体新版本、性能对比或采用情况。",
-      "descriptionEn": "The input shows pydantic/pydantic in GitHub Trending Daily, with the project describing itself as “Data validation using Python type hints.” Its relevance is that Python type hints can support validation; its usefulness is in defining structured data and checking inputs in Python projects. The input provides no version details, comparisons, or performance data, so it does not establish a specific new release or improvement.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "whyItMatters": "若该代理能按简介所述在隔离环境中覆盖多类工作流，它将为计算机使用型 AI 代理的受控测试、任务自动化研究和安全边界探索提供可复用的开源入口，但当前输入的有限信息本身不构成对其有效性的验证。",
+      "originalTitle": "NVIDIA/NOCA",
       "aiGenerated": true,
-      "description": "输入显示，pydantic/pydantic 出现在 GitHub Trending Daily，项目自述为“使用 Python 类型提示进行数据校验”。新意在于以类型提示直接承担校验职责；其用途是帮助开发者在 Python 项目中定义结构化数据并校验输入，但本次输入未提供版本、版本差异或性能数据，无法据此判断具体新进展。",
-      "contentType": "repository",
-      "originalTitle": "pydantic/pydantic",
-      "summaryEn": "The source lists the pydantic project as trending on GitHub Daily and gives the project's description, “Data validation using Python type hints”; it also provides the author, publication date, and original URL. The verifiable fact from the input is that the project uses Python type hints for data validation. No specific release, performance comparison, or adoption data is provided.",
+      "keyPointsEn": [
+        "The project is positioned as a computer-use agent and CLI targeting desktop, browser, and terminal workflows.",
+        "Its target is an isolated machine, emphasizing a controlled environment separate from the host.",
+        "The source is GitHub Trending Daily; authors, versions, and experimental data are not provided in this input."
+      ],
       "scoreBreakdown": {
         "contentType": "repository",
-        "comparisonCohortSize": 63,
+        "comparisonCohortSize": 73,
         "mode": "cohort-metric",
         "primaryMetric": "trending_rank_score",
-        "primaryMetricValue": 98.0,
-        "metricPercentile": 97.54,
-        "velocityPercentile": 97.54,
-        "objectiveScore": 97.54,
-        "relevanceScore": 35,
+        "primaryMetricValue": 96.0,
+        "metricPercentile": 90.14,
+        "velocityPercentile": 90.14,
+        "objectiveScore": 90.14,
+        "relevanceScore": 55,
         "topicClassification": {
-          "classification": "other",
-          "confidence": 0.85,
+          "classification": "ai-engineering",
+          "confidence": 0.8,
           "financeEvidence": [],
           "quantitativeEvidence": [],
-          "aiEvidence": [],
+          "aiEvidence": [
+            "agents"
+          ],
           "sourcePrior": null
         },
-        "contentValueScore": 20.85,
+        "contentValueScore": 30.09,
         "contentSignals": {
-          "evidence": 5.0,
-          "actionability": 0.0,
+          "evidence": 0.0,
+          "actionability": 5.0,
           "novelty": 0.0,
-          "specificity": 0.1,
+          "specificity": 0.34,
           "penalty": 0.0
         },
         "freshnessScore": 100.0,
         "sourceQualityScore": 100.0,
         "sourceMetrics": {
-          "trending_rank": 2.0,
-          "trending_rank_score": 98.0,
-          "stars": 30174.0,
-          "stars_delta_1d": 34.0,
+          "trending_rank": 4.0,
+          "trending_rank_score": 96.0,
+          "stars": 11938.0,
+          "stars_delta_1d": 1654.0,
           "metric_age_days": 1.0
         },
         "selectionLane": "primary"
       },
-      "score": 67.48,
-      "limitationsEn": "The evidence is limited to the GitHub Trending Daily input entry and the project description, with no code, documentation, release notes, benchmarks, or adoption data. Validation rules, performance, compatibility, and security cannot be verified, and daily trending placement does not establish engineering quality or a long-term trend. The input gives a publication date of 2026-12-23, which cannot be independently verified, and provides no author information. This is not investment or procurement advice.",
-      "title": "Pydantic 登上 GitHub 日榜：基于类型提示的 Python 数据校验",
-      "tagsEn": [
-        "Python",
-        "data-validation",
-        "type-hints",
-        "open-source"
-      ],
+      "score": 68.59,
+      "contentType": "repository",
+      "title": "英伟达 NOCA 开源电脑操作代理",
       "sourceGroup": "开源项目",
-      "keyPointsEn": [
-        "Source: pydantic/pydantic appears in GitHub Trending Daily.",
-        "Project description: Data validation using Python type hints.",
-        "The input lists no authors and provides no specific new release or update details."
-      ],
+      "slug": "nvidia-noca-a8aa454524",
       "sourceName": "GitHub Trending Daily",
-      "slug": "pydantic-pydantic-6249314697",
-      "whyItMattersEn": "Type-hint-based data validation can help Python applications describe data structures and check whether inputs match expectations, potentially reducing manual validation code. This follows only from the project description; trending status alone does not establish security, performance, or quality.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T15:59:59.999999+00:00",
-      "keyPoints": [
-        "来源信息：pydantic/pydantic 出现在 GitHub Trending Daily。",
-        "项目自述：Data validation using Python type hints。",
-        "输入未列出作者，也未给出具体新版本或更新内容。"
+      "limitations": "所给信息仅有一条来自 GitHub Trending Daily 的项目简介，未提供作者、发布日期、版本、任务的成功率、延迟、资源需求或安全评估等细节。无法确认其实际支持范围、隔离机制的强度或代码成熟度。“桌面、浏览器和终端工作流”及“隔离目标机”的描述均来自项目简介原文，尚未在本次输入中独立验证，因此不能据此推断性能、可靠性或适用性。",
+      "tagsEn": [
+        "computer-use agent",
+        "open source",
+        "isolated environment",
+        "CLI",
+        "AI agents"
       ],
-      "whyItMatters": "基于类型提示的数据校验可用于 Python 应用中描述数据结构并检查输入是否符合预期，有助于减少手工校验代码。该判断仅来自项目自述；榜单热度本身不能证明安全性、性能或质量。"
-    },
-    {
+      "description": "NOCA 是英伟达开源的项目，旨在提供一个用于隔离目标机上桌面、浏览器和终端工作流的电脑操作代理及命令行工具。它有助于在受控环境中研究和应用计算机使用型 AI 代理。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "If the agent can cover these workflow categories in isolated environments as described, it could provide a reusable open-source entry point for controlled testing of computer-use AI agents, workflow automation research, and exploration of security boundaries. However, the limited information in this input does not itself validate its effectiveness.",
       "discoveredBy": [
         "GitHub Trending Daily"
       ],
+      "titleEn": "NVIDIA NOCA: An Open-Source Computer-Use Agent",
+      "keyPoints": [
+        "项目定位为电脑操作代理及命令行工具，面向桌面、浏览器和终端工作流。",
+        "运行目标是隔离的机器，强调与宿主环境分离的受控环境。",
+        "来源为 GitHub Trending Daily，作者、版本和实验数据在该输入中均未给出。"
+      ],
+      "id": "a8aa454524811729",
+      "summary": "NVIDIA/NOCA 是一个以 GitHub Trending Daily 为来源的项目，其简介称它是一个面向隔离目标机的电脑操作代理与命令行工具，覆盖桌面、浏览器和终端工作流。该项目定位为开源电脑使用代理，强调在隔离环境中运行。上述内容仅是对项目公开简介的转述，并非独立验证的实验结论；页面未提供作者、评测结果或性能数据。"
+    },
+    {
+      "tags": [
+        "AI代理",
+        "LLM接口",
+        "命令行工具",
+        "编码代理",
+        "终端界面"
+      ],
+      "domain": "AI 研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "pi bundles a unified LLM API, an agent loop, a terminal user interface, and a coding-agent CLI into one toolkit. Its value lies in consolidating model access, execution loop, and interaction layer in a single project, which is of interest to developers building or extending coding agents.",
+      "originalUrl": "https://github.com/earendil-works/pi",
+      "publishedAt": "2026-12-23T15:59:59.999999+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "The only evidence is the GitHub Trending Daily listing title and a one-line summary. Author notes, documentation, code details, performance evaluations, license, and maintenance status are absent, so model compatibility, agent-loop design, stability, and production readiness cannot be confirmed; all described capabilities are self-reported and not independently verified.",
+      "summaryEn": "pi is described as an AI agent toolkit containing a unified LLM API, an agent loop, a TUI, and a coding-agent CLI. Concentrating these in one repository suggests model calls, agent execution, and terminal interaction can be organized under one interface. These are the project's own claims, with no benchmarks or adoption data provided to substantiate performance.",
       "features": [
         {
           "id": "artifact:repository",
@@ -1711,98 +1738,124 @@
           },
           "evidence": "source.ranking",
           "confidence": 1.0
+        },
+        {
+          "id": "topic:agents",
+          "facet": "topic",
+          "value": "agents",
+          "label": {
+            "zh": "智能体",
+            "en": "Agents"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        },
+        {
+          "id": "topic:developer-tools",
+          "facet": "topic",
+          "value": "developer-tools",
+          "label": {
+            "zh": "开发工具",
+            "en": "Developer Tools"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
         }
       ],
-      "domain": "开源工程",
-      "tags": [
-        "开源项目",
-        "人体模型",
-        "参数化模型",
-        "头部建模",
-        "感知技术栈"
-      ],
-      "titleEn": "Google open-sources GNM parametric human model, debuting GNM Head",
-      "id": "452fe1df5748e421",
-      "limitations": "输入仅来自 GitHub Trending Daily 的项目条目与来源摘要，未包含论文、技术报告、发布说明或基准测试；无法核实模型精度、感知栈范围、数据来源、许可证、社区维护状态与可用性。摘要中的“开放生态”“起始于 GNM Head”属于项目方描述，不是经独立验证的结论。",
-      "originalUrl": "https://github.com/google/GNM",
-      "summary": "来源摘要显示，google/GNM 定位为一个开放生态，包含参数化人体模型与感知技术栈，起始项目为 GNM Head。作者观点未在输入中给出，以上为对项目定位的客观转述。摘要未提供模型精度、许可条款、数据集或感知性能等细节。",
-      "descriptionEn": "What is new: it positions itself as an open ecosystem of parametric human models and perception stacks, starting with GNM Head. Why useful: it could give researchers and developers a standardized, reproducible foundation for human/head modeling and perception work.",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-22T15:59:59.999999+00:00",
+      "whyItMatters": "对需要集成多个模型或自建编码代理的开发者，这类工具包提供了可复用的接口与循环骨架，可降低从零组装模型调用、执行循环和交互界面的成本，但实际质量需依据代码与测试验证。",
+      "originalTitle": "earendil-works/pi",
       "aiGenerated": true,
-      "description": "新在提供开源参数化人体模型与感知技术栈的统一生态，并以GNM Head作为首个发布组件；有助于研究者和开发者获取标准化、可复现的人体/头部建模与感知基础。",
-      "contentType": "repository",
-      "originalTitle": "google/GNM",
-      "summaryEn": "According to the source summary, google/GNM is positioned as an open ecosystem containing parametric human models and perception stacks, with GNM Head as the starting component. No author viewpoint is given in the input; the above is an objective restatement of the project positioning. The input does not provide model accuracy, license terms, datasets, or perception performance details.",
+      "keyPointsEn": [
+        "The project self-describes four capabilities: a unified LLM API, an agent loop, a TUI, and a coding-agent CLI.",
+        "The unified interface is intended to let model access and the agent loop share one abstraction layer, reducing glue work between components.",
+        "Placing a terminal UI alongside the CLI points to local, command-line-based agentic coding workflows."
+      ],
       "scoreBreakdown": {
         "contentType": "repository",
-        "comparisonCohortSize": 63,
+        "comparisonCohortSize": 73,
         "mode": "cohort-metric",
         "primaryMetric": "trending_rank_score",
-        "primaryMetricValue": 98.0,
-        "metricPercentile": 97.54,
-        "velocityPercentile": 97.54,
-        "objectiveScore": 97.54,
-        "relevanceScore": 35,
+        "primaryMetricValue": 95.0,
+        "metricPercentile": 88.03,
+        "velocityPercentile": 88.03,
+        "objectiveScore": 88.03,
+        "relevanceScore": 55,
         "topicClassification": {
-          "classification": "other",
-          "confidence": 0.85,
+          "classification": "ai-engineering",
+          "confidence": 0.83,
           "financeEvidence": [],
           "quantitativeEvidence": [],
-          "aiEvidence": [],
+          "aiEvidence": [
+            "language-model",
+            "agents"
+          ],
           "sourcePrior": null
         },
-        "contentValueScore": 15.98,
+        "contentValueScore": 29.92,
         "contentSignals": {
           "evidence": 0.0,
-          "actionability": 0.0,
+          "actionability": 5.0,
           "novelty": 0.0,
-          "specificity": 0.23,
+          "specificity": 0.17,
           "penalty": 0.0
         },
-        "freshnessScore": 93.33,
+        "freshnessScore": 100.0,
         "sourceQualityScore": 100.0,
         "sourceMetrics": {
-          "trending_rank": 2.0,
-          "trending_rank_score": 98.0,
-          "stars": 8375.0,
-          "stars_delta_1d": 2312.0,
+          "trending_rank": 5.0,
+          "trending_rank_score": 95.0,
+          "stars": 129254.0,
+          "stars_delta_1d": 424.0,
           "metric_age_days": 1.0
         },
         "selectionLane": "primary"
       },
-      "score": 64.53,
-      "limitationsEn": "The input comes only from a GitHub Trending Daily entry and source summary, with no paper, technical report, release notes, or benchmarks; model accuracy, perception-stack scope, data provenance, license, community maintenance, and usability cannot be verified. Phrases such as 'open ecosystem' and 'starting with GNM Head' are project descriptions, not independently verified conclusions.",
-      "title": "谷歌开源参数化人体模型GNM，首发GNM头部模型",
-      "tagsEn": [
-        "open-source project",
-        "human model",
-        "parametric model",
-        "head modeling",
-        "perception stack"
-      ],
+      "score": 67.78,
+      "contentType": "repository",
+      "title": "pi：统一模型接口的代理工具包",
       "sourceGroup": "开源项目",
-      "keyPointsEn": [
-        "google/GNM is described as an open ecosystem for parametric human models and perception stacks.",
-        "Its first component is GNM Head, a head model.",
-        "The input only contains project positioning and source metadata; no code, documentation, or benchmark results are provided."
-      ],
+      "slug": "earendil-works-pi-c133b93b91",
       "sourceName": "GitHub Trending Daily",
-      "slug": "google-gnm-452fe1df57",
-      "whyItMattersEn": "If realized as described, such an ecosystem could offer a shared entry point for face/head modeling, digital humans, or perception research, reducing duplicated implementation effort; actual usability must be checked against repository documentation and releases.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-22T15:59:59.999999+00:00",
-      "keyPoints": [
-        "google/GNM 被描述为参数化人体模型与感知技术栈的开放生态。",
-        "该生态的首个组件是 GNM Head，即头部模型。",
-        "输入仅包含项目定位与来源信息，未给出代码、文档或基准结果。"
+      "limitations": "证据仅为 GitHub Trending Daily 的项目标题与一句话摘要，缺少作者说明、文档、代码细节、性能评测、许可证与维护状态信息；无法确认其模型兼容范围、代理循环设计、稳定性及生产可用性，摘要中的能力均为项目自述，未经独立验证。",
+      "tagsEn": [
+        "AI agents",
+        "LLM API",
+        "CLI",
+        "coding agent",
+        "terminal UI"
       ],
-      "whyItMatters": "若该生态按描述落地，可为人脸/头部建模、数字人或感知相关研究提供共享的参数化模型与工具入口，降低重复实现成本；具体可用性需以仓库文档和版本为准。"
+      "description": "pi 将统一 LLM API、代理循环、终端界面和编码代理命令行整合为一个工具包。其新意在于把模型接入、控制循环与交互界面放在同一项目中，减少拼接多组件的工作；对想自建或扩展编码代理的开发者有参考价值。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "For developers who need to integrate multiple models or build a coding agent from scratch, such a toolkit offers a reusable interface and loop skeleton that could lower the cost of assembling model calls, execution cycles, and interaction layers. Actual quality still depends on the code and tests.",
+      "discoveredBy": [
+        "GitHub Trending Daily"
+      ],
+      "titleEn": "pi: An Agent Toolkit with a Unified LLM API",
+      "keyPoints": [
+        "项目自述覆盖四类能力：统一 LLM API、agent loop、TUI 与 coding agent CLI。",
+        "统一接口意在让不同模型接入与代理循环共用一层抽象，减少组件间粘合工作。",
+        "终端界面与 CLI 并置，指向本地命令行里的代理式编码工作流。"
+      ],
+      "id": "c133b93b912dffd6",
+      "summary": "pi 是一个 AI agent 工具包，将其自身描述为包含统一 LLM API、agent loop、TUI 和编码代理 CLI。这些能力集中在同一仓库，意味着模型调用、代理执行与终端交互可按一套接口组织。以上为项目自述内容，未提供性能、基准或采用数据来支撑其效果。"
     },
     {
-      "discoveredBy": [
-        "QuantInsti Quantitative Learning"
+      "tags": [
+        "SME股票",
+        "SEBI",
+        "IPO规则",
+        "交易单位",
+        "做市",
+        "流动性"
       ],
+      "domain": "量化研究",
+      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
+      "descriptionEn": "The change is that SEBI approved a one-share minimum trading lot for SME stocks and revised IPO rules by lowering the minimum application amount, raising the minimum number of allottees, and removing compulsory market making; it lowers barriers to small trades but liquidity and spread risks remain relevant.",
+      "originalUrl": "https://www.youtube.com/shorts/cv4ZJc_59Vk",
+      "publishedAt": "2026-12-23T11:36:26+00:00",
+      "summaryModel": "deepseek-v4-flash",
+      "limitationsEn": "As of the original publication, one-share lots and the removal of compulsory market making were not yet effective, and the effective date was not set; the article is educational, not a prediction or trade recommendation, and provides no empirical data, so it cannot be used to infer liquidity or return outcomes.",
+      "summaryEn": "On 22 December 2026, the SEBI board approved cutting the minimum trading lot for SME-platform stocks to one share, covering existing and newly listed SME stocks, with an effective date to be notified separately; current lot sizes continue until then. SME IPO rules were also changed: the minimum application was cut from ₹200,000 to ₹100,000 (four lots of ₹25,000), the minimum number of allottees was raised from 200 to 500, and compulsory market making was discontinued, also subject to notification. The author's view is that smaller lots make small trades easier but do not create buyers and sellers; without compulsory market making, quotes in some stocks could thin, so spread and exit price still matter, and backtests should separate periods before and after the change.",
       "features": [
         {
           "id": "method:backtesting",
@@ -1838,34 +1891,20 @@
           "confidence": 0.8
         }
       ],
-      "domain": "量化研究",
-      "tags": [
-        "SME股票",
-        "印度证券交易委员会",
-        "IPO规则",
-        "做市",
-        "流动性",
-        "回测"
-      ],
-      "titleEn": "India's SEBI Approves One-Share SME Trades and Easier SME IPOs",
-      "id": "b552950910aaf4b8",
-      "limitations": "所有变化目前仅为SEBI董事会批准，尚未生效，实施日期与细则需等待后续通告；IPO新规还需在官方公报公布，企业有90天选择期。内容仅源于SEBI新闻稿及媒体解读，未提供实证数据或回测结果；SME股票波动大、可能难以卖出，取消强制做市后流动性可能下降。本文为教育性信息，不构成预测或交易建议。",
-      "originalUrl": "https://www.youtube.com/shorts/cv4ZJc_59Vk",
-      "summary": "SEBI董事会批准了SME股票把最小交易单位从现行手数降至1股，适用于现有和新上市SME股票，但实施日期由后续通告确定，在此之前沿用现有手数。SME IPO方面，最低申请金额从20万卢比降至10万卢比（分为4手、每手2.5万卢比），最低获配人数从200人提高到500人，并取消强制做市。作者观点是：更小交易单位只降低了单笔交易门槛，并未创造买卖盘，取消强制做市后部分股票报价可能变薄，价差与退出价格仍需重点关注。",
-      "descriptionEn": "On 22 December 2026, the SEBI board approved cutting the minimum trading lot for SME platform stocks to one share, while lowering the minimum SME IPO application to ₹100,000, raising the minimum number of allottees, and discontinuing compulsory market making. The changes are not yet live and implementation dates will follow in separate circulars. For quantitative researchers, the decision implies segmenting SME-stock backtests before and after the regime change and watching f",
-      "summaryProvider": "deepseek",
-      "retrievedAt": "2026-12-23T15:59:59.999999+00:00",
-      "aiGenerated": true,
-      "description": "SEBI董事会于2026年12月22日批准将SME平台股票的最小交易单位降至1股，并同步下调SME IPO最低认购额至10万卢比、提高获配人数下限、取消强制做市。变化尚未生效，具体日期待另行通知；对量化研究者而言，它提示需要对SME股票在制度切换前后分段回测，并关注流动性变薄可能带来的价差与退出成本。",
-      "contentType": "video",
+      "whyItMatters": "降低单笔交易与申购门槛有助于小额参与者进入SME股票，但流动性来源可能变化；量化研究需将规则变更前后分段处理，并关注价差和退出难度。",
       "originalTitle": "SME Stocks: SEBI Clears 1-Share Trades",
-      "summaryEn": "SEBI's board approved reducing the minimum trading lot for SME platform stocks to one share, covering existing and newly listed SME stocks, but the effective date will be set by a later circular and current lot sizes remain in force until then. For SME IPOs, the minimum application is cut from ₹200,000 to ₹100,000 (four lots of ₹25,000 each), the minimum number of allottees rises from 200 to 500, and compulsory market making is discontinued. The author's view is that a smaller lot only lowers the per-trade threshold and does not create buyers or sellers; with compulsory market making removed, quotes in some stocks could become thinner, so spreads and exit prices still matter.",
+      "aiGenerated": true,
+      "keyPointsEn": [
+        "The minimum trading lot for SME stocks will fall to one share, covering existing and newly listed SME stocks, with the effective date to be notified separately by SEBI.",
+        "SME IPO minimum application size drops from ₹200,000 to ₹100,000, minimum allottees rise from 200 to 500, and compulsory market making is discontinued.",
+        "The new IPO rules must first be notified in the Official Gazette; companies then have 90 days to choose the old or new framework."
+      ],
       "scoreBreakdown": {
         "contentType": "video",
         "comparisonCohortSize": 3,
         "mode": "cohort-metric",
         "primaryMetric": "views",
-        "primaryMetricValue": 43.0,
+        "primaryMetricValue": 53.0,
         "metricPercentile": 0.0,
         "velocityPercentile": 50.0,
         "objectiveScore": 20.0,
@@ -1894,38 +1933,39 @@
         "freshnessScore": 98.78,
         "sourceQualityScore": 95.0,
         "sourceMetrics": {
-          "views": 43.0
+          "views": 53.0
         },
         "selectionLane": "primary"
       },
       "score": 63.62,
-      "limitationsEn": "All changes are currently only SEBI board approvals and are not yet effective; implementation dates and details depend on later circulars. The new IPO rules also require Official Gazette notification, and companies have a 90-day window to choose a framework. The content relies on the SEBI press release and media coverage, with no empirical data or backtest results; SME stocks can be volatile and hard to sell, and liquidity may decline once compulsory market making is removed. This is educational information, not a prediction or trade recommendation.",
-      "title": "印度SEBI批准SME股票单股交易及IPO降门槛",
+      "contentType": "video",
+      "title": "SEBI批准SME股票可一手交易并调整IPO规则",
+      "sourceGroup": "视频",
+      "slug": "sme-stocks-sebi-clears-1-share-trades-b552950910",
+      "sourceName": "QuantInsti Quantitative Learning",
+      "limitations": "截至原文发布，1股交易单位与取消强制做市尚未生效，具体生效日未定；文章为教育内容，非预测或交易建议，未提供实证数据，不能据此推断流动性或收益结果。",
       "tagsEn": [
         "SME stocks",
         "SEBI",
         "IPO rules",
+        "trading lot",
         "market making",
-        "liquidity",
-        "backtesting"
+        "liquidity"
       ],
-      "sourceGroup": "视频",
-      "keyPointsEn": [
-        "The minimum trading lot for SME platform stocks is to be cut to one share, covering existing and newly listed SME stocks, with the effective date to be set in a separate circular.",
-        "SME IPO minimum application falls from ₹200,000 to ₹100,000 (four lots of ₹25,000 each), minimum allottees rise from 200 to 500, and compulsory market making is discontinued.",
-        "The new IPO rules must first be notified in the Official Gazette, after which companies get 90 days to choose between the old and new frameworks."
+      "description": "新变化在于SEBI将SME股票最低交易单位降至1股，并降低IPO最低申购额、提高获配投资者数量下限、取消强制做市；影响是降低小额交易门槛，但流动性与价差风险仍需关注。",
+      "summaryProvider": "deepseek",
+      "whyItMattersEn": "Lower barriers for single trades and applications may help small participants enter SME stocks, but liquidity sources could change; quantitative research should treat periods before and after the rule change separately and monitor spreads and exit difficulty.",
+      "discoveredBy": [
+        "QuantInsti Quantitative Learning"
       ],
-      "sourceName": "QuantInsti Quantitative Learning",
-      "slug": "sme-stocks-sebi-clears-1-share-trades-b552950910",
-      "whyItMattersEn": "A smaller lot may make it easier for small amounts to participate and allow finer position management, but liquidity depth depends on whether buyers and sellers exist. For backtesting and research on SME stocks, the regime change alters trade units and market microstructure, so results should be segmented before and after the change and evaluated with spreads, impact costs, and exit feasibility in mind.",
-      "summaryModel": "deepseek-v4-flash",
-      "publishedAt": "2026-12-23T11:36:26+00:00",
+      "titleEn": "SEBI Approves One-Share Trading for SME Stocks and Revised IPO Rules",
       "keyPoints": [
-        "SME平台股票最小交易单位拟降至1股，覆盖现有及新上市SME股票，生效日期待另行通告。",
-        "SME IPO最低申请额由20万卢比降至10万卢比（4手、每手2.5万卢比），最低获配人数由200人升至500人，并取消强制做市。",
-        "新IPO规则需先在官方公报发布通知，企业随后有90天时间选择旧框架或新框架。"
+        "SME股票最低交易单位将降至1股，覆盖现有与新上市SME股票，生效日期由SEBI另行通知。",
+        "SME IPO最低申购额由20万卢比降至10万卢比，最少获配投资者由200人增至500人，并取消强制做市。",
+        "新IPO规则需先在官方公报公告，之后公司有90天选择适用旧框架或新框架。"
       ],
-      "whyItMatters": "更小的交易单位理论上便于小额资金参与和更精细地管理仓位，但流动性深度取决于买卖双方是否存在；对基于SME股票的回测和策略研究，制度切换会改变成交单位与市场微观结构，因此应按变更前后分段处理，并把价差、冲击成本与可退出性纳入评估。"
+      "id": "b552950910aaf4b8",
+      "summary": "SEBI董事会于2026年12月22日批准将SME平台股票最低交易单位降至1股，适用于现有和新上市SME股票，具体生效日另行通知；在此之前现行交易单位继续有效。SME IPO规则同步调整：最低申购额从20万卢比降至10万卢比（四个2.5万卢比批次），最少获配投资者从200人增至500人，并取消强制做市，同样待通知生效。作者观点认为，更小交易单位便于小额交易，但不会创造买卖双方；强制做市取消后部分股票报价可能变薄，价差与退出价格仍关键，回测需区分规则变更前后。"
     }
   ]
 }
