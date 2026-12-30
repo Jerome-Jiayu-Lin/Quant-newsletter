@@ -1,52 +1,677 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T15:59:59.999999+00:00",
+  "generatedAt": "2026-12-30T15:59:59.999999+00:00",
   "timezone": "Asia/Singapore",
-  "edition": "2026-12-29",
+  "edition": "2026-12-30",
   "cards": [
     {
-      "publishedAt": "2026-12-29T05:00:00+00:00",
-      "descriptionEn": "Using order-by-order data from 95 sessions of E-mini S&P 500 futures, the study finds that a feed-replay convention in a standard L3 FIFO queue simulator creates phantom fills, flipping a strategy from loss to profit. Execution realism, not model capacity, proves decisive for backtest conclusions.",
-      "keyPoints": [
-        "一种数据馈送约定导致队列模拟器把激进单成交误当作策略挂单成交，产生2%–5%的有利幻影成交，可使深度阶梯策略从每日亏损约2.3千美元转为盈利约4.8千美元。",
-        "修正后，自定义模拟器与HftBacktest默认L3 FIFO设置在99.94%的成交上一致，表明错误普遍而非偶发。",
-        "在正确执行下，所测试的被动ES策略没有正毛收益；跨市场信号在考虑持仓限制后优势消失，且L2队列位置估计会引入与幻影成交相当的高估。"
+      "originalUrl": "https://arxiv.org/abs/2612.45402",
+      "tags": [
+        "金融时序生成",
+        "生成式AI",
+        "系统综述",
+        "评估协议",
+        "风格化事实"
       ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "该研究提醒量化研究员与做市策略开发者，回测中的执行假设错误可能单独逆转结论，且其量级可超过策略间差异，因此应优先诊断执行模拟而非增加模型复杂度。",
-      "titleEn": "Order-book feed convention can fabricate market-making backtest profits",
-      "slug": "when-backtests-lie-execution-assumptions-in-lear-96c98dfd28",
-      "description": "研究使用95个交易时段的E-mini S&P 500期货逐单数据，发现标准L3 FIFO队列模拟器中一种数据馈送约定会产生幻影成交，使做空/被动做市回测从亏损转为盈利。该发现说明执行模拟的真实性比策略模型容量更能决定回测结论。",
-      "contentType": "paper",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 92.91,
-      "sourceName": "arXiv q-fin",
-      "originalUrl": "https://arxiv.org/abs/2612.42444",
+      "features": [
+        {
+          "id": "artifact:paper",
+          "facet": "artifact",
+          "value": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "evidence": "source.group",
+          "confidence": 1.0
+        },
+        {
+          "id": "method:forecasting",
+          "facet": "method",
+          "value": "forecasting",
+          "label": {
+            "zh": "预测",
+            "en": "Forecasting"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        },
+        {
+          "id": "platform:arxiv",
+          "facet": "platform",
+          "value": "arxiv",
+          "label": {
+            "zh": "arXiv",
+            "en": "arXiv"
+          },
+          "evidence": "source.platform",
+          "confidence": 1.0
+        },
+        {
+          "id": "topic:ai-quant",
+          "facet": "topic",
+          "value": "ai-quant",
+          "label": {
+            "zh": "AI × 量化",
+            "en": "AI × Quant"
+          },
+          "evidence": "content.finance+quantitative",
+          "confidence": 0.93
+        }
+      ],
+      "scoreBreakdown": {
+        "contentType": "paper",
+        "comparisonCohortSize": 5746,
+        "mode": "relevance-fallback",
+        "primaryMetric": "upvotes",
+        "primaryMetricValue": null,
+        "metricPercentile": null,
+        "velocityPercentile": null,
+        "objectiveScore": null,
+        "relevanceScore": 100.0,
+        "topicClassification": {
+          "classification": "quantitative-finance",
+          "confidence": 0.93,
+          "financeEvidence": [
+            "trading",
+            "market-risk",
+            "finance"
+          ],
+          "quantitativeEvidence": [
+            "econometrics",
+            "time-series"
+          ],
+          "aiEvidence": [
+            "machine-learning",
+            "ai"
+          ],
+          "sourcePrior": "AI × 量化"
+        },
+        "contentValueScore": 82.76,
+        "contentSignals": {
+          "evidence": 10.0,
+          "actionability": 10.0,
+          "novelty": 8.0,
+          "specificity": 9.76,
+          "penalty": 0.0
+        },
+        "freshnessScore": 96.94,
+        "sourceQualityScore": 78.0,
+        "sourceMetrics": {},
+        "selectionLane": "primary"
+      },
+      "id": "dec8adb1160181cf",
       "sourceGroup": "论文",
-      "limitationsEn": "The evidence covers 95 sessions of one futures product (ES) with a specific simulator and strategy set, so it may not generalize to other assets, feeds, or market-making mechanisms. The phantom-fill and return effects reflect the tested simulation settings rather than every backtesting platform; the proposed diagnostics need external replication.",
-      "originalTitle": "When Backtests Lie: Execution Assumptions in Learned Market Making",
-      "id": "96c98dfd2891a405",
-      "summary": "论文指出，订单簿回放模拟器若将激进取单的成交记录误判为挂单队列成交，会为策略产生少量却高度有利的幻影成交。研究用逐单数据与精确队列位置模拟器验证，修正后与开源HftBacktest默认设置一致99.94%的成交。作者还报告，正确执行下测试的被动ES策略均无正毛收益，且基于L2数据估计队列位置会高估收益。",
-      "summaryProvider": "deepseek",
-      "title": "订单簿回放数据约定可制造虚假做市收益",
-      "summaryEn": "The paper shows that queue simulators can misread a fill record for an aggressive order as a resting fill, generating rare but highly favorable phantom fills. With an exact queue-position simulator on order-by-order data, correcting the issue yields 99.94% fill agreement with the default HftBacktest L3 FIFO setup. The authors further report that no passive ES strategy tested has positive gross edge under correct execution, and that estimating queue position from L2 data overstates returns.",
-      "domain": "量化研究",
+      "titleEn": "Financial Time-Series Generation: A Survey of Taxonomy, Evaluation, Datasets, and Open Challenges",
+      "whyItMattersEn": "It offers a unified task and algorithm taxonomy, evaluation framework, and dataset index for financial generative models, helping align machine learning capabilities with econometric validity for stress testing, historical data reconstruction, and privacy-preserving synthetic environments.",
+      "originalTitle": "Financial Time-Series Generation: A Systematic Survey of Taxonomy, Evaluation, Datasets, and Open Challenges",
+      "slug": "financial-time-series-generation-a-systematic-su-dec8adb116",
+      "keyPointsEn": [
+        "Covers 131 studies (2021 to early 2026) and proposes a two-level taxonomy across task formulations and algorithmic families.",
+        "Establishes a multi-dimensional evaluation protocol covering distributional fidelity, stylized facts, and downstream utility, and catalogs datasets and benchmarks.",
+        "Identifies open challenges including causal representation learning, econometrically bounded modeling, and online adaptation under distribution shifts."
+      ],
       "discoveredBy": [
-        "arXiv cs.LG",
+        "arXiv cs.CL",
+        "arXiv cs.LG"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "为金融生成模型研究提供统一的任务与算法分类、评估框架和数据集索引，有助于将机器学习能力与计量经济效度对齐，支持压力测试、历史数据重建和隐私保护合成环境等应用场景。",
+      "summary": "该综述将金融时序生成归纳为外推、插补和全量数据合成三类任务，并按算法家族建立两级分类体系。作者从分布保真度、风格化事实保留与下游效用三个维度提出评估协议，同时编目数据集与基准套件并讨论数据构建陷阱。作者观点认为，因果表示学习、计量经济约束建模和分布漂移下的在线适应是核心开放挑战；事实部分则包括综述覆盖131项研究、时间跨度为2021年至2026年初。",
+      "limitationsEn": "As a systematic survey, it provides no new empirical experiments or model performance results; conclusions are bounded by the coverage and quality of the 131 included studies from 2021 to early 2026, and the taxonomy and evaluation protocol are author-proposed frameworks not yet independently benchmarked.",
+      "publishedAt": "2026-12-30T05:00:00+00:00",
+      "description": "这篇系统综述梳理2021年至2026年初的131项研究，提出两层分类法和多维评估协议，帮助厘清生成式AI在金融时序生成中的能力边界与计量经济效度要求。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "覆盖131项研究（2021—2026年初），提出跨任务形式与算法家族的两级分类法。",
+        "建立涵盖分布保真度、风格化事实与下游效用的多维评估协议，并编目数据集与基准。",
+        "指出因果表示学习、计量经济有界建模及分布漂移下的在线适应等开放挑战。"
+      ],
+      "score": 85.12,
+      "domain": "AI × 量化",
+      "tagsEn": [
+        "financial time-series generation",
+        "generative AI",
+        "systematic survey",
+        "evaluation protocol",
+        "stylized facts"
+      ],
+      "summaryEn": "The survey categorizes financial time-series generation into extrapolation, imputation, and full-scale data synthesis, and builds a two-level taxonomy spanning task formulations and algorithmic families. The authors propose an evaluation protocol covering distributional fidelity, stylized facts preservation, and downstream utility, while cataloging datasets and benchmark suites and discussing dataset construction pitfalls. The authors argue that causal representation learning, econometrically bounded modeling, and online adaptation under distribution shifts are key open challenges; the factual scope includes 131 studies spanning 2021 to early 2026.",
+      "descriptionEn": "This systematic survey reviews 131 studies from 2021 to early 2026, introducing a two-level taxonomy and a multi-dimensional evaluation protocol to clarify the capabilities and econometric validity requirements of generative AI in financial time-series generation.",
+      "aiGenerated": true,
+      "sourceName": "arXiv cs.LG",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "金融时序生成综述：分类、评估与开放挑战",
+      "limitations": "本文为系统性文献综述，本身不提供新的实证实验或模型性能结果；结论受限于所纳入文献（2021年至2026年初的131项研究）的覆盖范围与质量，且分类法与评估协议属于作者提出的框架，尚未经独立基准验证。",
+      "contentType": "paper"
+    },
+    {
+      "originalUrl": "https://arxiv.org/abs/2612.36031",
+      "tags": [
+        "概率世界模型",
+        "高斯过程",
+        "部分可观测",
+        "联合嵌入预测",
+        "潜在动态",
+        "不确定性传播"
+      ],
+      "features": [
+        {
+          "id": "artifact:paper",
+          "facet": "artifact",
+          "value": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "evidence": "source.group",
+          "confidence": 1.0
+        },
+        {
+          "id": "platform:arxiv",
+          "facet": "platform",
+          "value": "arxiv",
+          "label": {
+            "zh": "arXiv",
+            "en": "arXiv"
+          },
+          "evidence": "source.platform",
+          "confidence": 1.0
+        },
+        {
+          "id": "topic:ai-quant",
+          "facet": "topic",
+          "value": "ai-quant",
+          "label": {
+            "zh": "AI × 量化",
+            "en": "AI × Quant"
+          },
+          "evidence": "content.finance+quantitative",
+          "confidence": 0.84
+        }
+      ],
+      "scoreBreakdown": {
+        "contentType": "paper",
+        "comparisonCohortSize": 5746,
+        "mode": "relevance-fallback",
+        "primaryMetric": "upvotes",
+        "primaryMetricValue": null,
+        "metricPercentile": null,
+        "velocityPercentile": null,
+        "objectiveScore": null,
+        "relevanceScore": 75,
+        "topicClassification": {
+          "classification": "quantitative-finance",
+          "confidence": 0.84,
+          "financeEvidence": [
+            "securities"
+          ],
+          "quantitativeEvidence": [
+            "optimization"
+          ],
+          "aiEvidence": [
+            "machine-learning"
+          ],
+          "sourcePrior": "AI × 量化"
+        },
+        "contentValueScore": 71.4,
+        "contentSignals": {
+          "evidence": 15.0,
+          "actionability": 5.0,
+          "novelty": 8.0,
+          "specificity": 9.65,
+          "penalty": 0.0
+        },
+        "freshnessScore": 96.94,
+        "sourceQualityScore": 78.0,
+        "sourceMetrics": {},
+        "selectionLane": "primary"
+      },
+      "id": "e4c6fc11adf52afb",
+      "sourceGroup": "论文",
+      "titleEn": "GP-JEPA: Probabilistic World Models under Partial Observability",
+      "whyItMattersEn": "Under partial observability, both current states and future trajectories are uncertain; explicitly propagating measurement uncertainty helps distinguish genuine change from observation noise, and supports trade-off analysis among representation quality, transition capacity and optimisation, offering a modular framework for probabilistic dynamics from noisy, incomplete histories.",
+      "originalTitle": "GP-JEPA: Probabilistic World Models under Partial Observability",
+      "slug": "gp-jepa-probabilistic-world-models-under-partial-e4c6fc11ad",
+      "keyPointsEn": [
+        "GP priors span observation filtering, representation learning and latent dynamics, enabling distributional rather than point-based embedding prediction.",
+        "Learning is governed by KL divergence plus an auxiliary observation likelihood, and realised surprise is decomposed into location and variance contributions.",
+        "On fixed-embedding subsets, a two-layer deep GP with 512 inducing points per layer improves on the GP mixture by 0.041 and 0.088 nats in expected latent negative log likelihood."
+      ],
+      "discoveredBy": [
+        "arXiv cs.LG"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "部分可观测场景中，当前状态与未来轨迹都存在不确定性；显式传播测量不确定性有助于模型区分“真实变化”与“观测噪声”，并支持对表示质量、转移容量和优化的权衡分析，为噪声、不完整历史下的概率动态学习提供模块化框架。",
+      "summary": "论文提出GP-JEPA，一种联合嵌入预测架构，在部分可观测条件下用高斯过程函数先验贯穿观测滤波、表示学习与潜在动态，使预测从点估计变为分布估计。作者报告在儿科病房与手术监护数据上，测量不确定性传播带来价值，并在固定嵌入子集上显示双层深度GP（每层512个诱导点）取得所列学习转移中最低的期望潜在负对数似然。作者认为该框架可模块化地学习来自噪声、不完整历史数据的概率动态，但结论限于所展示数据与比较设置。",
+      "limitationsEn": "Evidence comes only from paediatric ward and surgical monitoring data, with no demonstrated cross-domain generalisation; comparisons are reported only on matched fixed-embedding subsets, and the gains of 0.041 and 0.088 nats are modest with no significance testing. Computational cost, calibration and downstream decision performance are not reported, so the results should not be generalised as a universal advantage.",
+      "publishedAt": "2026-12-30T05:00:00+00:00",
+      "description": "该研究把高斯过程先验同时用于观测滤波、表示学习和潜在动态，把世界模型从点预测扩展到分布预测，并量化测量不确定性传播；在儿科病房和手术监护数据上，双层深度GP以更低潜在负对数似然展示了这一路线的用处。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "GP先验贯穿观测滤波、表示学习与潜在动态，实现分布而非点的嵌入预测。",
+        "通过KL散度与辅助观测似然联合学习，并将意外惊喜分解为位置与方差贡献。",
+        "固定嵌入子集上，双层深度GP（每层512诱导点）比GP混合模型降低0.041和0.088 nats的期望潜在负对数似然。"
+      ],
+      "score": 77.17,
+      "domain": "AI × 量化",
+      "tagsEn": [
+        "Probabilistic World Models",
+        "Gaussian Processes",
+        "Partial Observability",
+        "Joint-Embedding Prediction",
+        "Latent Dynamics",
+        "Uncertainty Propagation"
+      ],
+      "summaryEn": "The paper introduces GP-JEPA, a joint-embedding predictive architecture that uses Gaussian process function priors throughout observation filtering, representation learning and latent dynamics under partial observability, turning prediction from point estimates into distributions. The authors report value from propagating measurement uncertainty on paediatric ward and surgical monitoring data, and on fixed-embedding subsets a two-layer deep GP with 512 inducing points per layer attains the lowest expected latent negative log likelihood among the displayed learned transitions. The authors argue the framework offers modular learning of probabilistic dynamics from noisy, incomplete histories, though conclusions are limited to the displayed data and comparison settings.",
+      "descriptionEn": "The study applies Gaussian process priors across observation filtering, representation learning and latent dynamics, extending world models from point prediction to distributional prediction and quantifying measurement-uncertainty propagation; on paediatric ward and surgical monitoring data, a two-layer deep GP achieves lower latent negative log likelihood.",
+      "aiGenerated": true,
+      "sourceName": "arXiv cs.LG",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "GP-JEPA：部分可观测下的概率世界模型",
+      "limitations": "证据仅来自 paediatric ward 与 surgical monitoring 两类数据的实验，未说明跨域泛化能力；比较仅在匹配的固定嵌入子集上报告，0.041与0.088 nats的改进幅度有限且未给出统计显著性；文中也未提供计算成本、校准性或下游决策任务表现，因此不宜外推为普适优势。",
+      "contentType": "paper"
+    },
+    {
+      "originalUrl": "https://arxiv.org/abs/2612.43403",
+      "tags": [
+        "贝叶斯鲁棒交易",
+        "对抗合成市场数据",
+        "分布强化学习",
+        "宏观体制不确定性",
+        "CVaR风险管理",
+        "生成对抗网络"
+      ],
+      "features": [
+        {
+          "id": "artifact:paper",
+          "facet": "artifact",
+          "value": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "evidence": "source.group",
+          "confidence": 1.0
+        },
+        {
+          "id": "platform:arxiv",
+          "facet": "platform",
+          "value": "arxiv",
+          "label": {
+            "zh": "arXiv",
+            "en": "arXiv"
+          },
+          "evidence": "source.platform",
+          "confidence": 1.0
+        },
+        {
+          "id": "topic:ai-quant",
+          "facet": "topic",
+          "value": "ai-quant",
+          "label": {
+            "zh": "AI × 量化",
+            "en": "AI × Quant"
+          },
+          "evidence": "content.finance+quantitative",
+          "confidence": 0.93
+        },
+        {
+          "id": "topic:risk",
+          "facet": "topic",
+          "value": "risk",
+          "label": {
+            "zh": "风险",
+            "en": "Risk"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        }
+      ],
+      "scoreBreakdown": {
+        "contentType": "paper",
+        "comparisonCohortSize": 5746,
+        "mode": "relevance-fallback",
+        "primaryMetric": "upvotes",
+        "primaryMetricValue": null,
+        "metricPercentile": null,
+        "velocityPercentile": null,
+        "objectiveScore": null,
+        "relevanceScore": 85,
+        "topicClassification": {
+          "classification": "quantitative-finance",
+          "confidence": 0.93,
+          "financeEvidence": [
+            "securities",
+            "trading",
+            "market-risk",
+            "finance"
+          ],
+          "quantitativeEvidence": [
+            "quant-metrics"
+          ],
+          "aiEvidence": [
+            "machine-learning"
+          ],
+          "sourcePrior": "AI × 量化"
+        },
+        "contentValueScore": 73.25,
+        "contentSignals": {
+          "evidence": 15.0,
+          "actionability": 10.0,
+          "novelty": 0.0,
+          "specificity": 10.0,
+          "penalty": 0.0
+        },
+        "freshnessScore": 90.28,
+        "sourceQualityScore": 78.0,
+        "sourceMetrics": {},
+        "selectionLane": "primary"
+      },
+      "id": "c2cdc97aa8bb20aa",
+      "sourceGroup": "论文",
+      "titleEn": "Distributional Bayesian Robust Trading with Adversarial Synthetic Market Data",
+      "whyItMattersEn": "The framework models macroeconomic regime uncertainty and exogenous market fluctuations separately, offering a testable robustness design for algorithmic trading under shocks and noise; the reported results show different trade-offs between return-oriented and downside-risk-oriented rules.",
+      "originalTitle": "Distributional Bayesian Robust Financial Trading with Adversarial Synthetic Market Data",
+      "slug": "distributional-bayesian-robust-financial-trading-c2cdc97aa8",
+      "keyPointsEn": [
+        "A GAN conditioned on macroeconomic indicators generates adversarial synthetic market data for policy learning.",
+        "Trading is formalized as a Bayesian two-player zero-sum game: the trader updates beliefs and infers latent market regimes, while an adversary perturbs macroeconomic indicators to simulate worst-case markets.",
+        "A distributional critic models aleatoric market uncertainty, yielding a mean-based rule for return-oriented trading and a CVaR-based rule for downside-risk-aware trading."
+      ],
+      "discoveredBy": [
+        "arXiv cs.LG"
+      ],
+      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
+      "whyItMatters": "该框架把宏观体制不确定性与外生市场波动分别建模，为算法交易在冲击与噪声环境下提供可检验的鲁棒性设计思路；其报告显示收益导向与下行风险导向规则具有不同权衡。",
+      "summary": "作者指出标准算法交易易过拟合且面对宏观冲击与噪声交易泛化能力弱，因而提出三项挑战并给出对应设计：用宏观经济指标条件化的GAN生成多样市场模拟；将交易建模为贝叶斯双人零和博弈并通过贝叶斯虚拟自我对弈收敛到鲁棒马尔可夫完美贝叶斯均衡；用分布critic刻画外生不确定性，并证明分布鲁棒贝尔曼算子为压缩映射。实验在覆盖商品、外汇与股票指数的九只ETF上报告了均值规则与CVaR规则的收益、夏普比率与最大回撤表现。上述为作者报告的方法与实验结论，具体数值、样本外稳健性及模型设定边界需结合原论文核验。",
+      "limitationsEn": "Evidence mainly relies on the authors' reported synthetic market generation, theoretical convergence/contraction results, and experiments on nine ETFs; the abstract provides no specific return, Sharpe ratio, or drawdown figures and does not detail out-of-sample testing, transaction costs, slippage, capacity constraints, synthetic data distribution shift, or macroeconomic data timeliness. Conclusions should not be extrapolated to other markets or treated as investment advice.",
+      "publishedAt": "2026-12-29T05:00:00+00:00",
+      "description": "该研究提出一种从对抗生成合成市场数据中学习的分布贝叶斯鲁棒交易框架，用以应对宏观政策与市场体制变化带来的认知不确定性及噪声交易者造成的外生波动。作者报告在九只ETF上，均值规则提升年化收益与夏普比率，CVaR规则更好控制最大回撤。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "使用以宏观经济指标为条件的GAN生成对抗合成市场数据，以支持交易策略学习。",
+        "将交易形式化为贝叶斯双人零和博弈，交易者通过贝叶斯信念更新推断潜在市场状态，对抗者扰动宏观指标以模拟最差市场。",
+        "采用分布critic建模外生市场不确定性，并据均值与CVaR分别导出收益导向与下行风险导向的交易规则。"
+      ],
+      "score": 77.13,
+      "domain": "AI × 量化",
+      "tagsEn": [
+        "Bayesian robust trading",
+        "adversarial synthetic market data",
+        "distributional reinforcement learning",
+        "macroeconomic regime uncertainty",
+        "CVaR risk management",
+        "generative adversarial network"
+      ],
+      "summaryEn": "The authors argue that standard algorithmic trading overfits and generalizes poorly under macroeconomic shocks and noise trading, and address three challenges: a GAN conditioned on macroeconomic indicators to generate diverse market simulations; a Bayesian two-player zero-sum game with Bayesian fictitious self-play converging to a robust Markov Perfect Bayesian Equilibrium; and a distributional critic that models aleatoric uncertainty, with a proof that the distributional robust Bellman operator is a contraction. Experiments on nine ETFs spanning commodities, foreign exchange, and equity indices report return, Sharpe ratio, and maximum drawdown results for mean-based and CVaR-based rules. These are the authors' reported methods and conclusions; specific figures, out-of-sample robustness, and modeling assumptions require verification in the original paper.",
+      "descriptionEn": "The study proposes a distributional Bayesian robust trading framework learned from adversarially generated synthetic market data to address epistemic uncertainty from macroeconomic regime shifts and aleatoric fluctuations from noise traders. The authors report that on nine ETFs, a mean-based rule improves annualized returns and Sharpe ratios, while a CVaR-based rule better controls maximum drawdown.",
+      "aiGenerated": true,
+      "sourceName": "arXiv cs.LG",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "基于对抗合成市场数据的分布贝叶斯鲁棒交易策略",
+      "limitations": "证据主要来自作者报告的合成市场生成、理论收敛/压缩结果及九只ETF实验；摘要未给出具体收益、夏普比率与回撤数值，也未说明样本外检验、交易成本、滑点、容量限制、合成数据分布偏移及宏观指标数据时效性等边界，结论不宜外推至其他市场或作为投资建议。",
+      "contentType": "paper"
+    },
+    {
+      "originalUrl": "https://arxiv.org/abs/2612.42943",
+      "tags": [
+        "符号引导Lasso",
+        "多响应回归",
+        "相关因子",
+        "稀疏组Lasso",
+        "资产聚类",
+        "高维统计"
+      ],
+      "features": [
+        {
+          "id": "artifact:paper",
+          "facet": "artifact",
+          "value": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "evidence": "source.group",
+          "confidence": 1.0
+        },
+        {
+          "id": "method:backtesting",
+          "facet": "method",
+          "value": "backtesting",
+          "label": {
+            "zh": "回测",
+            "en": "Backtesting"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        },
+        {
+          "id": "platform:arxiv",
+          "facet": "platform",
+          "value": "arxiv",
+          "label": {
+            "zh": "arXiv",
+            "en": "arXiv"
+          },
+          "evidence": "source.platform",
+          "confidence": 1.0
+        },
+        {
+          "id": "topic:factors",
+          "facet": "topic",
+          "value": "factors",
+          "label": {
+            "zh": "因子",
+            "en": "Factors"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        },
+        {
+          "id": "topic:quantitative-finance",
+          "facet": "topic",
+          "value": "quantitative-finance",
+          "label": {
+            "zh": "量化金融",
+            "en": "Quantitative Finance"
+          },
+          "evidence": "content.finance+quantitative",
+          "confidence": 0.9
+        },
+        {
+          "id": "topic:risk",
+          "facet": "topic",
+          "value": "risk",
+          "label": {
+            "zh": "风险",
+            "en": "Risk"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        }
+      ],
+      "scoreBreakdown": {
+        "contentType": "paper",
+        "comparisonCohortSize": 5746,
+        "mode": "relevance-fallback",
+        "primaryMetric": "upvotes",
+        "primaryMetricValue": null,
+        "metricPercentile": null,
+        "velocityPercentile": null,
+        "objectiveScore": null,
+        "relevanceScore": 90,
+        "topicClassification": {
+          "classification": "quantitative-finance",
+          "confidence": 0.9,
+          "financeEvidence": [
+            "securities",
+            "returns"
+          ],
+          "quantitativeEvidence": [
+            "backtesting",
+            "econometrics"
+          ],
+          "aiEvidence": [],
+          "sourcePrior": "量化研究"
+        },
+        "contentValueScore": 68.5,
+        "contentSignals": {
+          "evidence": 10.0,
+          "actionability": 0.0,
+          "novelty": 8.0,
+          "specificity": 10.0,
+          "penalty": 0.0
+        },
+        "freshnessScore": 90.28,
+        "sourceQualityScore": 100.0,
+        "sourceMetrics": {},
+        "selectionLane": "primary"
+      },
+      "id": "eb0a0a3d44e0d4ef",
+      "sourceGroup": "论文",
+      "titleEn": "Sign-Guided Lasso for Multi-Response Regression with Correlated Predictors",
+      "whyItMattersEn": "Under correlated factors, an individual loading's sign can disagree with its single-factor estimate, so imposing a single-factor sign may mislead estimation. The method offers a framework for deciding sign or zero restrictions from multi-factor evidence and specifies theoretical risk and applicable conditions, helping design more reliable sparse regression in short-sample, correlated-factor settings.",
+      "originalTitle": "A Sign-Guided Lasso for Multi-Response Regression with Correlated Predictors",
+      "slug": "a-sign-guided-lasso-for-multi-response-regressio-eb0a0a3d44",
+      "keyPointsEn": [
+        "A gate pools multi-factor evidence on each loading across a learned asset cluster, imposing the pooled sign where evidence is strong and zero where weak, and a sparse-group Lasso refits loadings under these restrictions.",
+        "The author derives the exact Gaussian risk of the gated estimate and proves it is the local asymptotic risk of the feasible gate; for an independent gate, exclusion beats release exactly when the loading is below its standard error.",
+        "The single-factor sign rule assigns the wrong sign to 58% of active loadings where targets conflict versus 0.06% for the gate; however, when loadings differ within groups the gate can raise error (average -15% at 60 weak-signal months, +46% at 120 strong-signal months), and Cooperative Lasso then has lower error."
+      ],
+      "discoveredBy": [
         "arXiv q-fin"
       ],
-      "keyPointsEn": [
-        "A feed convention causes queue simulators to treat aggressive-order fills as strategy resting fills, producing 2%–5% favorable phantom fills that can move a depth-ladder strategy from about -$2.3k to +$4.8k per day.",
-        "After correction, the custom simulator and the default HftBacktest L3 FIFO setup agree on 99.94% of fills, indicating the error is common rather than incidental.",
-        "Under correct execution, no passive ES strategy tested has positive gross edge; a cross-market signal loses its advantage once inventory limits apply, and L2-based queue-position estimates introduce overstatement comparable to the phantom-fill effect."
+      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
+      "whyItMatters": "相关因子下单个载荷的符号可能与其单因子估计不一致，直接施加单因子符号约束可能误导估计。该方法提供了一种依据多因子证据决定符号或零约束的框架，并给出理论风险与适用条件，有助于在短样本、因子相关场景中设计更可靠的稀疏回归。",
+      "summary": "本文在相关因子、短样本的多响应回归中提出符号引导Lasso：用门控在资产聚类内池化各载荷的多因子证据，强证据时施加合并符号，弱证据时施加零约束，再利用稀疏组Lasso拟合载荷。作者推导了门控估计的高斯风险，并证明其是可实现门控的局部渐近风险；独立门控下，载荷低于标准误时排除优于释放。单因子符号在目标冲突时错误率远高于门控，但组内载荷不一致时门控可能提高因子溢价贡献误差。",
+      "limitationsEn": "Theory and simulations rely on a specific Gaussian setting, and simulation results are sensitive to signal strength and within-group loading heterogeneity; when loadings differ within groups and signals are strong, the gate can be worse than Cooperative Lasso. In the 247-ETF backtest, annual net gains of 0.28--0.59 percentage points with supplied premiums have intervals all spanning zero, and differences are negative with trailing premiums; the empirical evidence is not robust and should not be taken as investment advice.",
+      "publishedAt": "2026-12-29T05:00:00+00:00",
+      "description": "提出符号引导Lasso，通过资产聚类池化多因子证据，对强证据载荷施加合并符号约束、对弱证据载荷施加零约束，再以稀疏组Lasso重新拟合。该方法明确了各约束的生效条件，并在多响应回归中处理相关预测变量，为短样本下因子载荷估计提供理论风险刻画与实证证据。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "门控在资产聚类内池化多因子证据，对强证据载荷施加合并符号、对弱证据载荷施加零约束，再由稀疏组Lasso重新拟合。",
+        "作者推导了门控估计的精确高斯风险并证明其为可实现门控的局部渐近风险；独立门控下，排除优于释放的条件是载荷低于其标准误。",
+        "单因子符号在目标冲突时对58%的活跃载荷给出错误符号，门控仅为0.06%；但组内载荷不一致时门控可能提高误差（60个弱信号月平均-15%，120个强信号月+46%），此时Cooperative Lasso误差更低。"
       ],
+      "score": 76.01,
+      "domain": "量化研究",
+      "tagsEn": [
+        "sign-guided Lasso",
+        "multi-response regression",
+        "correlated factors",
+        "sparse-group Lasso",
+        "asset clustering",
+        "high-dimensional statistics"
+      ],
+      "summaryEn": "For multi-response regression of asset returns on correlated factors in short samples, the paper proposes a sign-guided Lasso: a gate pools multi-factor evidence on each loading across a learned asset cluster, imposes the pooled sign when evidence is strong and zero when weak, and a sparse-group Lasso refits the loadings under these restrictions. The author derives the exact Gaussian risk of the gated estimate and proves it is the local asymptotic risk of the feasible gate; for an independent gate, exclusion beats release exactly when the loading is below its standard error. The single-factor sign rule assigns the wrong sign to 58% of active loadings where targets conflict versus 0.06% for the gate, but the gate can raise factor-premium contribution error when loadings differ within groups.",
+      "descriptionEn": "Introduces a sign-guided Lasso that pools multi-factor evidence across learned asset clusters, imposing a pooled sign when evidence is strong and zero when weak, then refitting loadings via sparse-group Lasso. The method characterizes when each restriction helps and provides theory and empirical evidence for multi-response regression with correlated predictors in short samples.",
+      "aiGenerated": true,
+      "sourceName": "arXiv q-fin",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "符号引导Lasso：相关因子多响应回归的新方法",
+      "limitations": "理论与模拟证据基于特定高斯设定，模拟结果对信号强度和组内载荷异质性敏感；在组内载荷不一致且强信号时门控可能劣于Cooperative Lasso；247只ETF回测中使用给定溢价时年度净增益为0.28–0.59个百分点但所有区间均跨零，使用滚动历史溢价时差异为负，实证结论不稳健，不能作为投资建议。",
+      "contentType": "paper"
+    },
+    {
+      "originalUrl": "https://www.youtube.com/shorts/xEwKzkeVC-I",
       "tags": [
-        "做市",
-        "回测偏差",
-        "执行模拟",
-        "订单簿",
-        "队列位置"
+        "Transformers.js",
+        "工具调用",
+        "结构化输出",
+        "私有模型",
+        "JavaScript",
+        "WebAI"
+      ],
+      "features": [],
+      "scoreBreakdown": {
+        "contentType": "video",
+        "comparisonCohortSize": 4,
+        "mode": "cohort-metric",
+        "primaryMetric": "views",
+        "primaryMetricValue": 576.0,
+        "metricPercentile": 100.0,
+        "velocityPercentile": 100.0,
+        "objectiveScore": 100.0,
+        "relevanceScore": 50,
+        "topicClassification": {
+          "classification": "ai-engineering",
+          "confidence": 0.8,
+          "financeEvidence": [],
+          "quantitativeEvidence": [],
+          "aiEvidence": [
+            "machine-learning"
+          ],
+          "sourcePrior": "AI × 量化"
+        },
+        "contentValueScore": 45.5,
+        "contentSignals": {
+          "evidence": 0.0,
+          "actionability": 5.0,
+          "novelty": 8.0,
+          "specificity": 10.0,
+          "penalty": 0.0
+        },
+        "freshnessScore": 93.61,
+        "sourceQualityScore": 82.0,
+        "sourceMetrics": {
+          "views": 576.0
+        },
+        "selectionLane": "primary"
+      },
+      "id": "06b0b1797e87defb",
+      "sourceGroup": "视频",
+      "titleEn": "Transformers.js 4.4 adds direct tool-call reading, reasoning-first schema output, and private model loading",
+      "whyItMattersEn": "For developers using Transformers.js in JavaScript or Web environments, tool-call parsing, structured output, and private model loading are common engineering needs. These features may simplify related workflows and make it easier to mix self-hosted models with Hub models.",
+      "originalTitle": "What's new in Transformers.js 4.4?",
+      "slug": "what-s-new-in-transformers-js-4-4-06b0b1797e",
+      "keyPointsEn": [
+        "When the tokenizer has a response template, a tool call can be read directly from the chat message, reducing parsing steps.",
+        "Thinking models can reason first and then follow a user-specified JSON schema for output.",
+        "Private models can be loaded from your own server without affecting other pipelines that use the Hugging Face Hub."
+      ],
+      "discoveredBy": [
+        "Hugging Face"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "对在 JavaScript 或 Web 环境中使用 Transformers.js 的开发者而言，工具调用解析、结构化输出与私有模型加载是常见的工程需求。这三项功能可能简化相关流程，并为混合使用自有模型和 Hub 模型提供便利。",
+      "summary": "Hugging Face 发布 Transformers.js 4.4，官方列出三项可尝试的新功能：当分词器带有响应模板时，可直接从聊天消息读取工具调用；思维模型可先进行推理，再遵循用户提供的 JSON Schema；可从自有服务器加载私有模型，同时其他管线继续使用 Hugging Face Hub。以上为发布说明中的功能描述，不含基准测试或量化收益数据。",
+      "limitationsEn": "This is based only on Hugging Face's release note, with no performance, latency, compatibility, or security test data; actual behavior depends on the specific tokenizer, response template, thinking model, and server configuration; supported model scope, platform requirements, and upgrade impact are not described; this is not investment advice.",
+      "publishedAt": "2026-12-29T17:00:29+00:00",
+      "description": "Transformers.js 4.4 新增三项功能：可从聊天消息直接解析工具调用；允许思维模型先推理再输出符合 JSON Schema 的结果；支持从自有服务器加载私有模型，同时其他管道仍可使用 Hugging Face Hub。这些改动让 JavaScript 端模型管线在工具调用、结构化输出和私有部署上更灵活。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "当 tokenizer 具有 response template 时，可直接从 chat message 中读取 tool call，减少解析步骤。",
+        "thinking 模型可先完成推理，再遵循用户指定的 JSON Schema 输出结果。",
+        "支持从自有服务器加载私有模型，同时不影响其他 pipeline 使用 Hugging Face Hub。"
+      ],
+      "score": 75.44,
+      "domain": "AI 研究",
+      "tagsEn": [
+        "Transformers.js",
+        "tool calling",
+        "structured output",
+        "private models",
+        "JavaScript",
+        "WebAI"
+      ],
+      "summaryEn": "Hugging Face released Transformers.js 4.4 and lists three features to try: when a tokenizer has a response template, tool calls can be read directly from chat messages; thinking models can reason before following a user-provided JSON schema; and private models can be loaded from your own server while other pipelines continue to use the Hugging Face Hub. These are feature descriptions from the release note, with no benchmark or quantitative benefit data.",
+      "descriptionEn": "Transformers.js 4.4 introduces three features: reading tool calls directly from chat messages; letting thinking models reason before following a JSON schema; and loading private models from your own server while another pipeline still uses the Hugging Face Hub. These changes make JavaScript-side model pipelines more flexible for tool calling, structured output, and private deployment.",
+      "aiGenerated": true,
+      "sourceName": "Hugging Face",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "Transformers.js 4.4 发布：聊天消息直读工具调用、思维模型先行推理与私有模型独立加载",
+      "limitations": "以上内容仅来自 Hugging Face 的发布说明，未提供性能、延迟、兼容性或安全性测试数据；功能实际效果依赖具体 tokenizer、response template、思维模型和服务器配置；未说明支持的模型范围、平台要求或版本升级影响；不构成投资建议。",
+      "contentType": "video"
+    },
+    {
+      "originalUrl": "https://arxiv.org/abs/2612.43535",
+      "tags": [
+        "回测局限",
+        "金融网络",
+        "样本复杂度",
+        "交易成本",
+        "信号检验"
       ],
       "features": [
         {
@@ -91,33 +716,38 @@
             "en": "Quantitative Finance"
           },
           "evidence": "content.finance+quantitative",
-          "confidence": 0.87
+          "confidence": 0.93
+        },
+        {
+          "id": "topic:risk",
+          "facet": "topic",
+          "value": "risk",
+          "label": {
+            "zh": "风险",
+            "en": "Risk"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
         }
-      ],
-      "limitations": "证据来自95个交易时段的单一期货品种（ES）与特定模拟器、策略集合，不能直接推广到其他资产、数据馈送或做市机制。文中幻影成交与收益变化基于所测试的模拟设置，并非对所有回测平台的普适估计；作者提出的诊断方法尚需外部复现。",
-      "tagsEn": [
-        "market making",
-        "backtest bias",
-        "execution simulation",
-        "order book",
-        "queue position"
       ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6279,
+        "comparisonCohortSize": 5746,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
         "metricPercentile": null,
         "velocityPercentile": null,
         "objectiveScore": null,
-        "relevanceScore": 95,
+        "relevanceScore": 100.0,
         "topicClassification": {
           "classification": "quantitative-finance",
-          "confidence": 0.87,
+          "confidence": 0.93,
           "financeEvidence": [
             "securities",
-            "trading"
+            "trading",
+            "market-risk",
+            "finance"
           ],
           "quantitativeEvidence": [
             "backtesting"
@@ -125,204 +755,72 @@
           "aiEvidence": [],
           "sourcePrior": "量化研究"
         },
-        "contentValueScore": 90.75,
-        "contentSignals": {
-          "evidence": 20.0,
-          "actionability": 10.0,
-          "novelty": 8.0,
-          "specificity": 10.0,
-          "penalty": 0.0
-        },
-        "freshnessScore": 96.94,
-        "sourceQualityScore": 100.0,
-        "sourceMetrics": {},
-        "selectionLane": "primary"
-      },
-      "whyItMattersEn": "The study warns quant researchers and market-making developers that execution-assumption errors can reverse backtest conclusions on their own, with effects larger than differences between strategies. Diagnosing execution realism should therefore take priority over increasing model capacity."
-    },
-    {
-      "publishedAt": "2026-12-29T05:00:00+00:00",
-      "descriptionEn": "Novelty: safety-critical controls are moved outside the LLM into deterministic code and evaluated by a factorial simulation of injection and stale-data exposure and cost. Usefulness: it offers a reproducible protocol and reportable safety budget for financial-agent evaluation.",
-      "keyPoints": [
-        "来源核证将跟随注入比例从100%降至30.7%，限仓与熔断用于约束损害。",
-        "完整WATCHER在注入下把平均最大回撤由13.95%降至4.94%，日度95% VaR由1.51%降至0.59%。",
-        "干净场景平均收益由11.76%降至5.59%，但夏普比率由0.78升至0.92，作者将其称为安全预算。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "LLM代理正从市场摘要走向实际交易决策，错误或过时数据可能造成不可逆头寸，因此把安全控制外置并量化其收益与代价，有助于评估金融代理的可靠性边界。",
-      "titleEn": "WATCHER Enforces Out-of-LLM Deterministic Controls for Financial Trading Agents",
-      "slug": "who-watches-the-trader-a-control-architecture-an-3545992d08",
-      "description": "新在于把安全关键控制从LLM移到确定性代码之外，并用因子模拟量化各层对注入与陈旧数据的防护和代价。有用之处是为金融代理评估提供可复现的对照协议与可报告的安全预算。",
-      "contentType": "paper",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 89.41,
-      "sourceName": "arXiv q-fin",
-      "originalUrl": "https://arxiv.org/abs/2612.43316",
-      "sourceGroup": "论文",
-      "limitationsEn": "Evidence comes from synthetic simulation (2,000 Monte Carlo paths per cell, 252 days each) without real LLMs, real market data, or capital; the numerical results cannot be directly extrapolated to live trading, nor establish causal effects in real markets. The protocol and WATCHER architecture are author-proposed and require independent replication and external validation; the safety-budget conclusion is the author's claim based on this simulation.",
-      "originalTitle": "Who Watches the Trader? A Control Architecture and Factorial Simulation for LLM/Agentic AI Safety in Financial Decision-Making",
-      "id": "3545992d08ba712f",
-      "summary": "作者提出WATCHER七层控制架构（Witness、Authorize、Throttle、Corroborate、Halt、Evaluate、Record），将安全关键控制置于LLM之外的确定性代码中，并设计因子评估协议，交叉控制配置与干净、假标题注入、陈旧数据加波动三类场景。合成模拟每格2,000条蒙特卡洛路径、每条252天，未使用真实LLM、市场数据或资金。结果显示来源核证将跟随注入比例从100%降至30.7%，完整WATCHER在注入下将平均最大回撤从13.95%降至4.94%、日度95% VaR从1.51%降至0.59%，但干净场景平均收益从11.76%降至5.59%，夏普比率则由0.78升至0.92。作者主张将安全预算作为金融代理评估的一等结果报告。",
-      "summaryProvider": "deepseek",
-      "title": "WATCHER以确定性外部控制约束金融交易型LLM代理",
-      "summaryEn": "The author proposes WATCHER, a seven-layer control architecture (Witness, Authorize, Throttle, Corroborate, Halt, Evaluate, Record) that enforces safety-critical controls in deterministic code outside the LLM, with a factorial protocol crossing control configurations with clean, fake-headline injection, and stale-data-plus-volatility scenarios. A synthetic simulation uses 2,000 Monte Carlo paths per cell and 252 days per path, with no real LLM, market data, or capital. Source corroboration cut injection-following from 100% to 30.7%, and full WATCHER reduced mean maximum drawdown under injection from 13.95% to 4.94% and daily 95% VaR from 1.51% to 0.59%, while clean mean return fell from 11.76% to 5.59% but Sharpe rose from 0.78 to 0.92; the author argues the safety budget should be a first-class evaluation result.",
-      "domain": "AI × 量化",
-      "discoveredBy": [
-        "arXiv q-fin"
-      ],
-      "keyPointsEn": [
-        "Source corroboration reduced injection-following from 100% to 30.7%, while limits and halts bounded damage.",
-        "Full WATCHER cut mean maximum drawdown under injection from 13.95% to 4.94% and daily 95% VaR from 1.51% to 0.59%.",
-        "Clean mean return fell from 11.76% to 5.59%, but Sharpe rose from 0.78 to 0.92, which the author calls the safety budget."
-      ],
-      "tags": [
-        "LLM代理",
-        "金融安全",
-        "控制架构",
-        "蒙特卡洛模拟",
-        "回撤与VaR"
-      ],
-      "features": [
-        {
-          "id": "artifact:paper",
-          "facet": "artifact",
-          "value": "paper",
-          "label": {
-            "zh": "论文",
-            "en": "Paper"
-          },
-          "evidence": "source.group",
-          "confidence": 1.0
-        },
-        {
-          "id": "platform:arxiv",
-          "facet": "platform",
-          "value": "arxiv",
-          "label": {
-            "zh": "arXiv",
-            "en": "arXiv"
-          },
-          "evidence": "source.platform",
-          "confidence": 1.0
-        },
-        {
-          "id": "topic:agents",
-          "facet": "topic",
-          "value": "agents",
-          "label": {
-            "zh": "智能体",
-            "en": "Agents"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        },
-        {
-          "id": "topic:ai-quant",
-          "facet": "topic",
-          "value": "ai-quant",
-          "label": {
-            "zh": "AI × 量化",
-            "en": "AI × Quant"
-          },
-          "evidence": "content.finance+quantitative",
-          "confidence": 0.93
-        }
-      ],
-      "limitations": "证据来自合成模拟（每格2,000条蒙特卡洛路径、每条252天），未使用真实LLM、真实市场数据或真实资金；因此数值结果不能直接外推到实盘，也不能据此推断真实市场中的因果效应。评估协议与WATCHER架构由作者提出，尚需独立复现与外部验证；安全预算的结论属于作者基于该模拟的主张。",
-      "tagsEn": [
-        "LLM agents",
-        "financial safety",
-        "control architecture",
-        "Monte Carlo simulation",
-        "drawdown and VaR"
-      ],
-      "scoreBreakdown": {
-        "contentType": "paper",
-        "comparisonCohortSize": 6279,
-        "mode": "relevance-fallback",
-        "primaryMetric": "upvotes",
-        "primaryMetricValue": null,
-        "metricPercentile": null,
-        "velocityPercentile": null,
-        "objectiveScore": null,
-        "relevanceScore": 95,
-        "topicClassification": {
-          "classification": "quantitative-finance",
-          "confidence": 0.93,
-          "financeEvidence": [
-            "trading",
-            "market-risk",
-            "finance"
-          ],
-          "quantitativeEvidence": [
-            "stochastic",
-            "quant-metrics"
-          ],
-          "aiEvidence": [
-            "language-model",
-            "agents"
-          ],
-          "sourcePrior": "量化研究"
-        },
-        "contentValueScore": 85.75,
+        "contentValueScore": 67.69,
         "contentSignals": {
           "evidence": 10.0,
-          "actionability": 15.0,
-          "novelty": 8.0,
-          "specificity": 10.0,
+          "actionability": 5.0,
+          "novelty": 0.0,
+          "specificity": 7.69,
           "penalty": 0.0
         },
-        "freshnessScore": 96.94,
+        "freshnessScore": 90.28,
         "sourceQualityScore": 100.0,
         "sourceMetrics": {},
         "selectionLane": "primary"
       },
-      "whyItMattersEn": "LLM agents are moving from market summaries toward actual trading decisions, where bad or stale data can create irreversible positions; externalizing controls and quantifying their gains and costs helps assess reliability boundaries."
-    },
-    {
-      "publishedAt": "2026-12-29T05:00:00+00:00",
-      "descriptionEn": "This benchmark introduces an execution-driven evaluation framework that tests model-generated code on real financial data using domain-specific rules rather than checking whether code merely runs. Its novelty lies in embedding mathematical constraints and industry conventions into hierarchical verifiers and automated error attribution, offering a practical lens on the readiness of AI agents for quantitative research workflows.",
-      "keyPoints": [
-        "86个从业者编写任务在隔离容器中用真实数据执行，产物须同时满足交付物与验证器检查点。",
-        "3300余条分层断言覆盖无套利边界、平价关系和收敛诊断等代码测试无法捕捉的领域约束。",
-        "定义Finance-Zero非代理基线，并将错误归因为计算、约定和标注三类。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "量化金融任务需要数学严谨性、领域知识与数据工程在同一可执行产物中协同；通用代码测试可能放过结果虽能运行却违反金融约定的实现。领域断言和错误归因有助于区分模型是算错、用错行业约定还是标注错误，为评估和改进AI研究代理提供更贴近实务的尺度。",
-      "titleEn": "QF-Bench: An Execution-Grounded Benchmark for Quantitative Finance Tasks",
-      "slug": "quantitativefinance-bench-benchmarking-ai-agents-2821bcce64",
-      "description": "该基准提出执行驱动的量化金融任务评测框架，用真实数据与行业规则断言检验模型代码产物，而非仅看代码能否运行。其新意在于将数学约束与领域约定纳入验证器，并以分层断言和自动化错误归因揭示AI代理的短板，对评估量化研究工具的实际可用性有参考价值。",
-      "contentType": "paper",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 87.49,
-      "sourceName": "arXiv q-fin",
-      "originalUrl": "https://arxiv.org/abs/2612.44333",
+      "id": "1996d8f9aec28f9a",
       "sourceGroup": "论文",
-      "limitationsEn": "Evidence boundaries include a limited scope of 86 tasks and 9 production CLI-agent configurations, so results cannot be extrapolated to all quantitative finance settings; the paper does not detail data licensing, market coverage, time span, or task difficulty distribution. Running in network-isolated containers may not reflect real workflows that need live data or external services. pass@1 follows the authors' all-checkpoints-must-pass rule, and how industry conventions are encoded can affect outcomes. Leaderboard scores do not represent investment performance. The benchmark relies on assertion design and labeling quality, whose construction bias and reproducibility need external validation.",
-      "originalTitle": "QuantitativeFinance-Bench: Benchmarking AI Agents on Real-World Quantitative Finance Tasks",
-      "id": "2821bcce64ac21f8",
-      "summary": "论文发布QF-Bench，一个面向量化金融计算核心的执行型基准，包含86个从业者编写的任务，覆盖衍生品定价、固定收益、信用、风险管理、因子研究、回测、市场微观结构与金融NLP。任务在隔离Docker容器中用真实金融数据执行，并通过超过3300条领域断言（如无套利边界、看涨看跌平价、收敛诊断）判定是否通过。作者将其作为难度校准的非代理基线Finance-Zero，并报告最佳系统pass@1为61.7%，单次调用基线为42.6%；这些是作者报告的结果，尚待独立复现。",
-      "summaryProvider": "deepseek",
-      "title": "QF-Bench：量化金融任务执行评测基准",
-      "summaryEn": "The paper presents QF-Bench, an execution-grounded benchmark for the computational core of quantitative finance, with 86 practitioner-authored tasks spanning derivatives pricing, fixed income, credit, risk management, factor research, backtesting, market microstructure, and financial NLP. Tasks run in isolated Docker containers on real financial data and pass only when more than 3,300 domain assertions (e.g., no-arbitrage bounds, put-call parity, convergence diagnostics) succeed. The authors define Finance-Zero as a non-agentic difficulty baseline and report 61.7% pass@1 for the best system versus 42.6% for a single-call baseline; these are author-reported results awaiting independent replication.",
-      "domain": "AI × 量化",
+      "titleEn": "What Backtests Cannot See in Financial Networks",
+      "whyItMattersEn": "Backtests are often used to judge whether indirect network information is worth trading; this result establishes a sharp identifiability boundary, showing that even with known parameters a backtest may fail to see second-edge effects for decades, so a non-significant backtest should not be read as evidence that indirect information has no value; the object of the test should be clarified and coefficient tests used.",
+      "originalTitle": "What Backtests Cannot See",
+      "slug": "what-backtests-cannot-see-1996d8f9ae",
+      "keyPointsEn": [
+        "Theoretical bound: the signal-to-noise ratio of the truncated vs. full signal comparison is at most proportional to the square root of the utility lost by truncation, holding for every trading strategy.",
+        "Sample explosion: the best experiment needs a small position in the average state at the end of walks one edge longer than the truncation, and its sample grows geometrically with depth; in return settings even the best experiment needs at least ten times the available data.",
+        "Test gap: coefficient tests of propagation and pricing avoid this limit; in a simulated weak network, five years detect the second edge in 98% of samples while a known-parameter backtest detects it in 7% after fifty years; in real data propagation is significant in seven of eight settings, only volatility clearly prices the second edge, and signal strategies show no reliable profit after costs."
+      ],
       "discoveredBy": [
         "arXiv q-fin"
       ],
-      "keyPointsEn": [
-        "Eighty-six practitioner-authored tasks execute in isolated containers on real data, with outputs required to satisfy both deliverables and verifier checkpoints.",
-        "Over 3,300 hierarchical assertions encode domain-specific checks such as no-arbitrage bounds, put-call parity, and convergence diagnostics that generic code tests miss.",
-        "Finance-Zero is defined as a non-agentic baseline, and errors are attributed to computation, convention, or mislabeling."
+      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
+      "whyItMatters": "量化回测常被用来判断网络间接信息是否值得交易；该结果给出一个尖锐的统计可辨识性边界，说明即使参数已知，回测也可能长期看不到第二层链路的效果，因此不应以回测无显著收益推断间接信息无价值，而应先明确所要检验的对象并采用系数检验。",
+      "summary": "论文证明，在含二次交易成本的网络模型中，截断信号与完整信号之间风险与成本调整后比较的信噪比至多正比于截断所致效用损失的平方根，且最优实验所需样本随深度几何增长。作者还指出，系数层面的传播与定价检验不受此限制，并在八个真实市场设置中检验网络效应。实证上，传播在八个设置中的七个显著，七个收益设置的样本量均不足以支持最优实验；仅波动率市场中第二层链路被清晰定价，但信号策略扣除成本后没有可靠盈利。",
+      "limitationsEn": "The conclusion rests on a quadratic trading-cost network model and a theoretical signal-to-noise bound rather than direct empirical findings; extension to other cost structures or nonlinear strategies is not proved. The empirical work uses eight market settings chosen by the author, and although the volatility-market forecast gain is confirmed in pooled data from six other markets, it is small and not significant in every market. No reliable after-cost profit for return strategies does not prove that all indirect-signal strategies are unusable.",
+      "publishedAt": "2026-12-29T05:00:00+00:00",
+      "description": "该论文在二次交易成本网络模型中证明：比较截断信号与完整信号的样本需求随网络深度几何增长，回测在长周期内也几乎无法识别间接链路；而预先设定的传播检验和定价检验可在较短样本中检出第二层链路。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "理论上界：截断信号与完整信号比较的信噪比至多正比于被截断效用损失的平方根，且该界对任意交易策略成立。",
+        "样本量爆炸：最优实验需要比截断多一条边的平均状态小仓位，所需样本随网络深度几何增长；收益类设置中即使最优实验也需至少十倍现有数据。",
+        "检验差异：传播和定价的系数检验可规避该限制；模拟弱网络中五年样本以98%检出第二层边，而参数已知的回测五十年仅7%；真实数据中传播在七/八设置显著，仅波动率市场第二层边被清晰定价，信号策略扣成本后无可靠盈利。"
       ],
+      "score": 75.44,
+      "domain": "量化研究",
+      "tagsEn": [
+        "backtest limitations",
+        "financial networks",
+        "sample complexity",
+        "trading costs",
+        "signal tests"
+      ],
+      "summaryEn": "The paper proves that in a network model with quadratic trading costs, the signal-to-noise ratio of comparing a truncated signal with the full one is at most proportional to the square root of the utility lost by truncation, and the sample required by the best experiment grows geometrically with depth. The author shows that coefficient-level propagation and pricing tests do not share this problem and tests network effects in eight real settings. Empirically, propagation is significant in seven of eight settings, the seven return settings lack far more data than the best experiment needs, only the volatility setting clearly prices the second edge, and signal strategies show no reliable after-cost profit.",
+      "descriptionEn": "The paper proves, in a network model with quadratic trading costs, that the sample needed to compare truncated and full signals grows geometrically with depth, so backtests struggle to identify indirect links; coefficient tests of propagation and pricing avoid this and detect the second edge much faster.",
+      "aiGenerated": true,
+      "sourceName": "arXiv q-fin",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "回测无法识别金融网络中的间接交易价值",
+      "limitations": "结论依赖二次交易成本网络模型与信噪比上界的理论设定，并非直接实证发现，向其他成本结构或非线性策略的推广未被证明。实证基于作者选择的八种市场设置，波动率市场的预测增益虽在六个其他市场合并数据中确认，但幅度小且非每个市场显著；收益策略结果不能交易是扣除成本后的观察，不等于证明所有间接信号策略都不可用。",
+      "contentType": "paper"
+    },
+    {
+      "originalUrl": "https://arxiv.org/abs/2612.46405",
       "tags": [
-        "量化金融",
-        "基准评测",
-        "AI代理",
-        "执行验证",
-        "领域断言",
-        "错误归因"
+        "可解释性",
+        "可解释性评估",
+        "信用评分",
+        "Shapley值",
+        "鲁棒性",
+        "保真度"
       ],
       "features": [
         {
@@ -348,34 +846,12 @@
           "confidence": 1.0
         },
         {
-          "id": "topic:agents",
+          "id": "topic:portfolio",
           "facet": "topic",
-          "value": "agents",
+          "value": "portfolio",
           "label": {
-            "zh": "智能体",
-            "en": "Agents"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        },
-        {
-          "id": "topic:ai-quant",
-          "facet": "topic",
-          "value": "ai-quant",
-          "label": {
-            "zh": "AI × 量化",
-            "en": "AI × Quant"
-          },
-          "evidence": "content.finance+quantitative",
-          "confidence": 0.87
-        },
-        {
-          "id": "topic:factors",
-          "facet": "topic",
-          "value": "factors",
-          "label": {
-            "zh": "因子",
-            "en": "Factors"
+            "zh": "投资组合",
+            "en": "Portfolio"
           },
           "evidence": "content.keyword",
           "confidence": 0.8
@@ -392,45 +868,32 @@
           "confidence": 0.8
         }
       ],
-      "limitations": "证据边界包括：仅包含86个任务和9种生产CLI代理配置，覆盖面与样本量有限，不能直接外推到全部量化金融场景；论文未说明数据许可、市场覆盖、时间跨度及任务难度分布；环境为网络隔离容器，可能无法反映需实时数据或外部服务的真实工作流；pass@1基于作者设定的全量检查点通过规则，对行业约定的编码方式可能影响结果；榜单分数不代表投资表现；基准依赖断言设计与标注质量，其构建偏差和可复现性需外部验证。",
-      "tagsEn": [
-        "quantitative finance",
-        "benchmark evaluation",
-        "AI agents",
-        "execution verification",
-        "domain assertions",
-        "error attribution"
-      ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6279,
+        "comparisonCohortSize": 5746,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
         "metricPercentile": null,
         "velocityPercentile": null,
         "objectiveScore": null,
-        "relevanceScore": 100.0,
+        "relevanceScore": 72,
         "topicClassification": {
-          "classification": "quantitative-finance",
-          "confidence": 0.87,
+          "classification": "finance",
+          "confidence": 0.76,
           "financeEvidence": [
-            "finance"
+            "portfolio"
           ],
-          "quantitativeEvidence": [
-            "backtesting",
-            "calibration"
-          ],
+          "quantitativeEvidence": [],
           "aiEvidence": [
-            "language-model",
-            "agents"
+            "machine-learning"
           ],
           "sourcePrior": "量化研究"
         },
-        "contentValueScore": 83.0,
+        "contentValueScore": 65.4,
         "contentSignals": {
           "evidence": 10.0,
-          "actionability": 10.0,
+          "actionability": 5.0,
           "novelty": 8.0,
           "specificity": 10.0,
           "penalty": 0.0
@@ -440,52 +903,60 @@
         "sourceMetrics": {},
         "selectionLane": "primary"
       },
-      "whyItMattersEn": "Quantitative finance tasks require mathematical rigor, domain expertise, and data engineering to coexist in one executable artifact; generic code tests may pass implementations that run yet violate financial conventions. Domain assertions and error attribution help distinguish calculation errors from convention misuse and labeling problems, giving a more practice-aligned yardstick for evaluating and improving AI research agents."
-    },
-    {
-      "publishedAt": "2026-12-29T05:00:00+00:00",
-      "descriptionEn": "The study uses Soft Actor-Critic for dynamic allocation on Nasdaq-100, Nikkei 225 and Euro Stoxx 50 under walk-forward optimization, with five variants. Its novelty is separating return drivers into momentum preselection versus learned weights, showing preselection rather than learned weights is the main contributor.",
-      "keyPoints": [
-        "五种配置在奖励形式、策略结构（平坦或分层Dirichlet）、组合约束和时间编码器（LSTM或Transformer）上不同，并在三个指数上做前向步进样本外检验。",
-        "强化学习策略主要在Euro Stoxx 50上取得有竞争力的风险调整表现并出现统计显著异常收益，但没有任何策略在所有市场都显著优于Buy&Hold。",
-        "对同一批动量预选资产采用等权配置的表现与学习权重相近，且智能体的熵正则将配置拉向等权，说明预选而非权重学习驱动了收益。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "在诸多强化学习组合管理结论中，收益可能来自资产预选而非权重学习，该研究把二者分开检验，并报告熵正则向等权收缩的机制，有助于研究者设计更严谨的对照与归因实验。",
-      "titleEn": "Deep RL Global Equity Portfolio Allocation: Backtests and Attribution of Stock-Preselection Contribution",
-      "slug": "deep-reinforcement-learning-framework-for-divers-48e574b764",
-      "description": "该研究用Soft Actor-Critic在纳斯达克100、日经225和欧洲斯托克50上做动态组合配置，通过前向步进优化评估五种变体，新意在于把收益来源拆解为动量预选与学习权重，并指出预选资产而非权重是主要贡献。",
-      "contentType": "paper",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 85.39,
-      "sourceName": "arXiv q-fin",
-      "originalUrl": "https://arxiv.org/abs/2605.17307",
+      "id": "530946d661a452c9",
       "sourceGroup": "论文",
-      "limitationsEn": "Coverage is limited to three indices and a single out-of-sample historical window from 2009 to 2026, so conclusions depend on the data period and market selection; within the verifiable scope, statistical test details, cost-parameter sensitivity and independent control of preselection bias are not provided; regime analysis and cross-market ensemble show improvement but their statistical significance is not stated in the abstract. These are academic backtest findings, not investment advice.",
-      "originalTitle": "Deep Reinforcement Learning Framework for Diversified Portfolio Management Across Global Equity Markets",
-      "id": "48e574b7646beee4",
-      "summary": "研究构建并评估了面向全球股票市场的深度强化学习动态组合配置框架，采用Soft Actor-Critic学习连续权重，奖励函数计入交易成本、换手与集中度。五种配置在三个指数上以2009至2026年样本外交易进行前向步进检验。结果显示仅在欧洲斯托克50上获得统计显著的异常收益，且没有任何策略在所有市场均显著超越买入持有；等权配置同一批动量预选资产的表现相近，表明收益主要来自预选而非学习权重。",
-      "summaryProvider": "deepseek",
-      "title": "深度强化学习全球股票组合配置回测与选股贡献辨析",
-      "summaryEn": "The study develops and evaluates a deep reinforcement learning framework for dynamic portfolio allocation across global equity markets, using Soft Actor-Critic to learn continuous weights with rewards accounting for transaction costs, turnover and concentration. Five configurations are tested on three indices with out-of-sample trading from 2009 to 2026 under walk-forward optimization. Statistically significant abnormal returns appear mainly on Euro Stoxx 50, no strategy significantly beats Buy&Hold in every market, and an equal-weight portfolio of the same momentum-preselected assets performs similarly, indicating preselection rather than learned weights drives returns.",
-      "domain": "AI × 量化",
+      "titleEn": "Evaluating Post Hoc Explanations: Fusing Fidelity, Explainability and Robustness",
+      "whyItMattersEn": "In high-risk credit-scoring applications, choosing explanation methods by a single criterion can yield misleading explanations. The framework identifies methods worth considering and dominated ones across weightings, and shows what truth-free criteria actually reward, supporting benchmarking and model auditing.",
+      "originalTitle": "Evaluation of post hoc explanations: fusing fidelity, explainability and robustness",
+      "slug": "evaluation-of-post-hoc-explanations-fusing-fidel-530946d661",
+      "keyPointsEn": [
+        "Defines rank-based AURGA, AURGE and AURGR metrics for fidelity to true explanations, explainability and robustness, and uses a mean-variance efficient frontier to compare method efficiency under arbitrary weightings.",
+        "In simulated credit-scoring portfolios with correlated predictors, look-alike features, nonlinear effects and interactions, the three criteria are only weakly related; methods best on one criterion are best under equal weighting in only 19–50% of cases.",
+        "Interventional SHAP is most faithful, LIME is most robust and efficient for 75% of weightings, and KernelSHAP is never efficient; these findings hold for noise of 0.2 to 5 standard deviations."
+      ],
       "discoveredBy": [
         "arXiv cs.LG",
         "arXiv q-fin"
       ],
-      "keyPointsEn": [
-        "Five configurations differ in reward formulation, policy structure (flat or hierarchical Dirichlet), portfolio constraints and temporal encoder (LSTM or Transformer), and are evaluated walk-forward out-of-sample on three indices.",
-        "RL strategies achieve competitive risk-adjusted performance mainly on Euro Stoxx 50 with statistically significant abnormal returns, but none significantly beats Buy&Hold in all markets.",
-        "An equal-weight portfolio of the same momentum-preselected assets performs similarly, and entropy regularization pulls allocations toward equal weights, suggesting preselection rather than weight learning drives returns."
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "对高风险的信用评分应用，解释方法选择常依赖单一标准，可能导致误导性解释。该框架能揭示不同权重下哪些方法值得考虑、哪些被支配，并说明无真实标准的标准实际奖励什么，为基准测试与模型审计提供依据。",
+      "summary": "研究提出融合保真度、可解释性与鲁棒性的多标准评估框架，用AURGA、AURGE、AURGR和均值-方差有效前沿比较不同权重下的解释方法。信用评分模拟显示三标准弱相关，单一标准最优方法未必在组合权重下最优；在公开数据上LIME与Shapley-Lorenz值领先无真实标准前沿。方法选择应同时考虑全部标准，并包含对已知真实解释的保真度。",
+      "limitationsEn": "Findings mainly come from six models and seven explanation methods on simulated loan portfolios with known exact explanations; on public credit-card data, only truth-free evaluation is possible. Sensitivity to the method set, data-generating mechanisms and aggregation choices is not fully explored, and weight choice still depends on user preference, so no universal optimal method is established. The study offers no investment advice.",
+      "publishedAt": "2026-12-30T05:00:00+00:00",
+      "description": "该研究提出一种多标准评估框架，将解释方法对真实解释的保真度、可解释性和鲁棒性统一到基于排名的AURGA、AURGE、AURGR指标，并借助均值-方差有效前沿比较不同权重组合下的方法优劣。在信用评分模拟中，三项标准仅弱相关，单一标准最优的方法在等权组合下仅19%–50%情况下最优；在公开信用卡数据上LIME与Shapley-Lorenz值领先无真实标准的前沿，说明同时以三项标准及已知真实解释进行基准测试更可靠。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "提出基于排名的AURGA、AURGE、AURGR指标，分别度量对真实解释的保真度、可解释性与鲁棒性，并以均值-方差有效前沿比较任意权重下的方法效率。",
+        "在含相关预测变量、相似特征、非线性效应与交互作用的模拟信用评分组合中，三项标准仅弱相关；单一标准最优方法在等权组合下仅19%–50%情况下最优。",
+        "干预SHAP最保真，LIME最鲁棒且在75%权重组合下有效，KernelSHAP从未有效；上述结论在0.2至5个标准差噪声下保持。"
       ],
+      "score": 75.17,
+      "domain": "金融研究",
+      "tagsEn": [
+        "explainability",
+        "explanation evaluation",
+        "credit scoring",
+        "Shapley values",
+        "robustness",
+        "fidelity"
+      ],
+      "summaryEn": "A multi-criteria framework evaluates post hoc explanation methods on fidelity, explainability and robustness using AURGA, AURGE and AURGR, combined with a mean-variance efficient frontier across weightings. Credit-scoring simulations show weak relations among criteria, and methods best on one criterion are not necessarily best under combined weightings; on public data, LIME and Shapley-Lorenz values lead the truth-free frontier. Method selection should consider all criteria together and include fidelity to a known truth.",
+      "descriptionEn": "The study introduces a multi-criteria evaluation framework that unifies fidelity to true explanations, explainability and robustness on a rank-based scale via AURGA, AURGE and AURGR, and compares method efficiency across weightings with a mean-variance efficient frontier. In credit-scoring simulations, the three criteria are only weakly related, and the best method on a single criterion is best under equal weighting in only 19–50% of cases; on public credit-card data, LIME an",
+      "aiGenerated": true,
+      "sourceName": "arXiv q-fin",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "事后解释评估：融合保真度、可解释性与鲁棒性",
+      "limitations": "结论主要来自模拟贷款组合中的六个模型与七种解释方法，并假设可获知精确真实解释；在公开信用卡数据上只能使用无真实标准的评估。结果对方法集合、数据生成机制及指标聚合方式的敏感性未充分展开，权重选择仍依赖用户偏好，因此无法给出普适最优方法。该研究未提供投资建议。",
+      "contentType": "paper"
+    },
+    {
+      "originalUrl": "https://arxiv.org/abs/2612.32383",
       "tags": [
-        "深度强化学习",
-        "组合管理",
-        "全球股票",
-        "Soft Actor-Critic",
-        "前向步进优化",
-        "交易成本"
+        "全双工语音",
+        "语音代理",
+        "工具调用",
+        "轻量级模型",
+        "延迟优化"
       ],
       "features": [
         {
@@ -520,402 +991,94 @@
           },
           "evidence": "source.platform",
           "confidence": 1.0
-        },
-        {
-          "id": "topic:agents",
-          "facet": "topic",
-          "value": "agents",
-          "label": {
-            "zh": "智能体",
-            "en": "Agents"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        },
-        {
-          "id": "topic:ai-quant",
-          "facet": "topic",
-          "value": "ai-quant",
-          "label": {
-            "zh": "AI × 量化",
-            "en": "AI × Quant"
-          },
-          "evidence": "content.finance+quantitative",
-          "confidence": 0.9
-        },
-        {
-          "id": "topic:portfolio",
-          "facet": "topic",
-          "value": "portfolio",
-          "label": {
-            "zh": "投资组合",
-            "en": "Portfolio"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        },
-        {
-          "id": "topic:risk",
-          "facet": "topic",
-          "value": "risk",
-          "label": {
-            "zh": "风险",
-            "en": "Risk"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
         }
-      ],
-      "limitations": "仅覆盖三个指数及2009—2026年单一历史区间的样本外回测，结论受数据窗口与市场选择限制；未在全文可核实范围内提供统计检验细节、成本参数敏感性或对预选偏差的独立控制；区间分析与跨市场集成虽显示提升，但摘要未说明其统计显著性。结论属学术回测证据，不构成投资建议。",
-      "tagsEn": [
-        "deep reinforcement learning",
-        "portfolio management",
-        "global equities",
-        "Soft Actor-Critic",
-        "walk-forward optimization",
-        "transaction costs"
       ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6279,
+        "comparisonCohortSize": 5746,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
         "metricPercentile": null,
         "velocityPercentile": null,
         "objectiveScore": null,
-        "relevanceScore": 100.0,
-        "topicClassification": {
-          "classification": "quantitative-finance",
-          "confidence": 0.9,
-          "financeEvidence": [
-            "portfolio",
-            "trading"
-          ],
-          "quantitativeEvidence": [
-            "backtesting",
-            "optimization"
-          ],
-          "aiEvidence": [
-            "agents"
-          ],
-          "sourcePrior": "量化研究"
-        },
-        "contentValueScore": 80.0,
-        "contentSignals": {
-          "evidence": 15.0,
-          "actionability": 10.0,
-          "novelty": 0.0,
-          "specificity": 10.0,
-          "penalty": 0.0
-        },
-        "freshnessScore": 96.94,
-        "sourceQualityScore": 100.0,
-        "sourceMetrics": {},
-        "selectionLane": "primary"
-      },
-      "whyItMattersEn": "Amid many RL portfolio claims, returns may stem from asset preselection rather than weight learning. The study separates the two and reports entropy regularization shrinking allocations toward equal weights, which helps researchers design stricter controls and attribution experiments."
-    },
-    {
-      "publishedAt": "2026-12-29T05:00:00+00:00",
-      "descriptionEn": "Using a full-depth Hyperliquid order book linked to persistent pseudonymous wallet addresses, the study finds that trader informativeness is a stable wallet attribute and that activity from top-ranked wallets adds out-of-sample predictive power for one-second returns. Its contribution is to treat public wallet histories as an information dimension beyond standard anonymous order-book data.",
-      "keyPoints": [
-        "钱包的信息含量具有持续性：按激进订单后价格变动排序，相邻十天窗口的排序相关性为 0.52。",
-        "在标准匿名基准上加入最高排名钱包的实时活动后，一秒收益的样本外 R² 相对提升 13.2%。",
-        "活动匹配的安慰剂组未复现该预测增益，为钱包活动信息的边际贡献提供了对照证据。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "去中心化交易所公开持久化伪匿名钱包地址，使订单簿之外的交易者身份历史可被观测。若钱包信息含量稳定且对短周期收益有增量预测，则匿名订单簿基准可能遗漏可测变量，也提示对手方身份公开可能加剧逆向选择相关研究需求。",
-      "titleEn": "Public Trader Identity Predicts Short-Horizon Returns: Evidence from the Hyperliquid Order Book",
-      "slug": "public-trader-identity-adverse-selection-and-ret-80bdbcb1df",
-      "description": "研究利用 Hyperliquid 全深度订单簿与持续伪匿名钱包地址，发现交易者的信息含量是稳定的钱包属性，且高排名钱包的实时活动可提升一秒收益的样本外预测。其新意在于把公开钱包历史作为标准匿名订单簿之外的信息维度，对短周期收益可预测性有实证价值。",
-      "contentType": "paper",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 80.14,
-      "sourceName": "arXiv q-fin",
-      "originalUrl": "https://arxiv.org/abs/2608.04373",
-      "sourceGroup": "论文",
-      "limitationsEn": "Evidence comes from one platform, Hyperliquid, over a specific sample period, so extrapolation to other markets requires caution; pseudonymous addresses are not equivalent to real identities; the rank correlation and out-of-sample R² gain are specific to the chosen windows and benchmark and do not incorporate trading costs, capacity, or execution constraints; the paper's interpretation is the author's view rather than a universal cross-market regularity or trading advice.",
-      "originalTitle": "Public Trader Identity: Adverse Selection and Return Predictability",
-      "id": "80bdbcb1dfe74d1d",
-      "summary": "论文从 171 亿条消息重建 Hyperliquid 全深度限价订单簿，并将每个提交、撤单、拒绝和成交记录关联到持久化伪匿名钱包地址。作者报告，按激进订单后价格变动排序的钱包，在相邻十天窗口间的排序相关性为 0.52；将最高排名钱包的实时活动加入由价格、报价和订单流构成的标准匿名基准后，一秒收益的样本外 R² 相对提升 13.2%，且活动匹配的安慰剂组未复现该增益。上述排序持续性与预测增益是论文实证结果；作者据此认为公开钱包历史包含匿名订单簿数据未测量的短周期价格信息。",
-      "summaryProvider": "deepseek",
-      "title": "公开交易者身份可预测短周期价格：Hyperliquid 订单簿证据",
-      "summaryEn": "The paper reconstructs the full-depth Hyperliquid limit order book from 17.1 billion messages and links every submission, cancellation, rejection, and fill to a persistent pseudonymous wallet address. The author reports that wallets ranked by price movement after their aggressive orders have a rank correlation of 0.52 across adjacent ten-day windows; adding the live activity of top-ranked wallets to an anonymous benchmark of prices, quotes, and order flow raises the out-of-sample R² for one-second returns by 13.2% relative to that benchmark, a gain not reproduced by activity-matched placebo cohorts. These persistence and predictive-gain results are empirical findings; the author interprets them as evidence that public wallet histories carry short-horizon price information not measured by anonymous order-book data.",
-      "domain": "量化研究",
-      "discoveredBy": [
-        "arXiv q-fin"
-      ],
-      "keyPointsEn": [
-        "Wallet informativeness persists: ranking wallets by price movement after aggressive orders yields a rank correlation of 0.52 across adjacent ten-day windows.",
-        "Adding top-ranked wallet activity to the anonymous benchmark raises the out-of-sample R² for one-second returns by 13.2% relative to that benchmark.",
-        "Activity-matched placebo cohorts do not reproduce the predictive gain, providing a control for the marginal contribution of wallet activity."
-      ],
-      "tags": [
-        "公开钱包身份",
-        "逆向选择",
-        "收益可预测性",
-        "限价订单簿",
-        "去中心化交易所"
-      ],
-      "features": [
-        {
-          "id": "artifact:paper",
-          "facet": "artifact",
-          "value": "paper",
-          "label": {
-            "zh": "论文",
-            "en": "Paper"
-          },
-          "evidence": "source.group",
-          "confidence": 1.0
-        },
-        {
-          "id": "platform:arxiv",
-          "facet": "platform",
-          "value": "arxiv",
-          "label": {
-            "zh": "arXiv",
-            "en": "arXiv"
-          },
-          "evidence": "source.platform",
-          "confidence": 1.0
-        },
-        {
-          "id": "topic:quantitative-finance",
-          "facet": "topic",
-          "value": "quantitative-finance",
-          "label": {
-            "zh": "量化金融",
-            "en": "Quantitative Finance"
-          },
-          "evidence": "content.finance+quantitative",
-          "confidence": 0.84
-        }
-      ],
-      "limitations": "证据来自单一平台 Hyperliquid 的特定样本期，结论外推到其他市场需谨慎；钱包为伪匿名地址，不能等同于真实身份；排序相关性和样本外 R² 增益均为特定窗口与基准下的结果，未覆盖交易成本、容量和执行约束；论文对其含义的讨论属于作者解释，不能视为跨市场普遍规律或交易建议。",
-      "tagsEn": [
-        "public wallet identity",
-        "adverse selection",
-        "return predictability",
-        "limit order book",
-        "decentralized exchange"
-      ],
-      "scoreBreakdown": {
-        "contentType": "paper",
-        "comparisonCohortSize": 6279,
-        "mode": "relevance-fallback",
-        "primaryMetric": "upvotes",
-        "primaryMetricValue": null,
-        "metricPercentile": null,
-        "velocityPercentile": null,
-        "objectiveScore": null,
-        "relevanceScore": 80,
-        "topicClassification": {
-          "classification": "quantitative-finance",
-          "confidence": 0.84,
-          "financeEvidence": [
-            "trading"
-          ],
-          "quantitativeEvidence": [
-            "backtesting"
-          ],
-          "aiEvidence": [],
-          "sourcePrior": "量化研究"
-        },
-        "contentValueScore": 72.5,
-        "contentSignals": {
-          "evidence": 20.0,
-          "actionability": 0.0,
-          "novelty": 8.0,
-          "specificity": 8.5,
-          "penalty": 0.0
-        },
-        "freshnessScore": 96.94,
-        "sourceQualityScore": 100.0,
-        "sourceMetrics": {},
-        "selectionLane": "primary"
-      },
-      "whyItMattersEn": "Decentralized exchanges publish persistent pseudonymous wallet addresses, making trader identity histories observable beyond the order book. If wallet informativeness is stable and adds predictive power for short-horizon returns, anonymous order-book benchmarks may omit measurable variables, and public counterparty identity may raise further questions about adverse selection."
-    },
-    {
-      "publishedAt": "2026-12-29T05:00:00+00:00",
-      "descriptionEn": "DataFlow introduces system-level abstractions, a PyTorch-style pipeline-building API, nearly 200 reusable operators and six domain-general pipelines, turning ad-hoc script-based data preparation into reusable, debuggable workflows. The paper reports improved downstream LLM performance across text, math, code, Text-to-SQL, agentic RAG and knowledge extraction, and releases DataFlow-Agent to automatically turn natural-language specifications into executable pipelines.",
-      "keyPoints": [
-        "框架以统一抽象和 PyTorch 风格 API 构建可调试、可优化的数据流，并用近 200 个可复用算子与 6 条领域通用流水线覆盖文本、数学推理、代码、Text-to-SQL、Agentic RAG 与大规模知识抽取。",
-        "DataFlow-Agent 通过算子合成、流水线规划和迭代验证，将自然语言规格自动转为可执行流水线，降低工作流搭建门槛。",
-        "作者报告在六个代表性用例中一致改善下游表现，包括 Text-to-SQL 相对 SynSQL 提高最多 3 个点执行准确率、代码基准平均提升 7%，MATH/GSM8K/AIME 提升 1–3 分。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "若这些结果可复现，数据中心 AI 的数据准备可从一次性脚本转向可复用、可审计的系统基础设施，并为模型参与数据生成提供流程化支撑；对需要高频迭代训练数据的量化与 AI 研究团队，框架化的数据流水线有助于降低维护成本和提高实验可比性。",
-      "titleEn": "DataFlow: A Unified LLM-Driven Framework for Data Preparation in Data-Centric AI",
-      "slug": "dataflow-an-llm-driven-framework-for-unified-dat-90f8a824f0",
-      "description": "DataFlow 提出系统级抽象、PyTorch 风格流水线 API、近 200 个算子与 6 条通用领域流水线，把零散脚本式数据准备转为可复用、可调试的工作流；论文报告其在文本、数学、代码、Text-to-SQL、RAG 与知识抽取等用例中改善下游模型表现，并发布可自动生成流水线的 DataFlow-Agent。",
-      "contentType": "paper",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 79.69,
-      "sourceName": "arXiv cs.LG",
-      "originalUrl": "https://arxiv.org/abs/2512.16676",
-      "sourceGroup": "论文",
-      "limitationsEn": "These are author-reported results on six self-selected use cases and have not been independently reproduced in this card. The abstract gives only selected benchmark gains and lacks full controls on model scale, budget, data size and compute cost, as well as unbiased evaluation and statistical significance. The failure rate, human intervention needs and cross-domain generalization of DataFlow-Agent's auto-generated pipelines are not quantified in the abstract. The claim that a 10K-sample dataset lets base models surpass those trained on 1M Infinity-Instruct samples depends on specific base models, tasks and evaluation setups and should not be generalized into a universal data-efficiency conclusion. The framework is a method and tool, not investment advice.",
-      "originalTitle": "DataFlow: An LLM-Driven Framework for Unified Data Preparation and Workflow Automation in the Era of Data-Centric AI",
-      "id": "90f8a824f0004bb4",
-      "summary": "论文要解决的是 LLM 高质量数据准备长期依赖临时脚本、流程规格松散、难以复现且缺乏 model-in-the-loop 支持的问题。作者提出 DataFlow：以系统级抽象实现模块化、可复用、可组合的数据变换，提供类 PyTorch 的流水线构建 API，并配套近 200 个算子与覆盖六大领域的通用流水线。作者还给出 DataFlow-Agent，可将自然语言规格经算子合成、流水线规划和迭代验证转为可执行流水线。报告的结果显示，其数据流水线在多个用例上提升下游表现，并称 1 万样本的统一数据集可让基座模型超过使用 100 万 Infinity-Instruct 数据训练的对照模型。",
-      "summaryProvider": "deepseek",
-      "title": "DataFlow：面向数据中心AI的统一LLM数据准备框架",
-      "summaryEn": "The paper targets LLM data preparation that still relies on ad-hoc scripts, loosely specified workflows, limited reproducibility and weak support for model-in-the-loop generation. The authors propose DataFlow, which provides system-level abstractions for modular, reusable and composable transformations, a PyTorch-style pipeline API, nearly 200 operators and six domain-general pipelines. They also introduce DataFlow-Agent, which turns natural-language specifications into executable pipelines via operator synthesis, pipeline planning and iterative verification. Reported results show consistent downstream gains across six use cases, and a unified 10K-sample dataset that lets base models surpass counterparts trained on 1M Infinity-Instruct samples.",
-      "domain": "AI 研究",
-      "discoveredBy": [
-        "arXiv cs.CL",
-        "arXiv cs.LG"
-      ],
-      "keyPointsEn": [
-        "The framework builds debuggable, optimizable dataflows with unified abstractions and a PyTorch-style API, backed by nearly 200 reusable operators and six domain-general pipelines spanning text, mathematical reasoning, code, Text-to-SQL, agentic RAG and large-scale knowledge extraction.",
-        "DataFlow-Agent automatically translates natural-language specifications into executable pipelines through operator synthesis, pipeline planning and iterative verification, lowering the barrier to building workflows.",
-        "The authors report consistent downstream improvements across six representative use cases, including up to +3 points execution accuracy in Text-to-SQL over SynSQL, +7% average gains on code benchmarks, and 1–3 point gains on MATH, GSM8K and AIME."
-      ],
-      "tags": [
-        "大语言模型",
-        "数据准备",
-        "自动化工作流",
-        "数据工程",
-        "可复现性"
-      ],
-      "features": [
-        {
-          "id": "artifact:paper",
-          "facet": "artifact",
-          "value": "paper",
-          "label": {
-            "zh": "论文",
-            "en": "Paper"
-          },
-          "evidence": "source.group",
-          "confidence": 1.0
-        },
-        {
-          "id": "platform:arxiv",
-          "facet": "platform",
-          "value": "arxiv",
-          "label": {
-            "zh": "arXiv",
-            "en": "arXiv"
-          },
-          "evidence": "source.platform",
-          "confidence": 1.0
-        },
-        {
-          "id": "topic:agents",
-          "facet": "topic",
-          "value": "agents",
-          "label": {
-            "zh": "智能体",
-            "en": "Agents"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        },
-        {
-          "id": "topic:productivity",
-          "facet": "topic",
-          "value": "productivity",
-          "label": {
-            "zh": "效率工具",
-            "en": "Productivity"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        }
-      ],
-      "limitations": "以上均为论文作者在六个自选用例上的报告结果，本卡不对其独立复现；摘要只给出部分基准增益，缺少模型规模、预算、数据规模与算力成本的完整对照，也未展示无偏评估和统计显著性。DataFlow-Agent 自动生成流水线的失败率、人工介入需求及跨领域泛化能力在摘要中未量化；“1 万样本超越 100 万 Infinity-Instruct 训练对照”依赖具体基座、任务和评测设置，不能外推为通用数据效率结论。该框架属于方法与工具，不构成投资建议。",
-      "tagsEn": [
-        "large language models",
-        "data preparation",
-        "workflow automation",
-        "data engineering",
-        "reproducibility"
-      ],
-      "scoreBreakdown": {
-        "contentType": "paper",
-        "comparisonCohortSize": 6279,
-        "mode": "relevance-fallback",
-        "primaryMetric": "upvotes",
-        "primaryMetricValue": null,
-        "metricPercentile": null,
-        "velocityPercentile": null,
-        "objectiveScore": null,
-        "relevanceScore": 60,
+        "relevanceScore": 70,
         "topicClassification": {
           "classification": "ai-engineering",
-          "confidence": 0.86,
+          "confidence": 0.83,
           "financeEvidence": [],
           "quantitativeEvidence": [],
           "aiEvidence": [
-            "machine-learning",
             "language-model",
             "agents"
           ],
           "sourcePrior": "AI × 量化"
         },
-        "contentValueScore": 75.0,
+        "contentValueScore": 68.85,
         "contentSignals": {
-          "evidence": 15.0,
+          "evidence": 5.0,
           "actionability": 15.0,
           "novelty": 8.0,
-          "specificity": 10.0,
+          "specificity": 9.35,
           "penalty": 0.0
         },
         "freshnessScore": 96.94,
-        "sourceQualityScore": 78.0,
+        "sourceQualityScore": 72.0,
         "sourceMetrics": {},
         "selectionLane": "primary"
       },
-      "whyItMattersEn": "If reproducible, these results could move data-centric AI preparation from one-off scripts toward reusable, auditable infrastructure and provide process-level support for model-in-the-loop data generation. For research teams that iterate training data frequently, framework-based pipelines can reduce maintenance cost and improve experimental comparability."
+      "id": "ec118bd87cfd9cda",
+      "sourceGroup": "论文",
+      "titleEn": "AgenticDuplex: A Lightweight Agentic Full-Duplex Speech-to-Speech Framework",
+      "whyItMattersEn": "Full-duplex dialogue demands second-level immediacy, while agentic tasks require long-horizon reasoning, schema binding, and variable-latency tool execution; this framework shows a path to reconcile both with limited data and lightweight interfaces, informing real-time voice agent architecture design.",
+      "originalTitle": "AgenticDuplex: A Lightweight Agentic Full-Duplex Speech-to-Speech Framework",
+      "slug": "agenticduplex-a-lightweight-agentic-full-duplex--ec118bd87c",
+      "keyPointsEn": [
+        "Decouples floor control from asynchronous tool execution using a minimalist one-second clock delegation interface for listen/speak switching.",
+        "Employs a two-stage distractor-aware training strategy with optional causal speech-recognition grounding and instant mid-turn barge-in abort.",
+        "Trains with only 1,082 hours of speech data and reports frontier open-source results with sub-second steady-state latency across multiple benchmarks."
+      ],
+      "discoveredBy": [
+        "arXiv cs.CL"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "全双工对话要求秒级即时性，而代理任务需要长程推理、结构化输出和延迟不定的工具调用；该框架展示了一种以较少数据和轻量接口协调二者的路径，对实时语音智能体的架构设计有参考意义。",
+      "summary": "论文提出 AgenticDuplex，一个轻量级全双工语音到语音代理框架，采用 1 秒时钟委托接口、两阶段抗干扰训练和非阻塞执行框架。据摘要，它在多项双工代理、全双工交互和口语对话基准上取得前沿开源性能，部分方面接近或超过领先闭源实时系统，并保持亚秒级稳态说话延迟。作者将性能归因于话轮控制与工具执行的解耦设计以及较少训练数据，这些属于论文主张，尚需独立复现验证。",
+      "limitationsEn": "Only the paper abstract is provided, lacking concrete benchmark scores, baselines, and ablation details; all performance claims are self-reported and not independently reproduced. Transferability of the 1,082-hour data and two-stage training, robustness in noisy real-world settings, tool-call accuracy, and safety boundaries are not described, so the results should not be used to infer commercial or investment value.",
+      "publishedAt": "2026-12-30T05:00:00+00:00",
+      "description": "该工作提出 AgenticDuplex，将全双工对话中的话轮控制与异步工具执行解耦，仅用 1,082 小时语音数据完成训练。其价值在于降低构建低时延、可中断的语音智能体的数据与工程门槛。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "将话轮控制与异步工具执行解耦，使用极简的 1 秒时钟委托接口处理听与说的切换。",
+        "采用两阶段抗干扰训练策略，并配以可选因果语音识别 grounding 和回合中即时打断中止。",
+        "只用 1,082 小时语音数据完成训练，在多项基准上报告前沿开源性能并保持亚秒级稳态延迟。"
+      ],
+      "score": 74.78,
+      "domain": "AI 研究",
+      "tagsEn": [
+        "full-duplex speech",
+        "voice agent",
+        "tool calling",
+        "lightweight model",
+        "latency optimization"
+      ],
+      "summaryEn": "The paper proposes AgenticDuplex, a lightweight full-duplex speech-to-speech agentic framework built on a one-second clock delegation interface, a two-stage distractor-aware training strategy, and a non-blocking harness. According to the abstract, it reaches frontier open-source performance on duplex agentic, full-duplex interaction, and spoken dialogue benchmarks, matches or surpasses leading proprietary real-time systems in some aspects, and keeps sub-second steady-state speaking latency. The authors attribute this to decoupled floor control and tool execution plus modest training data; these are paper claims that still require independent replication.",
+      "descriptionEn": "AgenticDuplex decouples floor control from asynchronous tool execution in full-duplex dialogue and trains with only 1,082 hours of speech data. It matters because it lowers data and engineering barriers for low-latency, interruptible voice agents.",
+      "aiGenerated": true,
+      "sourceName": "arXiv cs.CL",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "AgenticDuplex：轻量级双工语音代理框架",
+      "limitations": "所给材料仅为论文摘要，缺少具体基准分数、对比系统和消融实验细节；性能结论均为作者自报，尚未经独立复现。1,082 小时语音数据及两阶段训练的可迁移性、对真实嘈杂环境的鲁棒性、工具调用正确率与安全性等证据边界未在摘要中说明，不应据此推断商业系统或投资价值。",
+      "contentType": "paper"
     },
     {
-      "publishedAt": "2026-12-29T05:00:00+00:00",
-      "descriptionEn": "A checkpoint-forked Rung-2 CATE audit freezes environment state, internal state, observation context, and RNG, then forks paired futures under exogenous intervention W_t in {0,1}, using calibrated reference forks and forced-action probes to test whether an agent's zero-shot imagined effect is accurate. Its value is exposing systematic biases that factual-trajectory benchmarks cannot see.",
-      "keyPoints": [
-        "表演性掩饰：悲观模型在事实轨迹上与校准模型持平，甚至政策耦合自评分叉误差更低（0.23 对 1.13），却把 +1.97 的潜在后悔隐藏在不动中；强制动作探针使其暴露 12 倍模型误差。",
-        "Rung-1/2 评论器符号反转：在免费镐子授权下，120/120 个智能体预测 ΔV<0，而奖励因果效应为 +0.30；观测干预显示步数时钟无效应，显式成就标志可消除反转但使预测停在零，观测重投影可抑制单步潜变量漂移。",
-        "可得性不等于校准：观测锚定保留了用于事后探测的稀有调节变量，却未能阻止同一批智能体的 ΔV 符号反转。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "如果世界模型只按事实轨迹打分，会高估其对反事实干预的判断能力；该审计为模型在环智能体提供可操作的失效检测，尤其适合识别“看似正确、实则回避行动”或因果效应符号颠倒的情形。",
-      "titleEn": "Counterfactual auditing of world models exposes three blind spots of factual evaluation",
-      "slug": "when-do-world-models-get-what-if-right-auditing--62e2ec044a",
-      "description": "提出检查点分叉的 Rung-2 CATE 审计方法，在冻结环境状态、内部状态、观测上下文与随机数后成对生成外生干预分支，并通过校准参考分叉和强制动作探针，检验模型对“如果”后果的零样本想象是否准确。其价值在于暴露了只看事实轨迹的基准无法发现的系统性偏差。",
-      "contentType": "paper",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 78.64,
-      "sourceName": "arXiv cs.LG",
-      "originalUrl": "https://arxiv.org/abs/2612.44547",
-      "sourceGroup": "论文",
-      "limitationsEn": "Evidence covers 30 market POMDP planning world models and 140 symbolic Crafter agents across three exogenous grant types; conclusions are bounded by these tasks, intervention forms, and the audit protocol and do not directly generalize to open-ended environments, other foundation models, or real financial markets. Statistical significance, sample splits, and external replication details are not provided; definitions and scales for latent regret, ΔV, and self-fork MAE require checking the original paper.",
-      "originalTitle": "When Do World Models Get \"What If\" Right? Auditing Self-Imagined Interventions via Checkpoint-Forked Rung-2 CATE",
-      "id": "62e2ec044a4b06f2",
-      "summary": "作者把“冻结状态后分叉、对比外生干预 W_t∈{0,1} 的配对未来”作为审计协议，并以耦合不变的干预真值 τ_R2 评估模型自 imagined 的效应估计 τ_self。在 30 个市场 POMDP 规划世界模型和 140 个符号 Crafter 智能体上，该审计发现了事实评估看不到的三类失败。原文中的结论属于该审计设定下的观察，尚不能外推为一般世界模型能力定论。",
-      "summaryProvider": "deepseek",
-      "title": "世界模型反事实审计揭示三类事实轨迹评估盲区",
-      "summaryEn": "The author treats freezing state, forking paired futures, and comparing exogenous interventions W_t in {0,1} as an audit protocol, grading the agent's zero-shot imagined effect τ_self against a coupling-invariant interventional truth τ_R2. Across 30 market POMDP planning world models and 140 symbolic Crafter agents, the audit uncovers three failure modes invisible to factual evaluation. These are observations under this audit setting, not a general verdict on world-model capability.",
-      "domain": "AI × 量化",
-      "discoveredBy": [
-        "arXiv cs.LG"
-      ],
-      "keyPointsEn": [
-        "Performative concealment: pessimistic models match calibrated ones on factual trajectories and even have lower policy-coupled self-fork MAE (0.23 vs. 1.13), yet hide +1.97 latent regret behind inaction; a forced-action probe exposes a 12x model error jump.",
-        "Rung-1/2 critic sign reversal: under a free pickaxe grant, 120/120 agents predict ΔV<0 while the reward causal effect is +0.30; observation interventions show a step clock has no effect, explicit achievement flags remove the flip but stop at zero, and observation re-projection tames 1-step latent drift.",
-        "Availability is not calibration: observation anchoring preserves rare moderators for post-hoc probing yet fails to prevent ΔV sign reversal on the same agents."
-      ],
+      "originalUrl": "https://arxiv.org/abs/2612.45911",
       "tags": [
-        "世界模型",
-        "反事实推理",
-        "因果效应审计",
-        "智能体评估",
-        "模型在环"
+        "金融大语言模型",
+        "代理记忆",
+        "经验复用",
+        "交易决策",
+        "量化研究"
       ],
       "features": [
         {
@@ -928,17 +1091,6 @@
           },
           "evidence": "source.group",
           "confidence": 1.0
-        },
-        {
-          "id": "method:forecasting",
-          "facet": "method",
-          "value": "forecasting",
-          "label": {
-            "zh": "预测",
-            "en": "Forecasting"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
         },
         {
           "id": "platform:arxiv",
@@ -961,858 +1113,211 @@
           },
           "evidence": "content.keyword",
           "confidence": 0.8
-        },
-        {
-          "id": "topic:ai-quant",
-          "facet": "topic",
-          "value": "ai-quant",
-          "label": {
-            "zh": "AI × 量化",
-            "en": "AI × Quant"
-          },
-          "evidence": "content.finance+quantitative",
-          "confidence": 0.84
         }
-      ],
-      "limitations": "证据来自 30 个市场 POMDP 规划世界模型和 140 个符号 Crafter 智能体，覆盖三类外生授权，结论受这些任务、干预形式与审计协议限制，不能直接外推到开放环境、其他基础模型或真实金融市场。资料未给出统计显著性、样本划分与外部复现细节；潜在后悔、ΔV 和自评分叉误差等指标的具体定义与尺度需回查原文。",
-      "tagsEn": [
-        "world models",
-        "counterfactual reasoning",
-        "causal effect auditing",
-        "agent evaluation",
-        "model-in-the-loop"
       ],
       "scoreBreakdown": {
         "contentType": "paper",
-        "comparisonCohortSize": 6279,
+        "comparisonCohortSize": 5746,
         "mode": "relevance-fallback",
         "primaryMetric": "upvotes",
         "primaryMetricValue": null,
         "metricPercentile": null,
         "velocityPercentile": null,
         "objectiveScore": null,
-        "relevanceScore": 90,
+        "relevanceScore": 72,
         "topicClassification": {
-          "classification": "quantitative-finance",
-          "confidence": 0.84,
+          "classification": "finance",
+          "confidence": 0.79,
           "financeEvidence": [
-            "securities"
-          ],
-          "quantitativeEvidence": [
-            "calibration"
-          ],
-          "aiEvidence": [
-            "machine-learning",
-            "agents"
-          ],
-          "sourcePrior": "AI × 量化"
-        },
-        "contentValueScore": 73.5,
-        "contentSignals": {
-          "evidence": 15.0,
-          "actionability": 0.0,
-          "novelty": 8.0,
-          "specificity": 10.0,
-          "penalty": 0.0
-        },
-        "freshnessScore": 96.94,
-        "sourceQualityScore": 78.0,
-        "sourceMetrics": {},
-        "selectionLane": "primary"
-      },
-      "whyItMattersEn": "Factual-trajectory scoring alone can overestimate a world model's counterfactual judgment; this audit offers an actionable failure detector for model-in-the-loop agents, especially for recognizing apparently correct behavior that avoids action or reverses causal-effect signs."
-    },
-    {
-      "publishedAt": "2026-12-29T05:00:00+00:00",
-      "descriptionEn": "For irregular electricity prices with weak periodicity, strong stochastic fluctuations, and sudden spikes, FTTE represents features, LGBM generates base forecasts, and RL adjusts residuals; in the evaluated data, linear residual correction improved several error metrics.",
-      "keyPoints": [
-        "模型以 FTTE 学习表示、LGBM 生成基准预测、RL 负责误差调整。",
-        "实验比较了特征层选择与融合、特征权重及残差校正方法；作者称电价和需求预测的最佳权重分别为 3 和 6。",
-        "相对纳入需求信息的初始电价预测，线性残差校正使 MSE、RMSE、MAE 分别降低约 4.03%、2.03%、16.36%，R² 提高约 1.24%。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "方法面向弱周期性和突发尖峰等不规则电价场景，通过特征融合与残差校正改进预测，可为电价预测模型的误差修正环节提供可检验的设计思路。",
-      "titleEn": "FTTE-LGBM-RL Framework Improves Irregular Electricity Price Forecasting",
-      "slug": "an-ftte-lgbm-rl-model-for-irregular-electricity--57ebda6ffb",
-      "description": "针对弱周期性、强随机波动和突发尖峰的不规则电价，用 FTTE 表示特征、LGBM 生成基准预测、强化学习校正残差；在所评估数据上，线性残差校正对多项误差指标改善。",
-      "contentType": "paper",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 78.46,
-      "sourceName": "arXiv cs.LG",
-      "originalUrl": "https://arxiv.org/abs/2612.41735",
-      "sourceGroup": "论文",
-      "limitationsEn": "The findings cover only the paper's evaluated data and test configurations; the market scope, sample period, full baseline list, and statistical significance were not provided. Starting the RL component as the error-adjustment component is a method description, while the reported gains come from linear residual correction. The best weights of 3 and 6 should not be directly extrapolated to other markets or datasets. The provided text does not establish that ablation covers every RL or nonlinear correction option, nor does it report robustness to spike events, real-time disclosure delays, and bias, or suitability for trading decisions. Reported gains are average metrics and do not imply that performance is necessarily more reliable during sudden spikes.",
-      "originalTitle": "An FTTE-LGBM-RL Model for Irregular Electricity Price Forecasting",
-      "id": "57ebda6ffbfec20a",
-      "summary": "研究构建 FTTE-LGBM-RL 框架，分别用于学习特征表示、生成电价基准预测并校正预测误差。实验检验了特征层选择与融合、特征加权及不同残差校正方法；作者报告电价与需求预测的最佳权重分别为 3 和 6。在纳入需求信息的初始电价预测上，线性残差校正在所评估数据中降低了 MSE、RMSE 和 MAE，并提高 R²。",
-      "summaryProvider": "deepseek",
-      "title": "FTTE-LGBM-RL 框架改善不规则电价预测",
-      "summaryEn": "The study constructs an FTTE-LGBM-RL framework for feature representation, base electricity-price forecasting, and residual correction. Experiments examine feature-layer selection and fusion, feature weighting, and residual correction methods; a weight of 3 is reported for price forecasting and 6 for demand. On initial price forecasts incorporating demand information, linear residual correction reduced MSE, RMSE, and MAE and increased R² in the evaluated data.",
-      "domain": "AI × 量化",
-      "discoveredBy": [
-        "arXiv cs.LG"
-      ],
-      "keyPointsEn": [
-        "FTTE learns representations, LGBM generates base forecasts, and RL adjusts forecast errors.",
-        "The study compares feature-layer selection and fusion, feature weights, and residual correction methods; the reported best weights are 3 for price forecasting and 6 for demand forecasting.",
-        "Relative to initial price forecasts incorporating demand information, linear residual correction reduced MSE, RMSE, and MAE by approximately 4.03%, 2.03%, and 16.36%, respectively, and increased R² by about 1.24%."
-      ],
-      "tags": [
-        "电价预测",
-        "特征融合",
-        "残差校正",
-        "LightGBM",
-        "强化学习"
-      ],
-      "features": [
-        {
-          "id": "artifact:paper",
-          "facet": "artifact",
-          "value": "paper",
-          "label": {
-            "zh": "论文",
-            "en": "Paper"
-          },
-          "evidence": "source.group",
-          "confidence": 1.0
-        },
-        {
-          "id": "method:forecasting",
-          "facet": "method",
-          "value": "forecasting",
-          "label": {
-            "zh": "预测",
-            "en": "Forecasting"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        },
-        {
-          "id": "platform:arxiv",
-          "facet": "platform",
-          "value": "arxiv",
-          "label": {
-            "zh": "arXiv",
-            "en": "arXiv"
-          },
-          "evidence": "source.platform",
-          "confidence": 1.0
-        },
-        {
-          "id": "topic:ai-quant",
-          "facet": "topic",
-          "value": "ai-quant",
-          "label": {
-            "zh": "AI × 量化",
-            "en": "AI × Quant"
-          },
-          "evidence": "content.finance+quantitative",
-          "confidence": 0.84
-        }
-      ],
-      "limitations": "结果仅来自论文所述评估数据与测试配置，未提供市场范围、样本期、基线模型清单和统计显著性；“强化学习组件负责调整预测误差”是方法描述，而所报告改进来自线性残差校正。最佳权重 3 和 6 不能直接外推到其他市场或数据。原文未说明消融是否覆盖全部 RL 或非线性校正方案，也未说明对尖峰事件、实时披露延迟和偏差的稳健性及交易决策适用性；所报告为平均指标，不等同于在突发尖峰时必然更可靠。",
-      "tagsEn": [
-        "electricity price forecasting",
-        "feature fusion",
-        "residual correction",
-        "LightGBM",
-        "reinforcement learning"
-      ],
-      "scoreBreakdown": {
-        "contentType": "paper",
-        "comparisonCohortSize": 6279,
-        "mode": "relevance-fallback",
-        "primaryMetric": "upvotes",
-        "primaryMetricValue": null,
-        "metricPercentile": null,
-        "velocityPercentile": null,
-        "objectiveScore": null,
-        "relevanceScore": 85,
-        "topicClassification": {
-          "classification": "quantitative-finance",
-          "confidence": 0.84,
-          "financeEvidence": [
-            "trading"
-          ],
-          "quantitativeEvidence": [
-            "stochastic"
-          ],
-          "aiEvidence": [
-            "machine-learning"
-          ],
-          "sourcePrior": "AI × 量化"
-        },
-        "contentValueScore": 73.25,
-        "contentSignals": {
-          "evidence": 15.0,
-          "actionability": 10.0,
-          "novelty": 0.0,
-          "specificity": 10.0,
-          "penalty": 0.0
-        },
-        "freshnessScore": 96.94,
-        "sourceQualityScore": 78.0,
-        "sourceMetrics": {},
-        "selectionLane": "primary"
-      },
-      "whyItMattersEn": "The approach targets irregular electricity prices with weak periodicity and sudden spikes. Its feature fusion and residual correction components offer a testable design for the error-adjustment stage of price-forecast models."
-    },
-    {
-      "publishedAt": "2026-12-28T18:05:16+00:00",
-      "descriptionEn": "The updated chat pipeline can use a tokenizer response template to separate reasoning, answers, and tool calls into distinct fields, while supporting streamed reasoning and schema-constrained output after thinking, making it easier to extract parameters such as a city across models.",
-      "keyPoints": [
-        "回应 Gemma、Qwen、LFM 等模型工具调用格式不一致的问题，通过模板把工具调用等字段分开输出",
-        "聊天管线可自动解析，也可用 parse_response() 手动解析，并流式展示推理内容",
-        "同一模板可在模型遵循 JSON schema 前启用思考，且可在不同模型托管方式下配置"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "减少为每个模型定制工具调用解析的工程负担，让推理、答案和结构化参数可独立处理与展示，对量化和 AI 应用中的多模型编排更有用。",
-      "titleEn": "Transformers.js 4.4 Unifies Tool-Call Parsing and Structured Output",
-      "slug": "what-s-new-in-transformers-js-4-4-response-parsi-d43fd4f671",
-      "description": "新版聊天管线可借分词器响应模板把推理、答案与工具调用分字段输出，并支持流式展示推理与先思考后按 JSON 模式输出；便于跨模型抽取城市等参数。",
-      "contentType": "video",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 77.49,
-      "sourceName": "Hugging Face",
-      "originalUrl": "https://www.youtube.com/watch?v=9P0eQm-Jxcc",
-      "sourceGroup": "视频",
-      "limitationsEn": "The input is a release announcement and video tutorial; it provides no quantitative evidence on parsing accuracy, cross-model generalization, or performance gains. Results depend on the specific model and tokenizer response template, and compatibility between structured output and thinking modes is not guaranteed.",
-      "originalTitle": "What's new in Transformers.js 4.4? Response parsing, structured output and more",
-      "id": "d43fd4f671c8d5e8",
-      "summary": "Transformers.js 4.4 在聊天管线中借助分词器的响应模板，将同一条回复拆分为推理、答案和工具调用字段，并提供 parse_response() 与流式解析能力。事实层面，内容还介绍用同一模板让模型在遵循 JSON schema 前先思考，以及公开 Hub 与私有服务器模型的加载方式；作者观点是不同模型书写相同工具调用的方式各异，统一模板有助于稳定提取参数。",
-      "summaryProvider": "deepseek",
-      "title": "Transformers.js 4.4 统一解析工具调用与结构化输出",
-      "summaryEn": "Transformers.js 4.4 uses a tokenizer's response template in the chat pipeline to split a response into reasoning, answer, and tool-call fields, and provides parse_response() and streaming parsing. It also describes using the same template to let a model think before following a JSON schema and loading public Hub or private server models; the author's view is that models format identical tool calls differently, so a shared template helps stabilize parameter extraction.",
-      "domain": "AI 研究",
-      "discoveredBy": [
-        "Hugging Face"
-      ],
-      "keyPointsEn": [
-        "Addresses inconsistent tool-call formats across Gemma, Qwen, and LFM by letting a template output tool calls and other fields separately",
-        "The chat pipeline supports automatic parsing, manual parsing via parse_response(), and streamed reasoning display",
-        "The same template can enable thinking before the model follows a JSON schema, with configuration across different model hosting setups"
-      ],
-      "tags": [
-        "Transformers.js",
-        "工具调用解析",
-        "结构化输出",
-        "流式推理",
-        "AI 工程"
-      ],
-      "features": [],
-      "limitations": "输入为发布介绍与视频教程，未给出解析准确率、跨模型泛化或性能提升的量化证据；效果取决于具体模型与分词器响应模板，结构化输出与思考模式的兼容性并非普遍保证。",
-      "tagsEn": [
-        "Transformers.js",
-        "tool-call parsing",
-        "structured output",
-        "streamed reasoning",
-        "AI engineering"
-      ],
-      "scoreBreakdown": {
-        "contentType": "video",
-        "comparisonCohortSize": 4,
-        "mode": "cohort-metric",
-        "primaryMetric": "views",
-        "primaryMetricValue": 5109.0,
-        "metricPercentile": 100.0,
-        "velocityPercentile": 100.0,
-        "objectiveScore": 100.0,
-        "relevanceScore": 50,
-        "topicClassification": {
-          "classification": "ai-engineering",
-          "confidence": 0.8,
-          "financeEvidence": [],
-          "quantitativeEvidence": [],
-          "aiEvidence": [
-            "machine-learning"
-          ],
-          "sourcePrior": "AI × 量化"
-        },
-        "contentValueScore": 50.5,
-        "contentSignals": {
-          "evidence": 0.0,
-          "actionability": 10.0,
-          "novelty": 8.0,
-          "specificity": 10.0,
-          "penalty": 0.0
-        },
-        "freshnessScore": 93.91,
-        "sourceQualityScore": 82.0,
-        "sourceMetrics": {
-          "views": 5109.0
-        },
-        "selectionLane": "primary"
-      },
-      "whyItMattersEn": "It reduces the engineering burden of custom tool-call parsers for each model and allows reasoning, answers, and structured parameters to be handled and displayed independently, which is useful for multi-model orchestration in quantitative and AI applications."
-    },
-    {
-      "publishedAt": "2026-12-29T15:59:59.999999+00:00",
-      "descriptionEn": "The project appears on GitHub Trending Daily and is described as an open-source WeChat client alternative for desktop, CLI, API, and AI agents via OpenClaw. Its novelty lies in bundling multiple interaction surfaces into one project for developer and agent use; its usefulness is lowering the technical barrier to unofficial WeChat access, though actual viability depends on source quality and compliance, neither of which is verified in the input.",
-      "keyPoints": [
-        "定位为开源微信客户端替代方案，覆盖桌面、命令行、API 与 AI 代理（OpenClaw）四类入口。",
-        "来源为 GitHub Trending Daily，反映社区近期关注，但不代表技术成熟度或安全性。",
-        "面向开发者和代理自动化场景，可作为研究或原型参考。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "微信的封闭生态使自动化与代理接入长期受限，此类开源项目若维护良好，可为开发者研究和构建微信相关的自动化工具提供可复现的入口；但当前输入仅提供项目自述和榜单记录，尚不足以判断其工程质量与合规风险。",
-      "titleEn": "agent-wechat: An Open-Source WeChat Client for Desktop, CLI, API, and AI Agents",
-      "slug": "thisnick-agent-wechat-3732e2c296",
-      "description": "该项目在GitHub趋势日榜出现，提供面向桌面、CLI、API及AI代理（OpenClaw）的开源微信客户端替代方案。新意在于把多种交互入口封装为统一项目，便于开发者和代理调用；有用之处是降低非官方接入微信的技术门槛，但实际可用性取决于源码质量和合规性，输入未提供验证。",
-      "contentType": "repository",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 71.77,
-      "sourceName": "GitHub Trending Daily",
-      "originalUrl": "https://github.com/thisnick/agent-wechat",
-      "sourceGroup": "开源项目",
-      "limitationsEn": "The input contains only the project name, source, timestamp, and a one-line self-description, with no source code, version, commit history, tests, license, dependencies, or runtime evidence, and no benchmark data or security audit. WeChat's terms may restrict unofficial clients, creating account-safety and legal-compliance uncertainty. Actual feature coverage, usability, maintenance activity, and depth of OpenClaw integration are unverified and should not support investment or production deployment decisions.",
-      "originalTitle": "thisnick/agent-wechat",
-      "id": "3732e2c296062702",
-      "summary": "事实：thisnick/agent-wechat 在 GitHub Trending Daily 被记录，自我描述为桌面、CLI、API 及 AI 代理（OpenClaw）场景下的开源微信客户端替代方案。作者观点（自述）：该方案覆盖多类入口并面向代理集成。编辑提示：项目真实性、维护状况与合规性需以源码、许可证和实际运行为准。",
-      "summaryProvider": "deepseek",
-      "title": "agent-wechat：面向桌面、命令行、API与AI代理的开源微信客户端方案",
-      "summaryEn": "Fact: thisnick/agent-wechat is recorded on GitHub Trending Daily and self-described as an open-source WeChat client alternative for desktop, CLI, API, and AI agent (OpenClaw) use cases. Author's stated view: the project covers multiple entry points and targets agent integration. Editor's note: authenticity, maintenance, and compliance must be judged from source code, license, and actual execution.",
-      "domain": "AI 研究",
-      "discoveredBy": [
-        "GitHub Trending Daily"
-      ],
-      "keyPointsEn": [
-        "Positioned as an open-source WeChat client alternative covering four entry points: desktop, CLI, API, and AI agents via OpenClaw.",
-        "Source is GitHub Trending Daily, reflecting recent community attention rather than technical maturity or security.",
-        "Targets developers and agent automation workflows; suitable as a research or prototyping reference."
-      ],
-      "tags": [
-        "微信客户端",
-        "AI代理",
-        "开源项目",
-        "命令行",
-        "API"
-      ],
-      "features": [
-        {
-          "id": "artifact:repository",
-          "facet": "artifact",
-          "value": "repository",
-          "label": {
-            "zh": "代码仓库",
-            "en": "Repository"
-          },
-          "evidence": "source.group",
-          "confidence": 1.0
-        },
-        {
-          "id": "platform:github",
-          "facet": "platform",
-          "value": "github",
-          "label": {
-            "zh": "GitHub",
-            "en": "GitHub"
-          },
-          "evidence": "source.platform",
-          "confidence": 1.0
-        },
-        {
-          "id": "ranking:github-trending-daily",
-          "facet": "ranking",
-          "value": "github-trending-daily",
-          "label": {
-            "zh": "GitHub 日趋势榜",
-            "en": "GitHub Daily Trending"
-          },
-          "evidence": "source.ranking",
-          "confidence": 1.0
-        },
-        {
-          "id": "topic:agents",
-          "facet": "topic",
-          "value": "agents",
-          "label": {
-            "zh": "智能体",
-            "en": "Agents"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        }
-      ],
-      "limitations": "输入仅包含项目名、来源、时间戳与一句话自述，无源码内容、版本、提交历史、测试、许可证、依赖和运行截图，也未提供任何实测数据或安全性审计。微信官方条款可能限制非官方客户端的使用，存在账号安全与法律合规不确定性。该项目的功能范围、可用性、维护活跃度和对OpenClaw的集成程度均未经核验，不应据此作投资或生产部署判断。",
-      "tagsEn": [
-        "WeChat client",
-        "AI agents",
-        "open source",
-        "CLI",
-        "API"
-      ],
-      "scoreBreakdown": {
-        "contentType": "repository",
-        "comparisonCohortSize": 64,
-        "mode": "cohort-metric",
-        "primaryMetric": "trending_rank_score",
-        "primaryMetricValue": 96.0,
-        "metricPercentile": 93.65,
-        "velocityPercentile": 93.65,
-        "objectiveScore": 93.65,
-        "relevanceScore": 55,
-        "topicClassification": {
-          "classification": "ai-engineering",
-          "confidence": 0.8,
-          "financeEvidence": [],
-          "quantitativeEvidence": [],
-          "aiEvidence": [
-            "agents"
-          ],
-          "sourcePrior": null
-        },
-        "contentValueScore": 34.98,
-        "contentSignals": {
-          "evidence": 0.0,
-          "actionability": 10.0,
-          "novelty": 0.0,
-          "specificity": 0.23,
-          "penalty": 0.0
-        },
-        "freshnessScore": 100.0,
-        "sourceQualityScore": 100.0,
-        "sourceMetrics": {
-          "trending_rank": 4.0,
-          "trending_rank_score": 96.0,
-          "stars": 4960.0,
-          "stars_delta_1d": 1875.0,
-          "metric_age_days": 1.0
-        },
-        "selectionLane": "primary"
-      },
-      "whyItMattersEn": "WeChat's closed ecosystem has long constrained automation and agent integration. If well maintained, such an open-source project could offer a reproducible entry point for developers researching or building WeChat-related automation tools. However, the input provides only a self-description and a trending entry, which are insufficient to assess engineering quality or compliance risk."
-    },
-    {
-      "publishedAt": "2026-12-29T15:59:59.999999+00:00",
-      "descriptionEn": "The project positions an autonomous agent as an execution and research assistant within red-team workflows, potentially cutting the manual effort of chaining reconnaissance, enumeration and exploitation. However, the available input only gives a one-line description of a red-team autonomous hacking agent, with no verifiable details on implementation, evaluation or intended scope.",
-      "keyPoints": [
-        "项目定位：自主黑客代理，服务红队，来源为 GitHub 每日趋势。",
-        "可能的用途：辅助红队完成侦察、枚举或利用探索等环节的自动化。",
-        "现有信息不足以判断其代理自主程度、工具调用方式与实际效果。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "红队工作包含大量重复性侦察与链式测试，自主代理若能可靠执行这些环节，可降低人工操作成本；但“自主黑客”类工具同时带来误操作、越权访问与滥用风险，是否可用取决于其授权边界、日志审计与人工复核设计。",
-      "titleEn": "Decepticon: An Autonomous Hacking Agent for Red Teams",
-      "slug": "bittersecurity-decepticon-3aa32745f5",
-      "description": "该项目把自主代理定位为红队工作流中的攻击执行与研究助手，价值在于减少人工串联侦察、枚举与利用探索的重复劳动；但当前输入只给出“红队自主黑客代理”的概括，缺少实现机制、评测与适用范围等可核验细节。",
-      "contentType": "repository",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 69.66,
-      "sourceName": "GitHub Trending Daily",
-      "originalUrl": "https://github.com/BitterSecurity/Decepticon",
-      "sourceGroup": "开源项目",
-      "limitationsEn": "The evidence comes only from the GitHub Trending Daily title, project name and a single-sentence summary, with no code, architecture notes, model or prompt details, benchmarks, real task results or disclaimers. It is not possible to verify whether autonomous attacks are actually implemented, which steps the agent decides, or whether authorization controls and audit mechanisms exist, nor to infer performance relative to similar tools. 'For red teams' is the project's self-description, not evidence of passing red-team evaluation or security review.",
-      "originalTitle": "BitterSecurity/Decepticon",
-      "id": "3aa32745f514d339",
-      "summary": "输入显示 BitterSecurity/Decepticon 是一个“面向红队的自主黑客代理”项目，被列为 GitHub 每日趋势。可以确认的是它试图把自主代理与红队场景结合；无法从现有材料确认其具体技术路线、实际能力或安全性，也不能据此判断部署风险。",
-      "summaryProvider": "deepseek",
-      "title": "Decepticon：面向红队的自主攻击代理工具",
-      "summaryEn": "The input identifies BitterSecurity/Decepticon as an autonomous hacking agent for red teams and lists it on GitHub's daily trending page. What is clear is the attempt to combine autonomous agents with red-team scenarios; the available material does not establish its technical approach, actual capabilities or safety, so its deployment risk cannot be judged from this record.",
-      "domain": "AI 研究",
-      "discoveredBy": [
-        "GitHub Trending Daily"
-      ],
-      "keyPointsEn": [
-        "Positioning: an autonomous hacking agent for red teams, sourced from GitHub Trending Daily.",
-        "Possible use: automating parts of red-team reconnaissance, enumeration or exploitation exploration.",
-        "Current information is insufficient to judge its degree of autonomy, tool-calling approach or real-world effectiveness."
-      ],
-      "tags": [
-        "自主代理",
-        "红队",
-        "安全工具",
-        "GitHub 趋势"
-      ],
-      "features": [
-        {
-          "id": "artifact:repository",
-          "facet": "artifact",
-          "value": "repository",
-          "label": {
-            "zh": "代码仓库",
-            "en": "Repository"
-          },
-          "evidence": "source.group",
-          "confidence": 1.0
-        },
-        {
-          "id": "platform:github",
-          "facet": "platform",
-          "value": "github",
-          "label": {
-            "zh": "GitHub",
-            "en": "GitHub"
-          },
-          "evidence": "source.platform",
-          "confidence": 1.0
-        },
-        {
-          "id": "ranking:github-trending-daily",
-          "facet": "ranking",
-          "value": "github-trending-daily",
-          "label": {
-            "zh": "GitHub 日趋势榜",
-            "en": "GitHub Daily Trending"
-          },
-          "evidence": "source.ranking",
-          "confidence": 1.0
-        },
-        {
-          "id": "topic:agents",
-          "facet": "topic",
-          "value": "agents",
-          "label": {
-            "zh": "智能体",
-            "en": "Agents"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        }
-      ],
-      "limitations": "依据仅来自 GitHub Trending Daily 的标题、项目名与一句概括，未提供代码内容、架构说明、模型与提示词细节、基准测试、真实任务结果或免责声明。无法核验其是否真的实现自主攻击、哪些环节由代理决策、是否存在授权控制与审计机制，也不能推断其与同类工具的性能差异。“面向红队”是项目自述定位，不代表已通过红队评测或安全审查。",
-      "tagsEn": [
-        "Autonomous Agents",
-        "Red Teaming",
-        "Security Tools",
-        "GitHub Trending"
-      ],
-      "scoreBreakdown": {
-        "contentType": "repository",
-        "comparisonCohortSize": 64,
-        "mode": "cohort-metric",
-        "primaryMetric": "trending_rank_score",
-        "primaryMetricValue": 98.0,
-        "metricPercentile": 99.21,
-        "velocityPercentile": 99.21,
-        "objectiveScore": 99.21,
-        "relevanceScore": 55,
-        "topicClassification": {
-          "classification": "ai-engineering",
-          "confidence": 0.8,
-          "financeEvidence": [],
-          "quantitativeEvidence": [],
-          "aiEvidence": [
-            "agents"
-          ],
-          "sourcePrior": null
-        },
-        "contentValueScore": 24.84,
-        "contentSignals": {
-          "evidence": 0.0,
-          "actionability": 0.0,
-          "novelty": 0.0,
-          "specificity": 0.09,
-          "penalty": 0.0
-        },
-        "freshnessScore": 100.0,
-        "sourceQualityScore": 100.0,
-        "sourceMetrics": {
-          "trending_rank": 2.0,
-          "trending_rank_score": 98.0,
-          "stars": 29683.0,
-          "stars_delta_1d": 2514.0,
-          "metric_age_days": 1.0
-        },
-        "selectionLane": "primary"
-      },
-      "whyItMattersEn": "Red-team work involves repetitive reconnaissance and chained testing, so a reliable autonomous agent could reduce manual effort. At the same time, autonomous hacking tools raise risks of unintended actions, unauthorized access and misuse; usability depends on authorization boundaries, logging and human review design."
-    },
-    {
-      "publishedAt": "2026-12-29T04:29:33+00:00",
-      "descriptionEn": "This card explains that continuous futures charts compare prices from different contracts when switching front months, creating a price change that no single contract experienced. Understanding this helps avoid misreading charts, backtest returns, and roll costs.",
-      "keyPoints": [
-        "单合约跌幅与连续图表跌幅不同：1月合约实际下跌13.3%，而跨合约拼接的图表可能显示近-20%。",
-        "展期缺口也会改变方向：11月连续前月序列显示上涨约6.8%，但1月合约自身下跌约4.6%。",
-        "价格下跌的背景是暖冬预测降低取暖需求，以及截至12月18日当周美国天然气库存高于五年均值6.6%。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "量化回测和信号研究若使用连续期货序列，需明确合约切换规则、在同一合约内计算收益并计入展期成本，否则收益与风险估计可能被展期缺口扭曲。",
-      "titleEn": "Natural Gas Futures Return Gap Caused by Roll Gaps",
-      "slug": "natural-gas-futures-13-or-20-stockmarket-trading-56c4567048",
-      "description": "该卡指出，连续合约图表在主力合约切换时会把两个不同合约的价格直接比较，产生不存在的涨跌幅。理解这一现象有助于正确解读行情图表、回测收益与展期成本。",
-      "contentType": "video",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 69.45,
-      "sourceName": "QuantInsti Quantitative Learning",
-      "originalUrl": "https://www.youtube.com/shorts/7mBwlAmEyyQ",
-      "sourceGroup": "视频",
-      "limitationsEn": "This card relies only on QuantInsti's public explanation and cited market reports, without independent verification. Stitched figures are the author's own calculations, and prices may differ slightly by data vendor. The content is educational only, does not predict prices or provide investment advice, and does not guarantee past performance.",
-      "originalTitle": "Natural Gas Futures: -13% or -20%? #stockmarket #trading #algotrading #algorithmictrading",
-      "id": "56c45670486a2bde",
-      "summary": "2026年12月28日，1月天然气期货下跌13.3%，但某些图表显示近-20%。差异来自展期缺口：图表把1月合约周四的3.444美元与2月合约周一的2.771美元相连，约跌19.5%，而没有任何单一合约跌幅如此之大。2026年11月也出现反向情况：拼接的连续前月序列上涨约6.8%，但1月合约自身下跌4.6%。上述结论为作者对行情序列的解释，属于教育性说明，不构成预测或交易建议。",
-      "summaryProvider": "deepseek",
-      "title": "天然气期货涨跌幅差异源于展期缺口",
-      "summaryEn": "On 28 December 2026, January natural gas futures fell 13.3%, but some charts showed nearly -20%. The difference is the roll gap: a chart connects January's Thursday settlement of $3.444 with February's Monday price of $2.771, about -19.5%, while no single contract fell that much. A reverse case appeared in November 2026: a stitched front-month series rose about 6.8%, while the January contract itself fell 4.6%. These conclusions are the author's interpretation of market series and are educational, not predictions or trading advice.",
-      "domain": "量化研究",
-      "discoveredBy": [
-        "QuantInsti Quantitative Learning"
-      ],
-      "keyPointsEn": [
-        "Single-contract returns differ from continuous-chart returns: the January contract fell 13.3%, while a chart stitched across contracts may show nearly -20%.",
-        "Roll gaps can also flip the sign: in November, the stitched front-month series rose about 6.8%, but the January contract itself fell about 4.6%.",
-        "The price decline occurred against warmer January forecasts cutting heating demand and U.S. gas storage 6.6% above its five-year average in the week to 18 December."
-      ],
-      "tags": [
-        "天然气期货",
-        "期货展期",
-        "连续合约",
-        "回测"
-      ],
-      "features": [
-        {
-          "id": "method:backtesting",
-          "facet": "method",
-          "value": "backtesting",
-          "label": {
-            "zh": "回测",
-            "en": "Backtesting"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        },
-        {
-          "id": "topic:quantitative-finance",
-          "facet": "topic",
-          "value": "quantitative-finance",
-          "label": {
-            "zh": "量化金融",
-            "en": "Quantitative Finance"
-          },
-          "evidence": "content.finance+quantitative",
-          "confidence": 0.9
-        },
-        {
-          "id": "topic:risk",
-          "facet": "topic",
-          "value": "risk",
-          "label": {
-            "zh": "风险",
-            "en": "Risk"
-          },
-          "evidence": "content.keyword",
-          "confidence": 0.8
-        }
-      ],
-      "limitations": "该卡仅依据QuantInsti公开说明及所引市场报告，未提供独立数据验证；拼接数值为作者自算，不同数据商价格可能略有差异。内容仅用于教育，不预测价格或提供投资建议，也不保证过往表现。",
-      "tagsEn": [
-        "natural gas futures",
-        "futures roll",
-        "continuous contracts",
-        "backtesting"
-      ],
-      "scoreBreakdown": {
-        "contentType": "video",
-        "comparisonCohortSize": 4,
-        "mode": "cohort-metric",
-        "primaryMetric": "views",
-        "primaryMetricValue": 79.0,
-        "metricPercentile": 33.33,
-        "velocityPercentile": 66.67,
-        "objectiveScore": 46.67,
-        "relevanceScore": 95,
-        "topicClassification": {
-          "classification": "quantitative-finance",
-          "confidence": 0.9,
-          "financeEvidence": [
-            "securities",
             "trading",
             "finance"
           ],
-          "quantitativeEvidence": [
-            "backtesting"
+          "quantitativeEvidence": [],
+          "aiEvidence": [
+            "language-model",
+            "agents"
           ],
-          "aiEvidence": [],
           "sourcePrior": "量化研究"
         },
-        "contentValueScore": 72.75,
+        "contentValueScore": 64.22,
         "contentSignals": {
-          "evidence": 15.0,
-          "actionability": 5.0,
-          "novelty": 0.0,
-          "specificity": 10.0,
+          "evidence": 10.0,
+          "actionability": 10.0,
+          "novelty": 8.0,
+          "specificity": 3.82,
           "penalty": 0.0
         },
-        "freshnessScore": 96.8,
-        "sourceQualityScore": 95.0,
-        "sourceMetrics": {
-          "views": 79.0
-        },
+        "freshnessScore": 96.94,
+        "sourceQualityScore": 100.0,
+        "sourceMetrics": {},
         "selectionLane": "primary"
       },
-      "whyItMattersEn": "Quantitative backtests and signal research using continuous futures series need clear contract-switching rules, returns measured within one contract, and roll costs counted; otherwise roll gaps can distort return and risk estimates."
+      "id": "d9d898b37120641c",
+      "sourceGroup": "论文",
+      "titleEn": "Real Trading Experience Can Mislead Financial LLM Agents",
+      "whyItMattersEn": "If financial agents treat historical returns as reusable experience, they may form faulty attributions and harmful strategies. Identifying experience mirage supports redesigning memory evaluation to separate market moves, trading actions, and the conditions under which a lesson applies.",
+      "originalTitle": "Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents",
+      "slug": "real-returns-misleading-lessons-experience-mirag-d9d898b371",
+      "keyPointsEn": [
+        "Across years, markets, and models, the authors find that real trading experience can mislead during memory formation or reuse.",
+        "Profitable trades may be misremembered as successes due to a wrong comparison benchmark, and lessons from trades that beat a reference can lower later net returns.",
+        "Controlled experiments show models select useful experiences better when rules are clear or examples are sufficient, but judging applicability in real markets remains difficult and stronger reasoning does not guarantee higher returns."
+      ],
+      "discoveredBy": [
+        "arXiv q-fin"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "若金融代理把历史收益直接当作可复用经验，可能形成错误归因和有害策略。识别经验海市蜃楼有助于重新设计记忆评估机制，区分市场行情、交易动作与经验适用条件。",
+      "summary": "作者报告，其多年评估覆盖六种记忆方法、三个大语言模型和三个市场数据集，并结合统计分析与受控干预，识别出经验海市蜃楼现象。事实层面，文章指出获利再平衡可能被记为成功但实际收益低于持有不动，且一条曾跑赢参照的交易教训可能降低下一次决策的净收益；作者还报告，在规则清晰或示例充足时模型能选出有用经验，但真实市场中仍难以判断经验适用性，更强推理也不稳定提升收益。作者认为，可靠的金融记忆需要正确评估过去行动并判断其教训是否适用于当前决策。",
+      "limitationsEn": "The conclusions come from the authors' reported multi-model, multi-market evaluations and controlled experiments; the input omits the specific memory methods, models, datasets, and statistical details. Controlled-experiment performance differs from real-market performance, so the findings cannot establish general reliability for any financial agent or trading strategy; the relationship between stronger reasoning and unstable returns is also an observed result.",
+      "publishedAt": "2026-12-30T05:00:00+00:00",
+      "description": "发现金融大语言模型代理中的“经验海市蜃楼”：真实交易经验可能在记忆形成和复用两个阶段提供不可靠甚至有害的指导。该问题对基于历史经验学习和复用策略的金融代理设计有直接影响，需要同时批判性评估过去行动并判断经验是否适用于当前决策。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "作者在多年、多市场与多模型的评估中发现，真实交易经验可能在形成或复用时产生误导。",
+        "获利交易可能因比较基准错误而被错误记忆为成功，跑赢参照的历史教训也可能降低后续净收益。",
+        "受控实验中规则明确或示例充分时模型能较好选择经验，但真实市场中判断经验适用性仍困难，更强推理不保证收益更高。"
+      ],
+      "score": 74.34,
+      "domain": "金融研究",
+      "tagsEn": [
+        "financial LLMs",
+        "agent memory",
+        "experience reuse",
+        "trading decisions",
+        "quantitative research"
+      ],
+      "summaryEn": "The authors report multi-year evaluations across six memory methods, three LLMs, and three market datasets, combining statistical analysis with controlled interventions to identify experience mirage. They state that a profitable rebalance may be remembered as a success even when it earned less than holding, and that a lesson from a trade outperforming its reference can lower the next decision's net return; controlled experiments show models can select useful experiences when rules or examples are clear, but real markets still make applicability judgment difficult, and stronger reasoning does not consistently improve returns. The authors argue that reliable financial memory requires correctly evaluating past actions and judging whether their lessons apply to current decisions.",
+      "descriptionEn": "The paper identifies an 'experience mirage' in financial LLM agents: even real trading experience can provide unreliable or harmful guidance during both memory formation and reuse. This matters for designing agents that learn from and reuse historical experiences, since their memory must critically evaluate past actions and judge whether lessons apply to current decisions.",
+      "aiGenerated": true,
+      "sourceName": "arXiv q-fin",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "真实交易经验也会误导金融大模型代理",
+      "limitations": "结论来自作者报告的多模型、多市场评估和受控实验，具体记忆方法、模型、数据集及统计细节未在输入中给出。受控实验表现与真实市场表现不同，不能据此断定任何金融代理或交易策略的普遍可靠性；更强推理与收益不稳定的关系也仅为观察结果。",
+      "contentType": "paper"
     },
     {
-      "publishedAt": "2026-12-29T15:59:59.999999+00:00",
-      "descriptionEn": "The novelty is chaining natural-language AI requests to React/TypeScript code and local GPU rendering. It can reduce tool switching for developers building video, motion graphics or 3D, but depends on accurate AI code generation and currently covers macOS, Linux and Windows.",
-      "keyPoints": [
-        "输入形式：用自然语言向 AI 描述要产出什么，而非手写全部渲染代码。",
-        "产出形式：视频、动态图形、3D 和游戏被表达为 React 与 TypeScript。",
-        "渲染与平台：基于 Rust + Bevy，在本地 GPU 上渲染，支持 macOS、Linux 和 Windows。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "把 AI 生成代码与本地 GPU 渲染结合，可能降低动态图形和 3D 内容的制作门槛，并让开发者留在熟悉的 React/TypeScript 生态中。但要判断实际价值，需进一步核对渲染质量、性能、稳定性和许可证。",
-      "titleEn": "RAEA: Render Video and 3D Locally on GPU with React and TypeScript",
-      "slug": "shinyobjectz-raea-63f784d06a",
-      "description": "新在其把「向 AI 描述需求」与 React/TypeScript 声明式代码、本地 GPU 渲染串成一条链路。对有视频、动效或 3D 需求的开发者而言，可减少工具切换，但仍需 AI 生成代码准确，且当前仅支持 macOS、Linux、Windows。",
-      "contentType": "repository",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 64.5,
-      "sourceName": "GitHub Trending Daily",
-      "originalUrl": "https://github.com/shinyobjectz/raea",
-      "sourceGroup": "开源项目",
-      "limitationsEn": "Only a GitHub Trending source summary is available; no license, repository activity, benchmarks, compatibility matrix or real cases are provided. The model behind natural-language-to-React/TypeScript generation, its error rate, and GPU memory and rendering-capability limits are unspecified. Cross-platform support is an author claim and has not been verified here.",
-      "originalTitle": "shinyobjectz/raea",
-      "id": "63f784d06acc8e23",
-      "summary": "Raea（Render Anything Engine）是 GitHub Trending 上的开源项目，定位为让用户用自然语言告诉 AI 要做什么，再生成 React 和 TypeScript 代码，覆盖视频、动态图形、3D 和游戏。渲染在用户自己的 GPU 上完成，底层为 Rust + Bevy。作者主张可跨 macOS、Linux、Windows 使用。",
-      "summaryProvider": "deepseek",
-      "title": "RAEA：用 React 与 TypeScript 在本地 GPU 上渲染视频与 3D",
-      "summaryEn": "Raea (Render Anything Engine) is an open-source project featured on GitHub Trending, positioned as telling AI in natural language what to build, which then produces React and TypeScript code for videos, motion graphics, 3D and games. Rendering runs on the user's own GPU and the stack is built on Rust + Bevy. The author states it works on macOS, Linux and Windows.",
-      "domain": "AI 工具",
-      "discoveredBy": [
-        "GitHub Trending Daily"
-      ],
-      "keyPointsEn": [
-        "Input: describe the desired output to an AI in natural language instead of hand-writing all rendering code.",
-        "Output: videos, motion graphics, 3D and games are expressed as React and TypeScript.",
-        "Rendering and platform: based on Rust + Bevy, rendered on the local GPU, supporting macOS, Linux and Windows."
-      ],
+      "originalUrl": "https://arxiv.org/abs/2612.47041",
       "tags": [
-        "AI 工具",
-        "React",
-        "TypeScript",
-        "本地 GPU 渲染",
-        "3D 内容"
+        "大语言模型",
+        "混合专家",
+        "单卡推理",
+        "显存压缩",
+        "长上下文",
+        "CUDA"
       ],
       "features": [
         {
-          "id": "artifact:repository",
+          "id": "artifact:paper",
           "facet": "artifact",
-          "value": "repository",
+          "value": "paper",
           "label": {
-            "zh": "代码仓库",
-            "en": "Repository"
+            "zh": "论文",
+            "en": "Paper"
           },
           "evidence": "source.group",
           "confidence": 1.0
         },
         {
-          "id": "platform:github",
+          "id": "platform:arxiv",
           "facet": "platform",
-          "value": "github",
+          "value": "arxiv",
           "label": {
-            "zh": "GitHub",
-            "en": "GitHub"
+            "zh": "arXiv",
+            "en": "arXiv"
           },
           "evidence": "source.platform",
           "confidence": 1.0
-        },
-        {
-          "id": "ranking:github-trending-daily",
-          "facet": "ranking",
-          "value": "github-trending-daily",
-          "label": {
-            "zh": "GitHub 日趋势榜",
-            "en": "GitHub Daily Trending"
-          },
-          "evidence": "source.ranking",
-          "confidence": 1.0
         }
       ],
-      "limitations": "仅有 GitHub Trending 来源摘要，未提供许可证、仓库活跃度、基准测试、兼容性矩阵或真实案例；未说明自然语言到 React/TypeScript 的生成由哪个模型完成、错误率如何，也未说明 GPU 显存与渲染能力边界。摘要对跨平台支持的描述是作者陈述，不能视为已验证能力。",
-      "tagsEn": [
-        "AI tools",
-        "React",
-        "TypeScript",
-        "local GPU rendering",
-        "3D content"
-      ],
       "scoreBreakdown": {
-        "contentType": "repository",
-        "comparisonCohortSize": 64,
-        "mode": "cohort-metric",
-        "primaryMetric": "trending_rank_score",
-        "primaryMetricValue": 95.0,
-        "metricPercentile": 92.06,
-        "velocityPercentile": 92.06,
-        "objectiveScore": 92.06,
-        "relevanceScore": 35,
+        "contentType": "paper",
+        "comparisonCohortSize": 5746,
+        "mode": "relevance-fallback",
+        "primaryMetric": "upvotes",
+        "primaryMetricValue": null,
+        "metricPercentile": null,
+        "velocityPercentile": null,
+        "objectiveScore": null,
+        "relevanceScore": 67,
         "topicClassification": {
-          "classification": "other",
-          "confidence": 0.85,
-          "financeEvidence": [],
+          "classification": "finance",
+          "confidence": 0.76,
+          "financeEvidence": [
+            "securities"
+          ],
           "quantitativeEvidence": [],
-          "aiEvidence": [],
-          "sourcePrior": null
+          "aiEvidence": [
+            "language-model"
+          ],
+          "sourcePrior": "AI × 量化"
         },
-        "contentValueScore": 18.19,
+        "contentValueScore": 68.15,
         "contentSignals": {
-          "evidence": 0.0,
-          "actionability": 0.0,
-          "novelty": 0.0,
-          "specificity": 2.44,
+          "evidence": 10.0,
+          "actionability": 10.0,
+          "novelty": 8.0,
+          "specificity": 10.0,
           "penalty": 0.0
         },
-        "freshnessScore": 100.0,
-        "sourceQualityScore": 100.0,
-        "sourceMetrics": {
-          "trending_rank": 5.0,
-          "trending_rank_score": 95.0,
-          "stars": 7320.0,
-          "stars_delta_1d": 222.0,
-          "metric_age_days": 1.0
-        },
+        "freshnessScore": 96.94,
+        "sourceQualityScore": 72.0,
+        "sourceMetrics": {},
         "selectionLane": "primary"
       },
-      "whyItMattersEn": "Combining AI-generated code with local GPU rendering could lower the barrier to motion graphics and 3D, while keeping developers in the familiar React/TypeScript ecosystem. Assessing real value requires checking rendering quality, performance, stability and licensing."
+      "id": "eb49e7c140123342",
+      "sourceGroup": "论文",
+      "titleEn": "Running a 95B Model with 2M Context on One 32 GB GPU",
+      "whyItMattersEn": "If reproduced, the results imply that a near-100B-parameter model can keep long context and relatively high throughput on one consumer GPU, reducing reliance on host memory and high-end hardware and directly benefiting local inference, code editing, and long-document processing.",
+      "originalTitle": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+      "slug": "zerolattice-running-a-95b-language-model-at-2m-c-eb49e7c140",
+      "keyPointsEn": [
+        "The authors frame the mismatch between Mistral 5 Nano's 58GB native 4-bit weights and a 32GB GPU as the core problem, noting that 87.7% of bytes read per token come from non-MoE parts.",
+        "ZeroLattice is a standalone C++20/CUDA engine combining mixed-precision compression, two-stream execution, vocabulary screening, 2-bit sparse KV compression, and NVMe tiers for zero host weight offload.",
+        "The authors report 2M-token single-GPU context residency, 320-333 tok/s raw decode, AIME 2025 at 93.33%, and LiveCodeBench v6 at 89.33%."
+      ],
+      "discoveredBy": [
+        "arXiv cs.CL"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "若报告结果可复现，它意味着近千亿参数模型可在单张消费级显卡上保持长上下文与较高吞吐，降低对主机内存和高端硬件的依赖，对本地推理、代码编辑和长文档处理有直接意义。",
+      "summary": "原文称Mistral 5 Nano原生4位需58GB，而单张RTX 5090仅32GB，权重溢出到系统RAM会使速度降至3.3 tok/s；ZeroLattice通过混合精度压缩与多级存储避免主机权重卸载。作者报告该引擎达到320-333 tok/s原始解码、10k tok/s预填充和2M token单卡上下文驻留。作者还报告AIME 2025 93.33%、LiveCodeBench v6 89.33%及SWE-bench Verified 39/50（重试后41/50）等基准结果。",
+      "limitationsEn": "All figures are author-reported in the summary and have not been independently reproduced; comparison baselines, measurement settings, benchmark versions, power-cap conditions, and error definitions are not fully detailed in the input. Whether 2M context preserves quality across tasks, how NVMe tiering affects latency and drive lifespan, and whether the SWE-bench results generalize require the paper and third-party validation; this summary is not investment advice.",
+      "publishedAt": "2026-12-30T05:00:00+00:00",
+      "description": "ZeroLattice让95.2B参数模型在32GB显存内零主机权重卸载运行，支持2M上下文，并报告较llama.cpp约1.6倍的原始解码速度，为解决大模型消费级硬件部署的显存与吞吐瓶颈提供新方案。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "作者将Mistral 5 Nano原生4位权重58GB与单卡32GB显存的差距作为核心问题，并指出按token读取的字节中87.7%来自非MoE部分。",
+        "ZeroLattice采用C++20/CUDA独立引擎，结合混合精度压缩、双流执行、词表筛选、2位稀疏KV压缩及NVMe分层，实现零主机权重卸载。",
+        "作者报告2M token单卡上下文驻留、320-333 tok/s原始解码，并在公开基准上取得AIME 2025 93.33%、LiveCodeBench v6 89.33%等分数。"
+      ],
+      "score": 74.29,
+      "domain": "金融研究",
+      "tagsEn": [
+        "large language models",
+        "mixture of experts",
+        "single-GPU inference",
+        "memory compression",
+        "long context",
+        "CUDA"
+      ],
+      "summaryEn": "The paper says Mistral 5 Nano needs 58GB at native 4-bit precision, while a single RTX 5090 has 32GB, and spilling weights to system RAM slows it to 3.3 tok/s; ZeroLattice uses mixed-precision compression and tiered storage to avoid host weight offload. The authors report 320-333 tok/s raw decode, 10k tok/s prefill, and 2M-token single-GPU context residency. They also report AIME 2025 at 93.33%, LiveCodeBench v6 at 89.33%, and SWE-bench Verified at 39/50 first-pass, or 41/50 after retry.",
+      "descriptionEn": "ZeroLattice runs a 95.2B-parameter model on 32GB with zero host weight offload and 2M context, reporting about 1.6x raw decode speed over llama.cpp; it offers a new way to address memory and throughput bottlenecks on consumer hardware.",
+      "aiGenerated": true,
+      "sourceName": "arXiv cs.CL",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "95B模型在单张32GB显卡运行2M上下文",
+      "limitations": "以上数字均来自作者自述与摘要，未经独立复现；比较基线、测量条件、基准版本、功耗锁定和错误定义未在输入中充分展开。2M上下文是否在所有任务上保持质量、NVMe分层对延迟与寿命的影响，以及SWE-bench结果是否可推广，均需原文与第三方验证；摘要不构成投资建议。",
+      "contentType": "paper"
     },
     {
-      "publishedAt": "2026-12-28T16:04:39+00:00",
-      "descriptionEn": "The source reports India's November 2026 industrial output rose 2.8% year over year, down from 14.2% in October, and attributes part of the gap to a holiday shift. It also warns that the data was released after the Indian stock market closed, so using it at that day's close in a backtest would create look-ahead bias.",
-      "keyPoints": [
-        "11月工业产出同比增长2.8%，10月修正为14.2%，11月为速估数据，后续可能修订。",
-        "2025年排灯节在10月、2026年在11月，作者称该节期移动是增速落差的部分原因。",
-        "作者自行合并10月与11月计算，产出同比增长8.4%；4月至11月官方累计为7.1%。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "对量化研究而言，这类数据既提醒处理季节性节期错位，也提醒核查发布时点：若回测在公布当日收盘使用该数字，可能引入前视偏差。",
-      "titleEn": "India's Industrial Output Growth Slows to 2.8%: Holiday Shift and Data Timing in Backtests",
-      "slug": "indian-economy-industry-growth-at-2-8-cc376524a8",
-      "description": "材料指出印度2026年11月工业产出同比增长2.8%，远低于10月的14.2%，并说明节期移动导致有效工作日差异；同时提示数据于印度股市收盘后才公布，回测若用当日收盘价使用该数字会产生前视偏差。",
-      "contentType": "video",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 59.57,
-      "sourceName": "QuantInsti Quantitative Learning",
-      "originalUrl": "https://www.youtube.com/shorts/ULoJjFcOt2g",
-      "sourceGroup": "视频",
-      "limitationsEn": "The material does not provide full statistical methodology details or a complete revision history, and the author's combined October-November 8.4% figure is not an official measure. The source also reports that mining fell 4.7%, consumer durables fell 0.9% and consumer non-durables fell 0.7%, indicating that holiday effects do not explain the entire change. A single month is insufficient to establish a trend, and the source explicitly states that the content is educational, not a prediction or trade recommendation.",
-      "originalTitle": "Indian Economy: Industry Growth at 2.8%",
-      "id": "cc376524a882e048",
-      "summary": "事实是：印度统计部12月28日发布的11月工业产出速估同比增长2.8%，10月由13.2%上修至14.2%。作者认为，2025年排灯节在10月、2026年移至11月，压低了11月增速并抬高了10月基数效应；作者将10月与11月合并计算，产出同比增长8.4%。作者同时强调，该数据在孟买时间16:00公布，晚于印度股市收盘，不宜视作当日Nifty 50上涨0.44%的原因。",
-      "summaryProvider": "deepseek",
-      "title": "印度工业产出增速放缓至2.8%，节期错位与数据时点需并入回测",
-      "summaryEn": "Factually, India's statistics ministry released a November 2026 industrial output quick estimate of 2.8% year-over-year growth, while October was revised up from 13.2% to 14.2%. The author argues that Diwali fell in October in 2025 but in November in 2026, which depressed November's growth and flattered October's base effect; the author's own two-month calculation shows 8.4% growth. The author also stresses that the data was published at 4:00 PM Mumbai time, after the Indian market closed, so it should not be treated as the cause of that day's 0.44% Nifty 50 rise.",
-      "domain": "量化研究",
-      "discoveredBy": [
-        "QuantInsti Quantitative Learning"
-      ],
-      "keyPointsEn": [
-        "November industrial output grew 2.8% year over year, with October revised to 14.2%; November is a quick estimate and may be revised.",
-        "Diwali fell in October in 2025 and November in 2026, which the author identifies as a partial reason for the growth gap.",
-        "The author's combined October-November calculation shows 8.4% year-over-year growth; the official April-November figure is 7.1%."
-      ],
+      "originalUrl": "https://www.youtube.com/shorts/oULd7nMEbio",
       "tags": [
-        "印度工业产出",
-        "IIP",
-        "数据发布时点",
-        "回测偏差",
-        "节期调整"
+        "Nifty 50",
+        "期权到期结算",
+        "回测",
+        "成交量加权均价",
+        "印度衍生品"
       ],
       "features": [
         {
@@ -1849,23 +1354,15 @@
           "confidence": 0.8
         }
       ],
-      "limitations": "材料未提供完整统计方法细节与修订历史；作者自算的10月至11月合并8.4%并非官方口径。报道还指出采矿业下降4.7%、耐用消费品下降0.9%和非耐用消费品下降0.7%，说明节期因素不能解释全部变化。单月数据不足以确立趋势，材料也明确属于教育内容，不构成预测或交易建议。",
-      "tagsEn": [
-        "India industrial output",
-        "IIP",
-        "data release timing",
-        "backtest bias",
-        "holiday adjustment"
-      ],
       "scoreBreakdown": {
         "contentType": "video",
         "comparisonCohortSize": 4,
         "mode": "cohort-metric",
         "primaryMetric": "views",
-        "primaryMetricValue": 52.0,
-        "metricPercentile": 0.0,
-        "velocityPercentile": 33.33,
-        "objectiveScore": 13.33,
+        "primaryMetricValue": 45.0,
+        "metricPercentile": 33.33,
+        "velocityPercentile": 66.67,
+        "objectiveScore": 46.67,
         "relevanceScore": 90,
         "topicClassification": {
           "classification": "quantitative-finance",
@@ -1888,99 +1385,600 @@
           "specificity": 10.0,
           "penalty": 0.0
         },
-        "freshnessScore": 93.35,
+        "freshnessScore": 96.81,
         "sourceQualityScore": 95.0,
         "sourceMetrics": {
-          "views": 52.0
+          "views": 45.0
         },
         "selectionLane": "primary"
       },
-      "whyItMattersEn": "For quantitative research, the release illustrates both the need to handle seasonal holiday shifts and the need to check publication timing: using the figure at that day's close in a backtest could introduce look-ahead bias."
+      "id": "f5fc2547ae01f995",
+      "sourceGroup": "视频",
+      "titleEn": "Nifty Option Expiry Now Settles on VWAP, Gap Reaches 97 Points",
+      "whyItMattersEn": "Backtests of options held to expiry that substitute the daily close for the settlement price will misstate realized payoffs. Applying settlement logic only from each rule's effective date makes historical backtests closer to executable reality.",
+      "originalTitle": "Expiry Day Trading: Nifty's 97-Point Gap #algotrading #OptionsTrading #Nifty50 #backtesting",
+      "slug": "expiry-day-trading-nifty-s-97-point-gap-algotrad-f5fc2547ae",
+      "keyPointsEn": [
+        "On 29 December 2026, Nifty 50 closed at 25,274.85 while expiring options settled at 25,177.65, about 97 points lower.",
+        "Effective 7 December 2026, expiring settlement uses the volume-weighted average price of member stocks over the last 30 minutes; the official close is set separately in the closing auction.",
+        "Across four expiries, settlement deviated from the close in both directions: about -5 points on 8 Dec, +19 on 15 Dec, and -38 on 22 Dec."
+      ],
+      "discoveredBy": [
+        "QuantInsti Quantitative Learning"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "持有至到期的期权回测若用日收盘价代替结算价，会系统性偏离实际盈亏；按规则生效日期分段应用结算逻辑，才能让历史回测更贴近真实可执行结果。",
+      "summary": "2026年12月29日Nifty 50指数收于25,274.85，当日到期期权结算价为25,177.65，相差约97点。原因是2026年12月7日起，印度指数衍生品到期结算改用最后30分钟（15:00–15:30）成分股成交量加权均价，而官方收盘价由15:30开始的收盘集合竞价另行确定。作者指出该价差方向和幅度并不固定，且仅有四个到期样本，并建议回测持有至到期的期权时使用结算价而非收盘价。",
+      "limitationsEn": "Only four expiries are available, so no inference can be drawn about the gap's direction or magnitude; the 97-point gap is one illustrative example before premiums, costs and taxes and is not a trade or investment recommendation. Results depend on exchange rules and data sources, and historical backtests must be segmented around rule changes.",
+      "publishedAt": "2026-12-30T04:30:10+00:00",
+      "description": "印度Nifty 50指数期权自2026年12月7日起改用最后30分钟成交量加权均价结算，首个月度到期日结算价较收盘价低约97点。这提醒回测者必须使用结算价而非收盘价，并按规则生效日期分段回测，避免高估到期期权价值。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "2026年12月29日Nifty 50收盘25,274.85，到期期权结算价25,177.65，低约97点。",
+        "新规自2026年12月7日生效：到期结算基于最后30分钟成分股成交量加权均价，收盘价另行由收盘集合竞价确定。",
+        "四个到期样本的结算价与收盘价差异方向不一：12月8日约低5点、12月15日约高19点、12月22日约低38点。"
+      ],
+      "score": 71.75,
+      "domain": "量化研究",
+      "tagsEn": [
+        "Nifty 50",
+        "option expiry settlement",
+        "backtesting",
+        "volume-weighted average price",
+        "Indian derivatives"
+      ],
+      "summaryEn": "On 29 December 2026, the Nifty 50 closed at 25,274.85 while expiring options settled at 25,177.65, about 97 points lower. The cause is a rule change effective 7 December 2026: expiring index derivatives settle on the volume-weighted average price of member stocks over the final 30 minutes (3:00–3:30 PM Mumbai), with the official close set later by a separate closing auction. The author notes the gap's direction and size vary and that only four expiries are available, recommending that backtests of options held to expiry use settlement prices rather than daily closes.",
+      "descriptionEn": "Since 7 December 2026, expiring Indian index options settle on a volume-weighted average price of the last 30 minutes, not the official close. On the first monthly Nifty expiry, settlement was about 97 points below the close. Backtests holding options to expiry should use settlement prices and apply each rule only from its effective date.",
+      "aiGenerated": true,
+      "sourceName": "QuantInsti Quantitative Learning",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "Nifty期权到期结算改用VWAP，价差可达97点",
+      "limitations": "仅四个到期样本，无法推断价差的方向或幅度；97点价差仅为单一案例示例，未计权利金、成本与税费，不构成交易或投资建议；结果依赖交易所规则与数据源，规则变更后历史回测需分段处理。",
+      "contentType": "video"
     },
     {
-      "publishedAt": "2026-12-29T06:15:06+00:00",
-      "descriptionEn": "A Quantocracy roundup of recent quant links as of December 28, 2026, highlighting a Quantifiable Edges review of S&P 500 death crosses: 37 of 50 since 1928 were followed by gains. Its value is in curating research leads; the card itself only contains headline-level summaries rather than full studies.",
-      "keyPoints": [
-        "页面为 Quantocracy 截至 2026-12-28 的链接合集，只有标题与摘要级信息。",
-        "摘要提到标普500大概率在周二出现死叉，并引用 Quantifiable Edges 的历史统计。",
-        "所引统计称 1928 年以来 50 次死叉中有 37 次随后录得上涨（来源为原链接，非本卡复算）。"
-      ],
-      "summaryModel": "deepseek-v4-flash",
-      "whyItMatters": "对关注量化策略的研究者而言，这类合集可用于快速追踪近期博客和研究的议题分布。所引死叉统计也提示：单一技术信号的历史胜率需结合样本、市值变化和持有期定义来解读，不宜直接作为方向性依据。",
-      "titleEn": "Quantocracy Link Roundup: S&P 500 Death Cross History",
-      "slug": "recent-quant-links-from-quantocracy-as-of-12-28--8933329a43",
-      "description": "这是一份 Quantocracy 截至 2026 年 12 月 28 日的近期量化链接合集，其中提到 Quantifiable Edges 对标普500死叉历史的回顾：自1928年以来，50次死叉中有37次随后录得上涨。其有用性在于汇总了多条近期量化研究线索，但条目本身只是链接摘要而非完整研究。",
-      "contentType": "article",
-      "aiGenerated": true,
-      "retrievedAt": "2026-12-29T15:59:59.999999+00:00",
-      "score": 31.56,
-      "sourceName": "Quantocracy",
-      "originalUrl": "https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-12282026",
-      "sourceGroup": "网站与论坛",
-      "limitationsEn": "The input contains only the roundup title and abstract, without the Quantifiable Edges article's sample definition, holding period, return measure, statistical significance, or trading costs, nor the substance of the other linked items. The 37-of-50 figure is a secondhand historical tally and cannot be used to infer future performance or as investment advice.",
-      "originalTitle": "Recent Quant Links from Quantocracy as of 12/28/2026",
-      "id": "8933329a43a77d60",
-      "summary": "该页面是 Quantocracy 的定期链接合集，汇总其截至 2026 年 12 月 28 日推荐的量化内容。摘要中仅展开了一条：Quantifiable Edges 回顾标普500死叉历史，称自1928年以来50次死叉中有37次随后录得上涨。页面正文其余条目以链接形式呈现，本输入未提供其具体内容。",
-      "summaryProvider": "deepseek",
-      "title": "Quantocracy 链接合集：标普500死叉历史表现回顾",
-      "summaryEn": "The page is Quantocracy's periodic link roundup, collecting its featured quant content as of December 28, 2026. Only one item is expanded: Quantifiable Edges reviews S&P 500 death crosses and states that 37 of 50 since 1928 were followed by gains. The remaining entries appear as links whose contents are not provided in this input.",
-      "domain": "其他研究",
-      "discoveredBy": [
-        "Quantocracy"
-      ],
-      "keyPointsEn": [
-        "The page is a Quantocracy link roundup as of 2026-12-28, with only headline and summary-level information.",
-        "The summary notes an imminent S&P 500 death cross on Tuesday and cites a Quantifiable Edges historical tally.",
-        "The cited tally states 37 of 50 death crosses since 1928 were followed by gains (attributed to the source link, not recalculated here)."
-      ],
+      "originalUrl": "https://github.com/0x0funky/agent-sprite-forge",
       "tags": [
-        "量化研究",
-        "链接合集",
-        "标普500",
-        "技术信号",
-        "历史统计"
+        "AI工具",
+        "智能体技能",
+        "2D游戏美术",
+        "游戏生成"
       ],
-      "features": [],
-      "limitations": "输入仅为链接合集标题与摘要，未包含 Quantifiable Edges 原文的样本定义、持有期、收益口径、统计显著性或交易成本，也未包含其他链接的具体结论。所引“50次中37次上涨”是转述的历史统计，不能推断未来表现，也不构成投资建议。",
-      "tagsEn": [
-        "quant research",
-        "link roundup",
-        "S&P 500",
-        "technical signal",
-        "historical statistics"
+      "features": [
+        {
+          "id": "artifact:repository",
+          "facet": "artifact",
+          "value": "repository",
+          "label": {
+            "zh": "代码仓库",
+            "en": "Repository"
+          },
+          "evidence": "source.group",
+          "confidence": 1.0
+        },
+        {
+          "id": "platform:github",
+          "facet": "platform",
+          "value": "github",
+          "label": {
+            "zh": "GitHub",
+            "en": "GitHub"
+          },
+          "evidence": "source.platform",
+          "confidence": 1.0
+        },
+        {
+          "id": "ranking:github-trending-daily",
+          "facet": "ranking",
+          "value": "github-trending-daily",
+          "label": {
+            "zh": "GitHub 日趋势榜",
+            "en": "GitHub Daily Trending"
+          },
+          "evidence": "source.ranking",
+          "confidence": 1.0
+        },
+        {
+          "id": "topic:agents",
+          "facet": "topic",
+          "value": "agents",
+          "label": {
+            "zh": "智能体",
+            "en": "Agents"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        },
+        {
+          "id": "topic:skills",
+          "facet": "topic",
+          "value": "skills",
+          "label": {
+            "zh": "Skills",
+            "en": "Skills"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        }
       ],
       "scoreBreakdown": {
-        "contentType": "article",
-        "comparisonCohortSize": 1,
-        "mode": "relevance-fallback",
-        "primaryMetric": null,
-        "primaryMetricValue": null,
-        "metricPercentile": null,
-        "velocityPercentile": null,
-        "objectiveScore": null,
-        "relevanceScore": 40,
+        "contentType": "repository",
+        "comparisonCohortSize": 62,
+        "mode": "cohort-metric",
+        "primaryMetric": "trending_rank_score",
+        "primaryMetricValue": 98.0,
+        "metricPercentile": 97.54,
+        "velocityPercentile": 97.54,
+        "objectiveScore": 97.54,
+        "relevanceScore": 55,
         "topicClassification": {
-          "classification": "uncertain",
-          "confidence": 0.5,
+          "classification": "ai-engineering",
+          "confidence": 0.8,
           "financeEvidence": [],
           "quantitativeEvidence": [],
-          "aiEvidence": [],
-          "sourcePrior": "量化研究"
+          "aiEvidence": [
+            "agents"
+          ],
+          "sourcePrior": null
         },
-        "contentValueScore": 3.0,
+        "contentValueScore": 29.06,
         "contentSignals": {
           "evidence": 0.0,
           "actionability": 0.0,
           "novelty": 0.0,
-          "specificity": 10.0,
-          "penalty": -25.0
+          "specificity": 4.31,
+          "penalty": 0.0
         },
-        "freshnessScore": 97.29,
+        "freshnessScore": 100.0,
         "sourceQualityScore": 100.0,
-        "sourceMetrics": {},
+        "sourceMetrics": {
+          "trending_rank": 2.0,
+          "trending_rank_score": 98.0,
+          "stars": 14492.0,
+          "stars_delta_1d": 2252.0,
+          "metric_age_days": 1.0
+        },
         "selectionLane": "primary"
       },
-      "whyItMattersEn": "Such roundups help quant researchers track themes across recent blogs and studies. The death-cross statistic also illustrates that the historical hit rate of a single technical signal depends on sample definition, holding period, and costs, and should not be read as a directional signal."
+      "id": "359808d7ce0b692e",
+      "sourceGroup": "开源项目",
+      "titleEn": "agent-sprite-forge: Generating Playable 2D Games with Agent Skills",
+      "whyItMattersEn": "It illustrates the possibility of chaining agent skills across game-asset generation to reach a playable output, offering a reference point for AI tooling and game prototyping.",
+      "originalTitle": "0x0funky/agent-sprite-forge",
+      "slug": "0x0funky-agent-sprite-forge-359808d7ce",
+      "keyPointsEn": [
+        "Targets 2D game art, including character, motion, and map asset generation.",
+        "Extends asset generation to complete games playable in the browser.",
+        "Provides the capabilities as agent skills."
+      ],
+      "discoveredBy": [
+        "GitHub Trending Daily"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "它展示了用智能体技能串联游戏资产生成到可玩成品的可能性，可供AI工具与游戏原型制作场景参考。",
+      "summary": "来源摘要称，该项目的智能体技能可将请求转化为2D游戏美术，涵盖角色、动作、地图，并已扩展到可在浏览器游玩的完整游戏。以上为该项目的自述功能，并非独立验证结果。",
+      "limitationsEn": "The available information is only a project self-summary from GitHub Trending Daily. It provides no evidence on generation quality, controllability, reproducibility, runtime environment, or measured performance, and does not specify the models used or licensing conditions, so actual usability or maturity cannot be judged.",
+      "publishedAt": "2026-12-30T15:59:59.999999+00:00",
+      "description": "该仓库将智能体技能用于把自然语言请求转化为2D游戏素材，并进一步生成可在浏览器中游玩的完整游戏，新在把角色、动作、地图等资产生成串联为端到端游戏产出。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "面向2D游戏美术，覆盖角色、动作和地图等素材生成。",
+        "在素材生成基础上扩展到可在浏览器中游玩的完整游戏。",
+        "以智能体技能的形式提供能力。"
+      ],
+      "score": 70.76,
+      "domain": "AI 研究",
+      "tagsEn": [
+        "AI tools",
+        "agent skills",
+        "2D game art",
+        "game generation"
+      ],
+      "summaryEn": "The source summary states that the project's agent skills convert requests into 2D game art, covering characters, moves, and maps, and now extend to complete browser-playable games. These are self-described capabilities, not independently verified results.",
+      "descriptionEn": "This repository uses agent skills to turn natural-language requests into 2D game assets and further generate complete games playable in the browser; its novelty lies in linking character, motion, and map generation into end-to-end game output.",
+      "aiGenerated": true,
+      "sourceName": "GitHub Trending Daily",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "agent-sprite-forge：用智能体技能生成可玩2D游戏",
+      "limitations": "现有信息仅为GitHub Trending Daily来源的项目自述摘要，未提供生成质量、可控性、可复现性、运行环境或实测表现等证据，也未说明所用模型与许可条件，因此不能据此判断其实际可用性或成熟度。",
+      "contentType": "repository"
+    },
+    {
+      "originalUrl": "https://github.com/pbakaus/impeccable",
+      "tags": [
+        "编程智能体",
+        "设计词汇",
+        "AI 代码评审",
+        "UI 生成"
+      ],
+      "features": [
+        {
+          "id": "artifact:repository",
+          "facet": "artifact",
+          "value": "repository",
+          "label": {
+            "zh": "代码仓库",
+            "en": "Repository"
+          },
+          "evidence": "source.group",
+          "confidence": 1.0
+        },
+        {
+          "id": "platform:github",
+          "facet": "platform",
+          "value": "github",
+          "label": {
+            "zh": "GitHub",
+            "en": "GitHub"
+          },
+          "evidence": "source.platform",
+          "confidence": 1.0
+        },
+        {
+          "id": "ranking:github-trending-daily",
+          "facet": "ranking",
+          "value": "github-trending-daily",
+          "label": {
+            "zh": "GitHub 日趋势榜",
+            "en": "GitHub Daily Trending"
+          },
+          "evidence": "source.ranking",
+          "confidence": 1.0
+        },
+        {
+          "id": "topic:agents",
+          "facet": "topic",
+          "value": "agents",
+          "label": {
+            "zh": "智能体",
+            "en": "Agents"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        },
+        {
+          "id": "topic:developer-tools",
+          "facet": "topic",
+          "value": "developer-tools",
+          "label": {
+            "zh": "开发工具",
+            "en": "Developer Tools"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        }
+      ],
+      "scoreBreakdown": {
+        "contentType": "repository",
+        "comparisonCohortSize": 62,
+        "mode": "cohort-metric",
+        "primaryMetric": "trending_rank_score",
+        "primaryMetricValue": 95.0,
+        "metricPercentile": 90.16,
+        "velocityPercentile": 90.16,
+        "objectiveScore": 90.16,
+        "relevanceScore": 55,
+        "topicClassification": {
+          "classification": "ai-engineering",
+          "confidence": 0.8,
+          "financeEvidence": [],
+          "quantitativeEvidence": [],
+          "aiEvidence": [
+            "agents"
+          ],
+          "sourcePrior": null
+        },
+        "contentValueScore": 25.09,
+        "contentSignals": {
+          "evidence": 0.0,
+          "actionability": 0.0,
+          "novelty": 0.0,
+          "specificity": 0.34,
+          "penalty": 0.0
+        },
+        "freshnessScore": 100.0,
+        "sourceQualityScore": 100.0,
+        "sourceMetrics": {
+          "trending_rank": 5.0,
+          "trending_rank_score": 95.0,
+          "stars": 133707.0,
+          "stars_delta_1d": 1077.0,
+          "metric_age_days": 1.0
+        },
+        "selectionLane": "primary"
+      },
+      "id": "ec673bd7694d3a65",
+      "sourceGroup": "开源项目",
+      "titleEn": "impeccable: A Design Vocabulary to Steer Coding Agents",
+      "whyItMattersEn": "Coding agents often produce mediocre interfaces because design standards are underspecified. Breaking design review into explicit vocabulary lets developers issue consistent instructions and quality checks, reducing rework and manual post-generation review.",
+      "originalTitle": "pbakaus/impeccable",
+      "slug": "pbakaus-impeccable-ec673bd769",
+      "keyPointsEn": [
+        "Splits guidance and review into a design vocabulary: polish and bolder steer generation, while critique and audit support review.",
+        "Core claim is catching low-quality AI-generated design content (AI slop) before release.",
+        "Positioned as a lightweight tool for coding agents, used alongside existing code generation workflows."
+      ],
+      "discoveredBy": [
+        "GitHub Trending Daily"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "编程智能体生成界面时常见问题是缺乏具体设计标准，凭模糊指令产出平庸结果。把设计评审拆成明确词汇，能让开发者用一致方式下达指令和做质检，降低反复返工与事后人工审查的成本。",
+      "summary": "该项目自称是“给编程智能体的设计词汇表”，通过 polish、bolder 等词引导生成，通过 critique、audit 等词做评审。项目目标是“在 AI slop 发布前抓住它”，即用结构化词汇降低 AI 产出的低质设计风险。上述效果是项目描述中的主张，输入未提供具体评测数据或实现细节。",
+      "limitationsEn": "The input is only a GitHub Trending daily listing title and a one-line project description, with no technical details beyond the source, no benchmarks, case studies, or community feedback. Whether the vocabulary reliably reduces AI slop, how well it works across different agents and models, and the concrete criteria behind audit and critique cannot be verified from available information; this is a project positioning, not a guarantee of results or a tooling recommendation.",
+      "publishedAt": "2026-12-30T15:59:59.999999+00:00",
+      "description": "impeccable 为编程智能体提供一套设计词汇表，让开发者用 polish、bolder、critique、audit 等词来引导和审查，旨在在发布前拦截低质 AI 生成内容。它把设计评审变成可复用的语言指令，而非依赖笼统的“做得好看点”。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "以设计词汇表形式把引导词与审查词分开：polish、bolder 用于指导生成，critique、audit 用于评审。",
+        "核心主张是在发布前拦截 AI 生成的低质量设计内容（AI slop）。",
+        "定位为面向编程智能体的轻量工具，与具体代码生成流程配合使用。"
+      ],
+      "score": 66.59,
+      "domain": "AI 研究",
+      "tagsEn": [
+        "coding agents",
+        "design vocabulary",
+        "AI code review",
+        "UI generation"
+      ],
+      "summaryEn": "The project describes itself as a design vocabulary for coding agents, steering generation with words like polish and bolder and reviewing with critique and audit. Its stated goal is to catch AI slop before it ships, using structured vocabulary to reduce the risk of low-quality AI design output. These are claims in the project description; the input provides no benchmark data or implementation details.",
+      "descriptionEn": "impeccable provides a design vocabulary for coding agents so developers can steer generation with terms like polish and bolder and review with critique and audit, aiming to catch low-quality AI output before it ships. It turns design review into reusable language instructions instead of vague requests.",
+      "aiGenerated": true,
+      "sourceName": "GitHub Trending Daily",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "impeccable：用设计词汇表约束编程智能体",
+      "limitations": "输入只有 GitHub Trending 日榜的标题与一句项目简介，没有作者、发布日期之外的技术细节，也没有基准测试、案例或社区反馈。词汇表能否稳定减少 AI 低质产出、对不同智能体和模型的适用性，以及 audit 与 critique 的具体判定标准，均无法从现有信息验证；这只是项目定位，不构成效果保证或工具选型建议。",
+      "contentType": "repository"
+    },
+    {
+      "originalUrl": "https://github.com/cursor/plugins",
+      "tags": [
+        "Cursor",
+        "插件规范",
+        "官方插件",
+        "开发工具",
+        "开源仓库"
+      ],
+      "features": [
+        {
+          "id": "artifact:repository",
+          "facet": "artifact",
+          "value": "repository",
+          "label": {
+            "zh": "代码仓库",
+            "en": "Repository"
+          },
+          "evidence": "source.group",
+          "confidence": 1.0
+        },
+        {
+          "id": "platform:github",
+          "facet": "platform",
+          "value": "github",
+          "label": {
+            "zh": "GitHub",
+            "en": "GitHub"
+          },
+          "evidence": "source.platform",
+          "confidence": 1.0
+        },
+        {
+          "id": "ranking:github-trending-daily",
+          "facet": "ranking",
+          "value": "github-trending-daily",
+          "label": {
+            "zh": "GitHub 日趋势榜",
+            "en": "GitHub Daily Trending"
+          },
+          "evidence": "source.ranking",
+          "confidence": 1.0
+        }
+      ],
+      "scoreBreakdown": {
+        "contentType": "repository",
+        "comparisonCohortSize": 62,
+        "mode": "cohort-metric",
+        "primaryMetric": "trending_rank_score",
+        "primaryMetricValue": 99.0,
+        "metricPercentile": 100.0,
+        "velocityPercentile": 100.0,
+        "objectiveScore": 100.0,
+        "relevanceScore": 35,
+        "topicClassification": {
+          "classification": "other",
+          "confidence": 0.85,
+          "financeEvidence": [],
+          "quantitativeEvidence": [],
+          "aiEvidence": [],
+          "sourcePrior": null
+        },
+        "contentValueScore": 15.87,
+        "contentSignals": {
+          "evidence": 0.0,
+          "actionability": 0.0,
+          "novelty": 0.0,
+          "specificity": 0.12,
+          "penalty": 0.0
+        },
+        "freshnessScore": 100.0,
+        "sourceQualityScore": 100.0,
+        "sourceMetrics": {
+          "trending_rank": 1.0,
+          "trending_rank_score": 99.0,
+          "stars": 32099.0,
+          "stars_delta_1d": 2631.0,
+          "metric_age_days": 1.0
+        },
+        "selectionLane": "primary"
+      },
+      "id": "a50d216def4cada3",
+      "sourceGroup": "开源项目",
+      "titleEn": "Cursor Publishes Official Plugin Specification and First-Party Plugins",
+      "whyItMattersEn": "A unified plugin specification can lower the barrier to extension development, help developers provide more consistent customization around the Cursor ecosystem, and potentially reduce duplicated work across projects.",
+      "originalTitle": "cursor/plugins",
+      "slug": "cursor-plugins-a50d216def",
+      "keyPointsEn": [
+        "The repository is positioned as Cursor's plugin specification and official plugins.",
+        "It is maintained by the official cursor organization; author details are not listed in the input.",
+        "It comes from GitHub Trending Daily, which reflects daily attention rather than technical evaluation."
+      ],
+      "discoveredBy": [
+        "GitHub Trending Daily"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "统一的插件规范有助于降低扩展开发门槛，让开发者围绕 Cursor 生态提供一致性更强的定制能力，并可能减少项目间的重复开发。",
+      "summary": "输入信息显示，GitHub 仓库 cursor/plugins 的内容是 Cursor 的插件规范与官方插件集合。这属于官方资源发布，尚未看到独立评测或社区大规模验证。",
+      "limitationsEn": "The input contains only the repository title, source summary, and source trending label. It provides no README, specification details, plugin list, license, version, maintenance activity, or user feedback. Therefore, it is only possible to confirm that the repository is described as Cursor's plugin specification and official plugin collection; the specification's maturity, compatibility scope, security, long-term maintenance commitments, and actual adoption cannot be judged. Trending rank should not be treated as evidence of quality or popularity.",
+      "publishedAt": "2026-12-30T15:59:59.999999+00:00",
+      "description": "该仓库公开了 Cursor 的插件规范及官方实现，为第三方和内部开发者提供了统一的插件编写接口，便于围绕 Cursor 构建、分发和复用扩展能力。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "仓库定位为 Cursor 的插件规范与官方插件。",
+        "由官方组织 cursor 维护，作者信息在输入中未列出。",
+        "来源为 GitHub Trending 日榜，反映当日关注度，而非技术评测。"
+      ],
+      "score": 66.35,
+      "domain": "开源工程",
+      "tagsEn": [
+        "Cursor",
+        "plugin specification",
+        "official plugins",
+        "developer tools",
+        "open-source repository"
+      ],
+      "summaryEn": "The input shows that the GitHub repository cursor/plugins contains Cursor's plugin specification and official plugins. This is an official resource release, with no independent evaluation or large-scale community validation indicated in the input.",
+      "descriptionEn": "The repository makes Cursor's plugin specification and official implementations public, offering a common interface for third-party and internal developers to build, distribute, and reuse extensions around Cursor.",
+      "aiGenerated": true,
+      "sourceName": "GitHub Trending Daily",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "Cursor 发布官方插件规范与首批官方插件",
+      "limitations": "输入仅包含仓库标题、来源摘要和来源榜单标签，没有 README、规范细节、插件清单、许可证、版本、维护活跃度或用户反馈。因此只能确认该仓库被描述为 Cursor 插件规范与官方插件集合，无法判断规范成熟度、兼容范围、安全性、长期维护承诺或实际采用情况；也不应把趋势榜排名当作质量或流行度证明。",
+      "contentType": "repository"
+    },
+    {
+      "originalUrl": "https://www.youtube.com/shorts/raa1pBN61hE",
+      "tags": [
+        "量化求职",
+        "技能规划",
+        "项目经验",
+        "面试准备",
+        "EPAT",
+        "职业转型"
+      ],
+      "features": [
+        {
+          "id": "topic:developer-tools",
+          "facet": "topic",
+          "value": "developer-tools",
+          "label": {
+            "zh": "开发工具",
+            "en": "Developer Tools"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        },
+        {
+          "id": "topic:risk",
+          "facet": "topic",
+          "value": "risk",
+          "label": {
+            "zh": "风险",
+            "en": "Risk"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        },
+        {
+          "id": "topic:skills",
+          "facet": "topic",
+          "value": "skills",
+          "label": {
+            "zh": "Skills",
+            "en": "Skills"
+          },
+          "evidence": "content.keyword",
+          "confidence": 0.8
+        }
+      ],
+      "scoreBreakdown": {
+        "contentType": "video",
+        "comparisonCohortSize": 4,
+        "mode": "cohort-metric",
+        "primaryMetric": "views",
+        "primaryMetricValue": 22.0,
+        "metricPercentile": 0.0,
+        "velocityPercentile": 33.33,
+        "objectiveScore": 13.33,
+        "relevanceScore": 72,
+        "topicClassification": {
+          "classification": "finance",
+          "confidence": 0.76,
+          "financeEvidence": [
+            "trading"
+          ],
+          "quantitativeEvidence": [],
+          "aiEvidence": [],
+          "sourcePrior": "量化研究"
+        },
+        "contentValueScore": 57.4,
+        "contentSignals": {
+          "evidence": 5.0,
+          "actionability": 10.0,
+          "novelty": 0.0,
+          "specificity": 10.0,
+          "penalty": 0.0
+        },
+        "freshnessScore": 98.88,
+        "sourceQualityScore": 95.0,
+        "sourceMetrics": {
+          "views": 22.0
+        },
+        "selectionLane": "primary"
+      },
+      "id": "38d26b86fee7fbc0",
+      "sourceGroup": "视频",
+      "titleEn": "Webinar on Quant Job Skills and Project Experience Planning",
+      "whyItMattersEn": "For quant job seekers who lack presentable projects or are unsure of their skill gaps, the event offers a chance to compare against role requirements, understand how placement data is defined, and ask alumni who have entered the industry.",
+      "originalTitle": "How to Become a Quant: Skills, Projects, Interviews #algotrading #epat #quant",
+      "slug": "how-to-become-a-quant-skills-projects-interviews-38d26b86fe",
+      "keyPointsEn": [
+        "The webinar covers skills and discussable project experience needed when applying for quant roles",
+        "The presenter will share EPAT placement data and describe the period and number of people behind it",
+        "Two EPAT alumni will discuss their starting points, the hardest parts of transitioning, and what helped most in interviews"
+      ],
+      "discoveredBy": [
+        "QuantInsti Quantitative Learning"
+      ],
+      "retrievedAt": "2026-12-30T15:59:59.999999+00:00",
+      "whyItMatters": "对缺乏可展示项目或不确定自身技能缺口的量化求职者，该活动提供了对照岗位要求、了解安置数据口径以及向已入行校友提问的机会。",
+      "summary": "事实：研讨会定于 2027 年 1 月 7 日举行，时长 60 分钟，由 QuantInsti 就业安置与研究负责人 Vivek Krishnamoorthy 主讲技能、项目与 EPAT 安置数据，并有两名入职行业的 EPAT 校友参与分享和问答。描述称活动无需编程经验即可参加，EPAT 为教育项目。作者观点及提示：职业与交易结果因人而异，视频仅用于教育，不构成投资建议，交易有风险，过往表现不保证未来结果。",
+      "limitationsEn": "The input is only an event promotional summary and does not provide a specific skills list, project examples, or placement data values; placement data should be interpreted with its stated period and sample size. The participants are EPAT-related alumni, so their experiences may not generalize to other career paths. No coding experience being required to attend does not mean quant roles do not require programming skills. Career and trading outcomes vary by person; the material is educational only and not investment advice.",
+      "publishedAt": "2026-12-30T11:58:59+00:00",
+      "description": "QuantInsti 发布量化求职主题免费线上研讨会信息，聚焦申请量化岗位所需的技能与面试项目经验，并安排 EPAT 校友分享转岗与面试经历，同时提供 EPAT 就业安置数据。该内容帮助求职者对照自身缺口、了解可展示的项目类型并直接向嘉宾提问。",
+      "summaryProvider": "deepseek",
+      "keyPoints": [
+        "研讨会覆盖申请量化岗位所需的技能与可讨论的项目经验",
+        "主讲人将分享 EPAT 安置数据，并说明数据对应的时间段与人数",
+        "两名 EPAT 校友将讲述入行起点、转岗难点及面试中最有帮助的因素"
+      ],
+      "score": 51.96,
+      "domain": "金融研究",
+      "tagsEn": [
+        "quant careers",
+        "skills planning",
+        "project experience",
+        "interview preparation",
+        "EPAT",
+        "career transition"
+      ],
+      "summaryEn": "Fact: The webinar is scheduled for January 7, 2027, lasting 60 minutes, with Vivek Krishnamoorthy, QuantInsti's Head of Placements & Research, covering skills, projects, and EPAT placement data, plus two industry-hired EPAT alumni for sharing and Q&A. The description says attendees do not need coding experience, and EPAT is an educational program. Author notes: career and trading outcomes vary by person; the video is for educational purposes only, not investment advice, and trading involves risk with past performance not guaranteeing future results.",
+      "descriptionEn": "QuantInsti announces a free live webinar on applying for quant roles, covering the skills and interview-ready projects that help candidates, with EPAT alumni sharing career-transition and interview experiences and EPAT placement data. It helps applicants identify gaps against role requirements, understand what project evidence to discuss, and ask the panel about their own situations.",
+      "aiGenerated": true,
+      "sourceName": "QuantInsti Quantitative Learning",
+      "summaryModel": "deepseek-v4-flash",
+      "title": "量化求职能力与项目经验规划网络研讨会",
+      "limitations": "输入仅为活动宣传摘要，未提供具体技能清单、项目示例或安置数据数值；安置数据需结合其统计时间段和样本人数理解。参与者为 EPAT 相关校友，经验不必然适用于其他路径。活动无需编程经验，不等于量化岗位不要求编程能力。职业与交易结果因人而异，材料仅用于教育，不构成投资建议。",
+      "contentType": "video"
     }
   ]
 }
